@@ -1,10 +1,12 @@
 <script setup>
     import { useTemplateRef, watch } from "vue";
     import { RouterLink, RouterView, useRoute } from "vue-router";
+    import { useThemeStore } from "./stores/theme.js";
 
     const route = useRoute();
     const menu = useTemplateRef("menu");
     const toggler = useTemplateRef("toggler");
+    const themeStore = useThemeStore();
 
     watch(
         () => route.fullPath,
@@ -20,18 +22,30 @@
             <span class="cm-brand-name">Pika Cha</span>
             <span class="label origin-highlight">Uji · Kyoto</span>
         </RouterLink>
-        <button
-            ref="toggler"
-            class="navbar-toggler"
-            type="button"
-            data-bs-toggle="collapse"
-            data-bs-target="#main-nav"
-            aria-controls="main-nav"
-            aria-expanded="false"
-            aria-label="Toggle navigation"
-        >
-            <span class="navbar-toggler-icon"></span>
-        </button>
+        <div class="cm-nav-actions">
+            <button
+                type="button"
+                class="theme-switch"
+                :aria-pressed="themeStore.isDark"
+                aria-label="Dark mode"
+                :title="themeStore.isDark ? 'Switch to light mode' : 'Switch to dark mode'"
+                @click="themeStore.toggle"
+            >
+                <i :class="themeStore.isDark ? 'bi bi-sun' : 'bi bi-moon-stars'" aria-hidden="true"></i>
+            </button>
+            <button
+                ref="toggler"
+                class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#main-nav"
+                aria-controls="main-nav"
+                aria-expanded="false"
+                aria-label="Toggle navigation"
+            >
+                <span class="navbar-toggler-icon"></span>
+            </button>
+        </div>
         <div id="main-nav" ref="menu" class="collapse navbar-collapse justify-content-end">
             <div class="navbar-nav">
                 <RouterLink class="nav-link" to="/">Home</RouterLink>

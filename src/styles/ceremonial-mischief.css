@@ -207,6 +207,47 @@ body {
     mask: url("../assets/menu.svg") no-repeat center / 28px 14px;
 }
 
+/* Light/dark switch: round icon button, right end of the nav on desktop, beside the menu button on phones. */
+
+.cm-nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.theme-switch {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 2px solid var(--primary);
+    border-radius: var(--cm-radius-full);
+    background: var(--surface);
+    color: var(--primary);
+    font-size: 1.125rem;
+    transition:
+        background-color 0.2s ease-out,
+        color 0.2s ease-out;
+}
+
+.theme-switch:hover {
+    background: var(--wash);
+    color: var(--primary-deep);
+}
+
+.theme-switch:focus-visible {
+    border-radius: var(--cm-radius-full);
+}
+
+@media (min-width: 768px) {
+    .cm-nav-actions {
+        order: 3;
+        margin-left: 32px;
+    }
+}
+
 /* Origin highlight: Wash bar behind tracked origin text. */
 
 .origin-highlight {
