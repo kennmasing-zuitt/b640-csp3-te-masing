@@ -1,0 +1,113 @@
+
+<script setup>
+import { watch, ref } from 'vue';
+import { Notyf } from 'notyf';
+import { useRouter } from 'vue-router';
+import { useGlobalStore } from '../stores/global.js';
+import { api } from '../api.js';
+
+const notyf = new Notyf();
+const router = useRouter();
+
+const { getUserDetails, user } = useGlobalStore();
+
+const email = ref("");
+const password = ref("");
+const isEnabled = ref(false);
+const isSubmitting = ref(false);
+
+watch([email, password], (currentValue) => {
+    isEnabled.value = currentValue.every(input => input.trim() !== "");
+});
+
+async function handleSubmit() {
+    if (isSubmitting.value) return;
+
+    isSubmitting.value = true;
+
+    try {
+        const res = await api.post('/users/login', {
+            email: email.value,
+            password: password.value
+        });
+
+        if (res.data.access) {
+            localStorage.setItem("token", res.data.access);
+
+            await getUserDetails(res.data.access);
+
+            notyf.success("Irasshaimase!");
+
+            email.value = "";
+            password.value = "";
+
+            router.push('/');
+        }
+
+    } catch (e) {
+        console.error(e);
+
+        localStorage.removeItem("token");
+        user.token = null;
+        user.email = null;
+        user.isAdmin = null;
+
+        if (e.response?.status === 401 || e.response?.status === 404) {
+            notyf.error(e.response.data.message);
+        } else {
+            notyf.error("Login Failed.");
+        }
+    } finally {
+        isSubmitting.value = false;
+    }
+}
+</script>
+
+<template>
+    <form @submit.prevent="handleSubmit">
+
+        <h1 class="my-5 text-center">Login</h1>
+
+        <div class="mb-3">
+            <label for="userEmail" class="form-label">
+                Email address
+            </label>
+
+            <input
+                type="email"
+                class="form-control"
+                id="userEmail"
+                placeholder="Enter Email"
+                v-model="email"
+                required
+            />
+        </div>
+
+        <div class="mb-3">
+            <label for="password" class="form-label">
+                Password
+            </label>
+
+            <input
+                type="password"
+                class="form-control"
+                id="password"
+                placeholder="Enter Password"
+                v-model="password"
+                required
+            />
+        </div>
+
+        <button
+            type="submit"
+            class="btn btn-primary btn-block"
+            :disabled="!isEnabled || isSubmitting"
+        >
+            {{ isSubmitting ? 'Logging in...' : 'Login' }}
+        </button>
+    </form>
+    <p>
+    Don't have an account yet?
+    <RouterLink to="/register">Click here</RouterLink> to register.
+    </p>
+</template>
