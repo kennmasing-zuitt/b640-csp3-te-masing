@@ -1,19 +1,19 @@
 <script setup>
-import { useTemplateRef, watch } from "vue";
-import { RouterLink, RouterView, useRoute } from "vue-router";
-import { useThemeStore } from "./stores/theme.js";
+    import { useTemplateRef, watch } from "vue";
+    import { RouterLink, RouterView, useRoute } from "vue-router";
+    import { useThemeStore } from "./stores/theme.js";
 
-const route = useRoute();
-const menu = useTemplateRef("menu");
-const toggler = useTemplateRef("toggler");
-const themeStore = useThemeStore();
+    const route = useRoute();
+    const menu = useTemplateRef("menu");
+    const toggler = useTemplateRef("toggler");
+    const themeStore = useThemeStore();
 
-watch(
-  () => route.fullPath,
-  () => {
-    if (menu.value?.classList.contains("show")) toggler.value.click();
-  },
-);
+    watch(
+        () => route.fullPath,
+        () => {
+            if (menu.value?.classList.contains("show")) toggler.value.click();
+        },
+    );
 </script>
 
 <template>
@@ -53,6 +53,8 @@ watch(
             <div class="navbar-nav">
                 <RouterLink class="nav-link" to="/">Home</RouterLink>
                 <RouterLink class="nav-link" to="/about">About</RouterLink>
+                <RouterLink class="nav-link" to="/register">Register</RouterLink>
+                <RouterLink class="nav-link" to="/login">Login</RouterLink>
             </div>
         </div>
     </nav>

@@ -10,16 +10,9 @@
                 <RouterLink class="btn btn-secondary" to="/">Back to home</RouterLink>
             </div>
         </div>
-        <p>
-          This page has been steeped and poured. It may have moved, or it never
-          existed.
-        </p>
-        <RouterLink class="btn btn-secondary" to="/">Back to home</RouterLink>
-      </div>
-    </div>
-    <div class="not-found-kanji">
-      <span class="kanji" aria-hidden="true">迷子</span>
-      <div class="label text-muted-cm">Maigo · lost</div>
-    </div>
-  </section>
+        <div class="not-found-kanji">
+            <span class="kanji" aria-hidden="true">迷子</span>
+            <div class="label text-muted-cm">Maigo · lost</div>
+        </div>
+    </section>
 </template>
