@@ -5,7 +5,7 @@
             <button class="btn btn-primary me-1" @click="showAddProduct = !showAddProduct">
                 Add Product
             </button>
-            <button class="btn btn-secondary" @click="showUserOrders">Show User Orders</button>
+            <button class="btn btn-secondary" @click="showOrders">Orders</button>
         </div>
         <div v-if="showAddProduct" class="card p-3 mb-4">
             <h3 class="mb-3">Add Product</h3>
@@ -40,33 +40,7 @@
             </form>
         </div>
 
-        <div class="table-responsive mt-4">
-            <table class="table table-bordered table-striped">
-                <thead>
-                    <tr>
-                        <th>Name</th>
-                        <th>Description</th>
-                        <th>Price</th>
-                        <th>Availability</th>
-                    </tr>
-                </thead>
-
-                <tbody>
-                    <tr v-for="product in products" :key="product._id">
-                        <td>{{ product.name }}</td>
-                        <td>{{ product.description }}</td>
-                        <td>{{ product.price }}</td>
-                        <td>
-                            <span v-if="product.isActive"> Available </span>
-                            <span v-else> Unavailable </span>
-                        </td>
-                    </tr>
-                    <tr v-if="products.length === 0">
-                        <td colspan="4" class="text-center">No products found.</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
+        <ProductTable class="mt-4" :products="products" />
     </div>
 </template>
 
@@ -76,6 +50,7 @@
     import { useRouter } from "vue-router";
     import { useGlobalStore } from "../stores/global";
     import { api } from "../api";
+    import ProductTable from "../components/ProductTable.vue";
 
     const notyf = new Notyf();
     const router = useRouter();
@@ -140,7 +115,7 @@
         }
     }
 
-    function showUserOrders() {
+    function showOrders() {
         router.push("/orders");
     }
 

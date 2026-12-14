@@ -864,3 +864,245 @@ body {
         font-size: 9rem;
     }
 }
+
+/* Admin dashboard: products table and the Available / Unavailable chip. Tokens only. */
+
+.cm-chip {
+    display: inline-block;
+    padding: 4px 14px;
+    border: 1px solid transparent;
+    border-radius: var(--cm-radius-full);
+    font: 500 0.75rem/1.2 var(--font-body);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.cm-chip-active {
+    background: var(--tertiary);
+    color: var(--on-fill);
+}
+
+.cm-chip-inactive {
+    border-color: var(--border);
+    background: transparent;
+    color: var(--text-muted);
+}
+
+.cm-admin-table {
+    width: 100%;
+    border-spacing: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--cm-radius-lg);
+    background: var(--surface);
+    color: var(--text);
+    overflow: hidden;
+}
+
+.cm-admin-table th {
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--border);
+    font: 500 0.75rem/1.2 var(--font-body);
+    letter-spacing: 0.14em;
+    text-align: left;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+.cm-admin-table td {
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+}
+
+.cm-admin-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.cm-admin-name {
+    font-weight: 500;
+}
+
+.cm-admin-description {
+    color: var(--text-muted);
+}
+
+.cm-admin-price {
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.cm-admin-actions {
+    white-space: nowrap;
+}
+
+.cm-admin-empty {
+    text-align: center;
+    color: var(--text-muted);
+}
+
+/* Below 992: no header row, one card per product (name + chip, description, price + actions). */
+@media (max-width: 991.98px) {
+    .cm-admin-table,
+    .cm-admin-table tbody {
+        display: block;
+        border: 0;
+        background: transparent;
+    }
+
+    .cm-admin-table thead {
+        display: none;
+    }
+
+    .cm-admin-table tbody {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .cm-admin-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas:
+            "name status"
+            "description description"
+            "price actions";
+        align-items: center;
+        column-gap: 12px;
+        padding: 20px;
+        border: 1px solid var(--border);
+        border-radius: var(--cm-radius-lg);
+        background: var(--surface);
+    }
+
+    .cm-admin-table td {
+        display: block;
+        padding: 0;
+        border: 0;
+    }
+
+    .cm-admin-name {
+        grid-area: name;
+        font-size: 1.125rem;
+        overflow-wrap: anywhere;
+    }
+
+    .cm-admin-status {
+        grid-area: status;
+    }
+
+    .cm-admin-description {
+        grid-area: description;
+        margin-top: 8px;
+    }
+
+    .cm-admin-price {
+        grid-area: price;
+        margin-top: 12px;
+        font-weight: 500;
+    }
+
+    .cm-admin-actions {
+        grid-area: actions;
+        margin-top: 4px;
+    }
+}
+
+/* Order History page */
+
+.cm-orders-page {
+    padding: 24px 0 96px;
+}
+
+.cm-orders-title {
+    margin: 16px 0 32px;
+    font-size: 2.5rem;
+    line-height: 1;
+    color: var(--primary);
+}
+
+.cm-empty {
+    margin: 0;
+    color: var(--text-muted);
+}
+
+.cm-orders {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.cm-order-group {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 24px;
+}
+
+.cm-order-user {
+    margin: 0;
+    font: 500 1.25rem/1.3 var(--font-body);
+    color: var(--text);
+    overflow-wrap: anywhere;
+}
+
+.cm-order {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.cm-order-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+}
+
+.cm-order-date {
+    margin: 0;
+    font: 500 1.125rem/1.3 var(--font-body);
+    color: var(--text);
+}
+
+.cm-order-items {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.cm-order-items li {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    overflow-wrap: anywhere;
+}
+
+.cm-order-total {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 0;
+}
+
+.cm-order-amount {
+    flex: none;
+    font-variant-numeric: tabular-nums;
+}
+
+.cm-order-total .cm-order-amount {
+    font: 500 1.25rem/1.3 var(--font-body);
+}
+
+@media (min-width: 992px) {
+    .cm-orders-title {
+        font-size: 5rem;
+    }
+}

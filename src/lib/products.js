@@ -13,8 +13,14 @@ export async function getProduct(id) {
     return data;
 }
 
-// The server's { error } text when it sends one, otherwise the generic line.
+// The server's text when it sends one: `error` (most routes), then `message` (activate 404, 403).
+// Anything else, such as the error handler's { error: { message, ... } } object, gets the generic line.
 export function errorText(err, fallback) {
-    const text = err?.response?.data?.error;
-    return typeof text === "string" && text ? text : fallback;
+    const data = err?.response?.data;
+
+    for (const text of [data?.error, data?.message]) {
+        if (typeof text === "string" && text) return text;
+    }
+
+    return fallback;
 }
