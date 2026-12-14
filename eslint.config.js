@@ -5,16 +5,16 @@ import vue from "eslint-plugin-vue";
 import globals from "globals";
 
 export default defineConfig([
-    globalIgnores(["dist/**", "dist-ssr/**", "coverage/**", "public/**"]),
-    js.configs.recommended,
-    ...vue.configs["flat/recommended"],
-    {
-        files: ["src/**/*.{js,vue}"],
-        languageOptions: { globals: globals.browser },
-    },
-    {
-        files: ["*.config.{js,mjs}"],
-        languageOptions: { globals: globals.node },
-    },
-    prettier,
+  globalIgnores(["dist/**", "dist-ssr/**", "coverage/**", "public/**"]),
+  js.configs.recommended,
+  ...vue.configs["flat/recommended"],
+  {
+    files: ["src/**/*.{js,vue}"],
+    languageOptions: { globals: globals.browser },
+  },
+  {
+    files: ["*.config.{js,mjs}"],
+    languageOptions: { globals: globals.node },
+  },
+  prettier,
 ]);
