@@ -923,6 +923,11 @@ body {
     font-weight: 500;
 }
 
+.cm-admin-name,
+.cm-admin-description {
+    overflow-wrap: anywhere;
+}
+
 .cm-admin-description {
     color: var(--text-muted);
 }
@@ -941,8 +946,8 @@ body {
     color: var(--text-muted);
 }
 
-/* Below 992: no header row, one card per product (name + chip, description, price + actions). */
-@media (max-width: 991.98px) {
+/* Below 1100: no header row, one card per product (name + chip, description, price + actions). */
+@media (max-width: 1099.98px) {
     .cm-admin-table,
     .cm-admin-table tbody {
         display: block;
@@ -984,7 +989,6 @@ body {
     .cm-admin-name {
         grid-area: name;
         font-size: 1.125rem;
-        overflow-wrap: anywhere;
     }
 
     .cm-admin-status {
@@ -1005,6 +1009,29 @@ body {
     .cm-admin-actions {
         grid-area: actions;
         margin-top: 4px;
+    }
+}
+
+/* From 1100: fixed columns so a long word wraps inside its cell instead of squeezing the others. */
+@media (min-width: 1100px) {
+    .cm-admin-table {
+        table-layout: fixed;
+    }
+
+    .cm-admin-table th:nth-child(1) {
+        width: 22%;
+    }
+
+    .cm-admin-table th:nth-child(3) {
+        width: 120px;
+    }
+
+    .cm-admin-table th:nth-child(4) {
+        width: 190px;
+    }
+
+    .cm-admin-table th:nth-child(5) {
+        width: 240px;
     }
 }
 
@@ -1229,4 +1256,10 @@ body {
         margin-block: auto;
         padding: 40px;
     }
+}
+
+.cm-row-button {
+    --bs-btn-padding-x: 20px;
+    min-width: 44px;
+    height: 44px;
 }

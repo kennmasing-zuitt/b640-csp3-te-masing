@@ -19,8 +19,19 @@
         <div role="status">
             <SavedBanner v-if="notice" :text="notice" />
         </div>
+        <p v-if="actionError" class="error-banner" role="alert">
+            <i class="bi bi-exclamation-circle" aria-hidden="true"></i>
+            {{ actionError }}
+        </p>
 
-        <ProductTable class="mt-4" :products="products" @update="openEdit" />
+        <ProductTable
+            class="mt-4"
+            :products="products"
+            :busy="busy"
+            @update="openEdit"
+            @disable="setActive($event, false)"
+            @activate="setActive($event, true)"
+        />
 
         <ModalDialog v-if="editing" title="Edit Product" :busy="saving" @close="closeEdit">
             <ProductForm
@@ -34,14 +45,14 @@
 </template>
 
 <script setup>
-    import { ref, onBeforeMount } from "vue";
+    import { nextTick, reactive, ref, onBeforeMount } from "vue";
     import { useRouter } from "vue-router";
     import { useGlobalStore } from "../stores/global";
     import ModalDialog from "../components/ModalDialog.vue";
     import ProductForm from "../components/ProductForm.vue";
     import ProductTable from "../components/ProductTable.vue";
     import SavedBanner from "../components/SavedBanner.vue";
-    import { listAll } from "../lib/admin.js";
+    import { activateProduct, archiveProduct, listAll } from "../lib/admin.js";
     import { notyf } from "../lib/notify.js";
     import { errorText } from "../lib/products.js";
 
@@ -54,6 +65,9 @@
     // A form request is running: the pop-up cannot be closed meanwhile.
     const saving = ref(false);
     const notice = ref("");
+    const actionError = ref("");
+    // _id -> true while that row's Disable / Activate request runs (one request per row).
+    const busy = reactive({});
 
     const products = ref([]);
 
@@ -72,6 +86,7 @@
 
     function openEdit(product) {
         notice.value = "";
+        actionError.value = "";
         editing.value = product;
     }
 
@@ -83,6 +98,33 @@
         editing.value = null;
         notice.value = `${name} saved.`;
         await getAllProducts();
+    }
+
+    async function setActive(product, active) {
+        if (busy[product._id]) return;
+
+        busy[product._id] = true;
+        notice.value = "";
+        actionError.value = "";
+
+        try {
+            await (active ? activateProduct(product._id) : archiveProduct(product._id));
+            notice.value = active
+                ? `${product.name} is back in the shop.`
+                : `${product.name} is hidden from the shop. Turn it back on any time.`;
+            await getAllProducts();
+        } catch (error) {
+            actionError.value = errorText(
+                error,
+                `Couldn't ${active ? "activate" : "disable"} ${product.name}. Try again.`,
+            );
+            notyf.error(actionError.value);
+        } finally {
+            delete busy[product._id];
+            // The disabled button lost focus: put it back on the row's button.
+            await nextTick();
+            document.getElementById(`status-button-${product._id}`)?.focus();
+        }
     }
 
     function showOrders() {

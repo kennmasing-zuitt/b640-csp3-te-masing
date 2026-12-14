@@ -4,12 +4,14 @@
 
     defineProps({
         products: { type: Array, required: true },
+        // _id -> true for a row whose Disable / Activate request is running.
+        busy: { type: Object, default: () => ({}) },
     });
-    defineEmits(["update"]);
+    defineEmits(["update", "disable", "activate"]);
 </script>
 
 <template>
-    <!-- Explicit roles: below 992px CSS turns the rows into cards, which drops the native table semantics. -->
+    <!-- Explicit roles: below 1100px CSS turns the rows into cards, which drops the native table semantics. -->
     <table class="cm-admin-table" role="table" aria-label="Products">
         <thead role="rowgroup">
             <tr role="row">
@@ -39,6 +41,26 @@
                             @click="$emit('update', product)"
                         >
                             Update
+                        </button>
+                        <button
+                            v-if="product.isActive === true"
+                            :id="`status-button-${product._id}`"
+                            type="button"
+                            class="btn btn-secondary cm-row-button"
+                            :disabled="busy[product._id] === true"
+                            @click="$emit('disable', product)"
+                        >
+                            Disable
+                        </button>
+                        <button
+                            v-else
+                            :id="`status-button-${product._id}`"
+                            type="button"
+                            class="btn btn-primary cm-row-button"
+                            :disabled="busy[product._id] === true"
+                            @click="$emit('activate', product)"
+                        >
+                            Activate
                         </button>
                     </div>
                 </td>
