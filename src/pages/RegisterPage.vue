@@ -13,6 +13,7 @@
     const mobileNumber = ref("");
     const password = ref("");
     const verifyPassword = ref("");
+    const errorMessage = ref("");
 
     const isEnabled = ref(false);
     const isSubmitting = ref(false);
@@ -26,6 +27,8 @@
     });
 
     async function handleSubmit() {
+        errorMessage.value = "";
+
         if (password.value !== verifyPassword.value) {
             notyf.error("Passwords do not match.");
             return;
@@ -52,7 +55,6 @@
                 email: email.value,
                 mobileNo: mobileNumber.value,
                 password: password.value,
-                verifyPassword: verifyPassword.value,
             });
 
             if (response.status === 201) {
@@ -71,9 +73,11 @@
             console.error(e);
 
             if (e.response) {
-                notyf.error(e.response.data.message || "Registration Failed.");
+                errorMessage.value = e.response.data.message || "Registration Failed.";
+                notyf.error(errorMessage.value);
             } else {
-                notyf.error("Unable to connect to the server.");
+                errorMessage.value = "Unable to connect to the server.";
+                notyf.error(errorMessage.value);
             }
         } finally {
             isSubmitting.value = false;
@@ -84,6 +88,7 @@
 <template>
     <form @submit.prevent="handleSubmit">
         <h1 class="my-5 text-center">Register</h1>
+        <p class="mb-4">Create an account.</p>
 
         <div class="mb-3">
             <label for="registerFirstName" class="form-label"> First Name </label>
@@ -158,6 +163,11 @@
                 placeholder="Confirm Password"
                 required
             />
+        </div>
+
+        <div v-if="errorMessage" class="error-banner mb-3" role="alert">
+            <i class="bi bi-exclamation-circle" aria-hidden="true"></i>
+            <span>{{ errorMessage }}</span>
         </div>
 
         <button

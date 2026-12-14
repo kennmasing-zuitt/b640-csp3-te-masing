@@ -392,6 +392,20 @@ body {
     text-transform: uppercase;
 }
 
+/* Error banner: vermilion with an icon and a short message (DESIGN.md error-banner). */
+
+.error-banner {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 16px;
+    border-radius: var(--cm-radius-md);
+    background: var(--error);
+    color: var(--on-error);
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
 /* Not found */
 
 .not-found {
