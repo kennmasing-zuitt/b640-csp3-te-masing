@@ -13,3 +13,15 @@ export async function listOrders() {
     const { data } = await api.get("/orders/all-orders");
     return data.orders;
 }
+
+// POST /products -> 201 product | 400 { error }
+export async function createProduct(payload) {
+    const { data } = await api.post("/products", payload);
+    return data;
+}
+
+// PATCH /products/:id/update { name, description, price } -> 200 { success, message } | 400 / 404 { error }
+export async function updateProduct(id, payload) {
+    const { data } = await api.patch(`/products/${id}/update`, payload);
+    return data;
+}

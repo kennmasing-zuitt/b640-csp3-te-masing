@@ -5,6 +5,7 @@
     defineProps({
         products: { type: Array, required: true },
     });
+    defineEmits(["update"]);
 </script>
 
 <template>
@@ -21,13 +22,26 @@
         </thead>
         <tbody role="rowgroup">
             <tr v-for="product in products" :key="product._id" role="row" class="cm-admin-row">
-                <td role="cell" class="cm-admin-name">{{ product.name }}</td>
+                <td :id="`product-name-${product._id}`" role="cell" class="cm-admin-name">
+                    {{ product.name }}
+                </td>
                 <td role="cell" class="cm-admin-description">{{ product.description }}</td>
                 <td role="cell" class="cm-admin-price">{{ formatPrice(product.price) }}</td>
                 <td role="cell" class="cm-admin-status">
                     <StatusChip :active="product.isActive === true" />
                 </td>
-                <td role="cell" class="cm-admin-actions"></td>
+                <td role="cell" class="cm-admin-actions">
+                    <div class="cm-row-actions">
+                        <button
+                            type="button"
+                            class="cm-row-update"
+                            :aria-describedby="`product-name-${product._id}`"
+                            @click="$emit('update', product)"
+                        >
+                            Update
+                        </button>
+                    </div>
+                </td>
             </tr>
             <tr v-if="products.length === 0" role="row">
                 <td role="cell" colspan="5" class="cm-admin-empty">No products found.</td>

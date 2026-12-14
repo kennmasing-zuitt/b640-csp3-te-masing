@@ -9,120 +9,85 @@
         </div>
         <div v-if="showAddProduct" class="card p-3 mb-4">
             <h3 class="mb-3">Add Product</h3>
-            <form @submit.prevent="handleSubmit">
-                <div class="mb-3">
-                    <label class="form-label">Product Name</label>
-                    <input v-model="name" type="text" class="form-control" required />
-                </div>
-                <div class="mb-3">
-                    <label class="form-label">Description</label>
-                    <textarea v-model="description" class="form-control" required></textarea>
-                </div>
-
-                <div class="mb-3">
-                    <label class="form-label">Price</label>
-                    <input
-                        v-model.number="price"
-                        type="number"
-                        class="form-control"
-                        min="0"
-                        required
-                    />
-                </div>
-
-                <button type="submit" class="btn btn-primary" :disabled="!isEnabled">
-                    Add Product
-                </button>
-                <p v-if="formError" class="error-banner" role="alert">
-                    <i class="bi bi-exclamation-circle" aria-hidden="true"></i>
-                    {{ formError }}
-                </p>
-            </form>
+            <ProductForm
+                v-model:sending="saving"
+                @saved="onAdded"
+                @cancel="showAddProduct = false"
+            />
         </div>
 
-        <ProductTable class="mt-4" :products="products" />
+        <div role="status">
+            <SavedBanner v-if="notice" :text="notice" />
+        </div>
+
+        <ProductTable class="mt-4" :products="products" @update="openEdit" />
+
+        <ModalDialog v-if="editing" title="Edit Product" :busy="saving" @close="closeEdit">
+            <ProductForm
+                v-model:sending="saving"
+                :product="editing"
+                @saved="onUpdated"
+                @cancel="closeEdit"
+            />
+        </ModalDialog>
     </div>
 </template>
 
 <script setup>
-    import { ref, onBeforeMount, watch } from "vue";
-    import { Notyf } from "notyf";
+    import { ref, onBeforeMount } from "vue";
     import { useRouter } from "vue-router";
     import { useGlobalStore } from "../stores/global";
-    import { api } from "../api";
+    import ModalDialog from "../components/ModalDialog.vue";
+    import ProductForm from "../components/ProductForm.vue";
     import ProductTable from "../components/ProductTable.vue";
+    import SavedBanner from "../components/SavedBanner.vue";
+    import { listAll } from "../lib/admin.js";
+    import { notyf } from "../lib/notify.js";
+    import { errorText } from "../lib/products.js";
 
-    const notyf = new Notyf();
     const router = useRouter();
     const { user } = useGlobalStore();
 
-    const name = ref("");
-    const description = ref("");
-    const price = ref(0);
-    const formError = ref("");
-
-    const isEnabled = ref(false);
     const showAddProduct = ref(false);
+    // The product open in the Edit Product pop-up; null when it is closed.
+    const editing = ref(null);
+    // A form request is running: the pop-up cannot be closed meanwhile.
+    const saving = ref(false);
+    const notice = ref("");
 
     const products = ref([]);
 
-    async function getallProducts() {
+    async function getAllProducts() {
         try {
-            const response = await api.get("/products/all", {
-                headers: {
-                    Authorization: `Bearer ${user.token}`,
-                },
-            });
-
-            products.value = response.data;
+            products.value = await listAll();
         } catch (error) {
-            notyf.error(error.response?.data?.error || "Failed to retrieve products.");
+            notyf.error(errorText(error, "Failed to retrieve products."));
         }
     }
 
-    async function handleSubmit() {
-        formError.value = "";
-        try {
-            const response = await api.post(
-                "/products/",
-                {
-                    name: name.value,
-                    description: description.value,
-                    price: price.value,
-                },
-                {
-                    headers: {
-                        Authorization: `Bearer ${user.token}`,
-                    },
-                },
-            );
+    async function onAdded() {
+        showAddProduct.value = false;
+        await getAllProducts();
+    }
 
-            if (response.status === 201 || response.status === 200) {
-                notyf.success("Product added!");
+    function openEdit(product) {
+        notice.value = "";
+        editing.value = product;
+    }
 
-                name.value = "";
-                description.value = "";
-                price.value = 0;
+    function closeEdit() {
+        if (!saving.value) editing.value = null;
+    }
 
-                showAddProduct.value = false;
-
-                await getallProducts();
-                formError.value = "";
-            }
-        } catch (error) {
-            formError.value = error.response?.data?.error || "Failed to add product.";
-            notyf.error(formError.value);
-        }
+    async function onUpdated({ name }) {
+        editing.value = null;
+        notice.value = `${name} saved.`;
+        await getAllProducts();
     }
 
     function showOrders() {
         router.push("/orders");
     }
-
-    watch([name, description, price], () => {
-        isEnabled.value =
-            name.value.trim() !== "" && description.value.trim() !== "" && price.value >= 0;
-    });
 
     onBeforeMount(() => {
         if (!user.token || !user.isAdmin) {
@@ -130,6 +95,6 @@
             return;
         }
 
-        getallProducts();
+        getAllProducts();
     });
 </script>
