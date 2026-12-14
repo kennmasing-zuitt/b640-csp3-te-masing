@@ -31,7 +31,10 @@
                 :title="themeStore.isDark ? 'Switch to light mode' : 'Switch to dark mode'"
                 @click="themeStore.toggle"
             >
-                <i :class="themeStore.isDark ? 'bi bi-sun' : 'bi bi-moon-stars'" aria-hidden="true"></i>
+                <i
+                    :class="themeStore.isDark ? 'bi bi-sun' : 'bi bi-moon-stars'"
+                    aria-hidden="true"
+                ></i>
             </button>
             <button
                 ref="toggler"
