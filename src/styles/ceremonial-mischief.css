@@ -4,13 +4,16 @@
 :root {
     --cm-margin: 64px;
     --cm-gutter: 24px;
-    --cm-max-width: 1280px;
 
     --cm-radius-sm: 8px;
     --cm-radius-md: 14px;
     --cm-radius-lg: 24px;
     --cm-radius-xl: 36px;
     --cm-radius-full: 999px;
+
+    /* Link and hover text on the page: Primary in light; in dark Primary is a fill, so links use Text (DESIGN.md). */
+    --cm-link: var(--primary);
+    --cm-link-hover: var(--primary-deep);
 
     /* Bootstrap mapped onto the theme tokens. The *-rgb values must be literal, so they repeat per mode below. */
     --bs-body-bg: var(--neutral);
@@ -25,8 +28,8 @@
     --bs-tertiary-bg: var(--surface);
     --bs-heading-color: var(--primary);
     --bs-primary: var(--primary);
-    --bs-link-color: var(--primary);
-    --bs-link-hover-color: var(--primary-deep);
+    --bs-link-color: var(--cm-link);
+    --bs-link-hover-color: var(--cm-link-hover);
     --bs-border-color: var(--border);
     --bs-focus-ring-color: var(--primary);
     --bs-border-radius: var(--cm-radius-md);
@@ -48,25 +51,48 @@
 }
 
 [data-theme="dark"] {
-    --bs-body-bg-rgb: 18, 32, 26;
+    --cm-link: var(--text);
+    --cm-link-hover: var(--text);
+    --bs-body-bg-rgb: 37, 91, 53;
     --bs-body-color-rgb: 243, 239, 228;
     --bs-primary-rgb: 140, 192, 74;
-    --bs-link-color-rgb: 140, 192, 74;
-    --bs-link-hover-color-rgb: 169, 212, 110;
+    --bs-link-color-rgb: 243, 239, 228;
+    --bs-link-hover-color-rgb: 243, 239, 228;
 }
 
 @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-        --bs-body-bg-rgb: 18, 32, 26;
+        --cm-link: var(--text);
+        --cm-link-hover: var(--text);
+        --bs-body-bg-rgb: 37, 91, 53;
         --bs-body-color-rgb: 243, 239, 228;
         --bs-primary-rgb: 140, 192, 74;
-        --bs-link-color-rgb: 140, 192, 74;
-        --bs-link-hover-color-rgb: 169, 212, 110;
+        --bs-link-color-rgb: 243, 239, 228;
+        --bs-link-hover-color-rgb: 243, 239, 228;
     }
 }
 
 html {
     background: var(--neutral);
+}
+
+/* Short pages: fill the window so the footer sits at the bottom. */
+#app {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+#app > .container-max {
+    flex: 1 0 auto;
+}
+
+/* One centred container for all content, capped at --container-max. */
+.container-max {
+    width: 100%;
+    max-width: var(--container-max);
+    margin-inline: auto;
 }
 
 body {
@@ -119,7 +145,7 @@ body {
 .price {
     font: 500 1.25rem/1.2 var(--font-body);
     font-variant-numeric: tabular-nums;
-    color: var(--primary-deep);
+    color: var(--text);
 }
 
 .kanji {
@@ -129,19 +155,17 @@ body {
 }
 
 .page {
-    max-width: calc(var(--cm-max-width) + 2 * var(--cm-margin));
-    margin: 0 auto;
     padding: var(--cm-gutter) var(--cm-margin) 112px;
 }
 
 /* Nav bar */
 
 .cm-nav {
-    --bs-navbar-padding-x: var(--cm-margin);
+    --bs-navbar-padding-x: 0;
     --bs-navbar-padding-y: 0;
     --bs-navbar-color: var(--text);
-    --bs-navbar-hover-color: var(--primary);
-    --bs-navbar-active-color: var(--primary);
+    --bs-navbar-hover-color: var(--cm-link);
+    --bs-navbar-active-color: var(--cm-link);
     --bs-navbar-brand-color: var(--primary);
     --bs-navbar-brand-hover-color: var(--primary-deep);
     --bs-navbar-toggler-border-color: transparent;
@@ -150,6 +174,15 @@ body {
     min-height: 72px;
     background: var(--neutral);
     border-bottom: 1px solid var(--border);
+}
+
+.cm-nav-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 71px;
+    padding-inline: var(--cm-margin);
 }
 
 .cm-brand {
@@ -225,7 +258,7 @@ body {
     border: 2px solid var(--primary);
     border-radius: var(--cm-radius-full);
     background: var(--surface);
-    color: var(--primary);
+    color: var(--btn-secondary-text);
     font-size: 1.125rem;
     transition:
         background-color 0.2s ease-out,
@@ -234,7 +267,7 @@ body {
 
 .theme-switch:hover {
     background: var(--wash);
-    color: var(--primary-deep);
+    color: var(--btn-secondary-hover-text);
 }
 
 .theme-switch:focus-visible {
@@ -255,7 +288,7 @@ body {
     padding: 4px 8px;
     border-radius: var(--cm-radius-sm);
     background: var(--wash);
-    color: var(--text);
+    color: var(--on-fill);
 }
 
 /* Buttons: pills, label type, 52px tall. One primary per view. */
@@ -299,13 +332,13 @@ body {
 }
 
 .btn-secondary {
-    --bs-btn-color: var(--primary);
+    --bs-btn-color: var(--btn-secondary-text);
     --bs-btn-bg: var(--surface);
     --bs-btn-border-color: var(--primary);
-    --bs-btn-hover-color: var(--primary-deep);
+    --bs-btn-hover-color: var(--btn-secondary-hover-text);
     --bs-btn-hover-bg: var(--wash);
     --bs-btn-hover-border-color: var(--primary);
-    --bs-btn-active-color: var(--primary-deep);
+    --bs-btn-active-color: var(--btn-secondary-hover-text);
     --bs-btn-active-bg: var(--wash);
     --bs-btn-active-border-color: var(--primary);
     --bs-btn-disabled-color: var(--text-muted);
@@ -480,11 +513,320 @@ body {
     color: var(--on-error);
 }
 
+/* Footer: Band fill, On-band text; the background spans the window, the content sits in the container. */
+
+.cm-footer {
+    background: var(--band);
+    color: var(--on-band);
+}
+
+.cm-footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 48px var(--cm-margin);
+}
+
+.cm-footer-brand {
+    display: block;
+    font: 400 3rem/1 var(--font-heading);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+}
+
+.cm-footer-line,
+.cm-footer-copy {
+    margin: 12px 0 0;
+}
+
+.cm-footer-line {
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+.cm-footer-end {
+    text-align: right;
+}
+
+.cm-footer-kanji {
+    display: block;
+    font: 900 1.75rem/1.15 var(--font-kanji);
+    color: var(--secondary);
+}
+
+.cm-footer-copy {
+    margin-top: 8px;
+}
+
+/* Products catalog and Product page. Tokens only. */
+
+.cm-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: 24px;
+}
+
+.cm-hero .display {
+    margin-top: 0;
+    font-size: 5rem;
+    line-height: 1;
+    color: var(--hero-heading);
+}
+
+.cm-hero .cm-hero-tagline {
+    margin: 16px 0 0;
+    font-size: 1rem;
+    color: var(--on-fill);
+}
+
+.cm-hero-bowl {
+    display: block;
+    width: 100%;
+    max-width: 560px;
+    height: auto;
+    justify-self: center;
+    border-radius: var(--cm-radius-lg);
+}
+
+.cm-catalog {
+    padding: 48px 0 96px;
+}
+
+.cm-catalog-title {
+    margin-bottom: 32px;
+    font-size: 2.5rem;
+    line-height: 1;
+    color: var(--primary);
+}
+
+.cm-product-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.cm-product-card {
+    --bs-card-bg: var(--surface);
+    --bs-card-color: var(--text);
+    --bs-card-border-color: var(--border);
+    --bs-card-border-radius: var(--cm-radius-lg);
+    --bs-card-inner-border-radius: var(--cm-radius-md);
+    --bs-card-spacer-x: 0;
+    --bs-card-spacer-y: 0;
+    --bs-card-title-color: var(--text);
+    gap: 8px;
+    height: 100%;
+    padding: 12px;
+    transition: box-shadow 0.2s ease-out;
+}
+
+.cm-product-card:hover {
+    box-shadow: var(--rim);
+}
+
+.cm-product-well {
+    display: block;
+    border-radius: var(--cm-radius-md);
+    background: var(--wash);
+    overflow: hidden;
+}
+
+.cm-tin {
+    display: block;
+}
+
+.cm-tin img {
+    width: 100%;
+    height: auto;
+}
+
+/* A product's own tin sits at 80% of the well, centred. */
+.cm-tin .cm-tin-own {
+    display: block;
+    width: 80%;
+    margin: 10% auto;
+}
+
+.cm-tin .cm-tin-light {
+    display: block;
+}
+
+.cm-tin .cm-tin-dark {
+    display: none;
+}
+
+[data-theme="dark"] .cm-tin .cm-tin-light {
+    display: none;
+}
+
+[data-theme="dark"] .cm-tin .cm-tin-dark {
+    display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .cm-tin .cm-tin-light {
+        display: none;
+    }
+
+    :root:not([data-theme="light"]) .cm-tin .cm-tin-dark {
+        display: block;
+    }
+}
+
+.cm-product-body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.cm-product-name {
+    margin: 8px 0 0;
+    font-size: 1.25rem;
+    line-height: 1.1;
+    color: var(--text);
+}
+
+.cm-product-description {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--text-muted);
+}
+
+.cm-product-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 8px;
+}
+
+.cm-product-price {
+    font: 500 1.125rem/1.2 var(--font-body);
+    font-variant-numeric: tabular-nums;
+    color: var(--text);
+}
+
+.cm-details {
+    --bs-btn-padding-x: 20px;
+    min-width: 44px;
+    height: 44px;
+}
+
+.cm-product-page {
+    padding: 24px 0 96px;
+}
+
+.cm-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    color: var(--text);
+    text-decoration: none;
+}
+
+.cm-product-detail {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    margin-top: 16px;
+}
+
+.cm-product-well-large {
+    border-radius: var(--cm-radius-xl);
+}
+
+.cm-product-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 16px;
+}
+
+.cm-product-title {
+    font-size: 2.5rem;
+    line-height: 1;
+    color: var(--primary);
+    text-align: center;
+}
+
+.cm-product-info .cm-product-description {
+    font-size: 1.125rem;
+    color: var(--text);
+}
+
+.cm-product-info .cm-product-price {
+    margin: 0;
+    font-size: 1.75rem;
+    color: var(--text);
+}
+
+.cm-guest-block {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    max-width: 520px;
+}
+
+.cm-guest-block p {
+    margin: 0;
+}
+
+@media (min-width: 992px) {
+    .cm-product-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 24px;
+    }
+
+    .cm-product-card {
+        padding: 16px;
+    }
+
+    .cm-hero {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    /* Size the word to its column so the bowl never covers it; 9rem is the Figma size from ~1200px. */
+    .cm-hero .display {
+        font-size: clamp(5rem, calc((100vw - 280px) / 6.4), 9rem);
+    }
+
+    .cm-catalog-title {
+        font-size: 3rem;
+    }
+
+    .cm-product-detail {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 80px;
+        align-items: center;
+    }
+
+    .cm-product-title {
+        font-size: 5rem;
+    }
+}
+
 /* Phone */
 
 @media (max-width: 767.98px) {
     :root {
         --cm-margin: 20px;
+    }
+
+    .cm-footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .cm-footer-end {
+        text-align: left;
     }
 
     .cm-nav .navbar-nav {
