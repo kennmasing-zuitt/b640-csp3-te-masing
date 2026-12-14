@@ -6,15 +6,11 @@ const darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
 
 // Light or dark. A saved choice wins; otherwise follow the device setting.
 export const useThemeStore = defineStore("theme", () => {
-  const saved = localStorage.getItem(STORAGE_KEY);
-  const theme = ref(
-    saved === "light" || saved === "dark"
-      ? saved
-      : darkQuery.matches
-        ? "dark"
-        : "light",
-  );
-  const isDark = computed(() => theme.value === "dark");
+    const saved = localStorage.getItem(STORAGE_KEY);
+    const theme = ref(
+        saved === "light" || saved === "dark" ? saved : darkQuery.matches ? "dark" : "light",
+    );
+    const isDark = computed(() => theme.value === "dark");
 
   function toggle() {
     theme.value = isDark.value ? "light" : "dark";
@@ -27,11 +23,9 @@ export const useThemeStore = defineStore("theme", () => {
       theme.value = event.matches ? "dark" : "light";
   });
 
-  watch(
-    theme,
-    (value) => document.documentElement.setAttribute("data-theme", value),
-    { immediate: true },
-  );
+    watch(theme, (value) => document.documentElement.setAttribute("data-theme", value), {
+        immediate: true,
+    });
 
   return { theme, isDark, toggle };
 });

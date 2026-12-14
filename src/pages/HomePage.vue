@@ -14,14 +14,12 @@ function handleClick() {
 </script>
 
 <template>
-  <section class="hero-band">
-    <div class="label">Pinia counter</div>
-    <h1 class="display">Home</h1>
-    <p>
-      Count: <span class="price">{{ count }}</span> (double: {{ double }})
-    </p>
-    <button type="button" class="btn btn-primary" @click="handleClick">
-      Add one
-    </button>
-  </section>
+    <section class="hero-band">
+        <div class="label">Pinia counter</div>
+        <h1 class="display">Home</h1>
+        <p>
+            Count: <span class="price">{{ count }}</span> (double: {{ double }})
+        </p>
+        <button type="button" class="btn btn-primary" @click="handleClick">Add one</button>
+    </section>
 </template>

@@ -17,52 +17,44 @@ watch(
 </script>
 
 <template>
-  <nav class="navbar navbar-expand-md cm-nav" aria-label="Main">
-    <RouterLink class="navbar-brand cm-brand" to="/">
-      <span class="cm-brand-name">Pika Cha</span>
-      <span class="label origin-highlight">Uji · Kyoto</span>
-    </RouterLink>
-    <div class="cm-nav-actions">
-      <button
-        type="button"
-        class="theme-switch"
-        :aria-pressed="themeStore.isDark"
-        aria-label="Dark mode"
-        :title="
-          themeStore.isDark ? 'Switch to light mode' : 'Switch to dark mode'
-        "
-        @click="themeStore.toggle"
-      >
-        <i
-          :class="themeStore.isDark ? 'bi bi-sun' : 'bi bi-moon-stars'"
-          aria-hidden="true"
-        ></i>
-      </button>
-      <button
-        ref="toggler"
-        class="navbar-toggler"
-        type="button"
-        data-bs-toggle="collapse"
-        data-bs-target="#main-nav"
-        aria-controls="main-nav"
-        aria-expanded="false"
-        aria-label="Toggle navigation"
-      >
-        <span class="navbar-toggler-icon"></span>
-      </button>
-    </div>
-    <div
-      id="main-nav"
-      ref="menu"
-      class="collapse navbar-collapse justify-content-end"
-    >
-      <div class="navbar-nav">
-        <RouterLink class="nav-link" to="/">Home</RouterLink>
-        <RouterLink class="nav-link" to="/about">About</RouterLink>
-        <RouterLink class="nav-link" to="/register">Register</RouterLink>
-        <RouterLink class="nav-link" to="/login">Login</RouterLink>
-      </div>
-    </div>
-  </nav>
-  <main class="page"><RouterView /></main>
+    <nav class="navbar navbar-expand-md cm-nav" aria-label="Main">
+        <RouterLink class="navbar-brand cm-brand" to="/">
+            <span class="cm-brand-name">Pika Cha</span>
+            <span class="label origin-highlight">Uji · Kyoto</span>
+        </RouterLink>
+        <div class="cm-nav-actions">
+            <button
+                type="button"
+                class="theme-switch"
+                :aria-pressed="themeStore.isDark"
+                aria-label="Dark mode"
+                :title="themeStore.isDark ? 'Switch to light mode' : 'Switch to dark mode'"
+                @click="themeStore.toggle"
+            >
+                <i
+                    :class="themeStore.isDark ? 'bi bi-sun' : 'bi bi-moon-stars'"
+                    aria-hidden="true"
+                ></i>
+            </button>
+            <button
+                ref="toggler"
+                class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#main-nav"
+                aria-controls="main-nav"
+                aria-expanded="false"
+                aria-label="Toggle navigation"
+            >
+                <span class="navbar-toggler-icon"></span>
+            </button>
+        </div>
+        <div id="main-nav" ref="menu" class="collapse navbar-collapse justify-content-end">
+            <div class="navbar-nav">
+                <RouterLink class="nav-link" to="/">Home</RouterLink>
+                <RouterLink class="nav-link" to="/about">About</RouterLink>
+            </div>
+        </div>
+    </nav>
+    <main class="page"><RouterView /></main>
 </template>

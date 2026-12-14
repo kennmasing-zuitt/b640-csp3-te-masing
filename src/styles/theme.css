@@ -2,55 +2,33 @@
 @import url("https://fonts.googleapis.com/css2?family=Anton&family=Noto+Sans+JP:wght@300;400;500&family=Noto+Serif+JP:wght@900&display=swap");
 
 :root {
-  --primary: #345c36;
-  --on-primary: #f3efe4;
-  --primary-deep: #1e3522;
-  --secondary: #e289b3;
-  --secondary-text: #a3346a;
-  --tertiary: #7db53c;
-  --wash: #f7d0e1;
-  --neutral: #f3efe4;
-  --surface: #fbf9f4;
-  --text: #1e3522;
-  --text-muted: #56664f;
-  --border: #d9d3c4;
-  --error: #a8321e;
-  --on-error: #fbf9f4;
-  --on-fill: #1e3522; /* text on Sakura / Wash / Leaf fills */
-  --illustration-line: #345c36;
-  --illustration-rim: #f3efe4;
+    --primary: #345c36;
+    --on-primary: #f3efe4;
+    --primary-deep: #1e3522;
+    --secondary: #e289b3;
+    --secondary-text: #a3346a;
+    --tertiary: #7db53c;
+    --wash: #f7d0e1;
+    --neutral: #f3efe4;
+    --surface: #fbf9f4;
+    --text: #1e3522;
+    --text-muted: #56664f;
+    --border: #d9d3c4;
+    --error: #a8321e;
+    --on-error: #fbf9f4;
+    --on-fill: #1e3522; /* text on Sakura / Wash / Leaf fills */
+    --illustration-line: #345c36;
+    --illustration-rim: #f3efe4;
 
-  --font-heading: "Anton", "Arial Narrow", sans-serif;
-  --font-body: "Noto Sans JP", system-ui, sans-serif;
-  --font-kanji: "Noto Serif JP", serif;
+    --font-heading: "Anton", "Arial Narrow", sans-serif;
+    --font-body: "Noto Sans JP", system-ui, sans-serif;
+    --font-kanji: "Noto Serif JP", serif;
 
-  --rim: 0 0 0 3px var(--neutral), 0 0 0 5px var(--primary);
-  color-scheme: light;
+    --rim: 0 0 0 3px var(--neutral), 0 0 0 5px var(--primary);
+    color-scheme: light;
 }
 
 [data-theme="dark"] {
-  --primary: #8cc04a;
-  --on-primary: #12201a;
-  --primary-deep: #a9d46e;
-  --secondary: #ee9cc3;
-  --secondary-text: #ee9cc3;
-  --tertiary: #8cc04a;
-  --wash: #3b2431;
-  --neutral: #12201a;
-  --surface: #1b2e22;
-  --text: #f3efe4;
-  --text-muted: #aeb8a6;
-  --border: #3e5a44;
-  --error: #ff8a73;
-  --on-error: #12201a;
-  --on-fill: #12201a;
-  --illustration-line: #f3efe4;
-  --illustration-rim: #12201a;
-  color-scheme: dark;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
     --primary: #8cc04a;
     --on-primary: #12201a;
     --primary-deep: #a9d46e;
@@ -69,5 +47,27 @@
     --illustration-line: #f3efe4;
     --illustration-rim: #12201a;
     color-scheme: dark;
-  }
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        --primary: #8cc04a;
+        --on-primary: #12201a;
+        --primary-deep: #a9d46e;
+        --secondary: #ee9cc3;
+        --secondary-text: #ee9cc3;
+        --tertiary: #8cc04a;
+        --wash: #3b2431;
+        --neutral: #12201a;
+        --surface: #1b2e22;
+        --text: #f3efe4;
+        --text-muted: #aeb8a6;
+        --border: #3e5a44;
+        --error: #ff8a73;
+        --on-error: #12201a;
+        --on-fill: #12201a;
+        --illustration-line: #f3efe4;
+        --illustration-rim: #12201a;
+        color-scheme: dark;
+    }
 }
