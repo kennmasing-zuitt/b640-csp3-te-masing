@@ -9,11 +9,15 @@ import { createPinia } from "pinia";
 import { createApp } from "vue";
 import App from "./App.vue";
 import { router } from "./router.js";
+import { useGlobalStore } from "./stores/global.js";
 
 const app = createApp(App);
 
-app.use(router);
-
 app.use(createPinia());
+
+// Restore the logged-in user from the saved token before routes run.
+useGlobalStore().loadUser();
+
+app.use(router);
 
 app.mount("#app");
