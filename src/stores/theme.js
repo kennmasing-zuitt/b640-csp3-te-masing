@@ -12,19 +12,20 @@ export const useThemeStore = defineStore("theme", () => {
     );
     const isDark = computed(() => theme.value === "dark");
 
-    function toggle() {
-        theme.value = isDark.value ? "light" : "dark";
-        localStorage.setItem(STORAGE_KEY, theme.value);
-    }
+  function toggle() {
+    theme.value = isDark.value ? "light" : "dark";
+    localStorage.setItem(STORAGE_KEY, theme.value);
+  }
 
-    // Until the user picks, keep following the device setting.
-    darkQuery.addEventListener("change", (event) => {
-        if (!localStorage.getItem(STORAGE_KEY)) theme.value = event.matches ? "dark" : "light";
-    });
+  // Until the user picks, keep following the device setting.
+  darkQuery.addEventListener("change", (event) => {
+    if (!localStorage.getItem(STORAGE_KEY))
+      theme.value = event.matches ? "dark" : "light";
+  });
 
     watch(theme, (value) => document.documentElement.setAttribute("data-theme", value), {
         immediate: true,
     });
 
-    return { theme, isDark, toggle };
+  return { theme, isDark, toggle };
 });

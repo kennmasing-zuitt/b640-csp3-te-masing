@@ -53,6 +53,8 @@
             <div class="navbar-nav">
                 <RouterLink class="nav-link" to="/">Home</RouterLink>
                 <RouterLink class="nav-link" to="/about">About</RouterLink>
+                <RouterLink class="nav-link" to="/register">Register</RouterLink>
+                <RouterLink class="nav-link" to="/login">Login</RouterLink>
             </div>
         </div>
     </nav>
