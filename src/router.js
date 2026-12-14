@@ -4,7 +4,7 @@ import AboutPage from "./pages/AboutPage.vue";
 import ErrorPage from "./pages/ErrorPage.vue";
 import RegisterPage from "./pages/RegisterPage.vue";
 import LoginPage from "./pages/LoginPage.vue";
-import ProductsPage from "./pages/ProductsPage.vue";
+import ProductsView from "./pages/ProductsView.vue";
 import ProductPage from "./pages/ProductPage.vue";
 
 import { useGlobalStore } from "./stores/global.js";
@@ -33,7 +33,7 @@ export const router = createRouter({
                 guestOnly: true,
             },
         },
-        { path: "/products", name: "Products", component: ProductsPage },
+        { path: "/products", name: "Products", component: ProductsView },
         { path: "/products/:productId", name: "Product", component: ProductPage },
         { path: "/:pathMatch(.*)*", name: "Error", component: ErrorPage },
     ],
