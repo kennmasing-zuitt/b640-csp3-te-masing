@@ -4,6 +4,7 @@ import AboutPage from "./pages/AboutPage.vue";
 import ErrorPage from "./pages/ErrorPage.vue";
 import RegisterPage from "./pages/RegisterPage.vue";
 import LoginPage from "./pages/LoginPage.vue";
+import AdminDashboard from "./pages/AdminDashboard.vue"
 
 export const router = createRouter({
     history: createWebHistory(),
@@ -13,5 +14,7 @@ export const router = createRouter({
         { path: "/:pathMatch(.*)*", name: "Error", component: ErrorPage },
         { path: "/register", name: "Register", component: RegisterPage },
         { path: "/login", name: "Login", component: LoginPage },
+        { path: "/admindashboard", name: "admin", component: AdminDashboard },
     ],
+    
 });
