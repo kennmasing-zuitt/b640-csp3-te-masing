@@ -864,3 +864,402 @@ body {
         font-size: 9rem;
     }
 }
+
+/* Admin dashboard: products table and the Available / Unavailable chip. Tokens only. */
+
+.cm-chip {
+    display: inline-block;
+    padding: 4px 14px;
+    border: 1px solid transparent;
+    border-radius: var(--cm-radius-full);
+    font: 500 0.75rem/1.2 var(--font-body);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.cm-chip-active {
+    background: var(--tertiary);
+    color: var(--on-fill);
+}
+
+.cm-chip-inactive {
+    border-color: var(--border);
+    background: transparent;
+    color: var(--text-muted);
+}
+
+.cm-admin-table {
+    width: 100%;
+    border-spacing: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--cm-radius-lg);
+    background: var(--surface);
+    color: var(--text);
+    overflow: hidden;
+}
+
+.cm-admin-table th {
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--border);
+    font: 500 0.75rem/1.2 var(--font-body);
+    letter-spacing: 0.14em;
+    text-align: left;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+.cm-admin-table td {
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+}
+
+.cm-admin-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.cm-admin-name {
+    font-weight: 500;
+}
+
+.cm-admin-name,
+.cm-admin-description {
+    overflow-wrap: anywhere;
+}
+
+.cm-admin-description {
+    color: var(--text-muted);
+}
+
+.cm-admin-price {
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.cm-admin-actions {
+    white-space: nowrap;
+}
+
+.cm-admin-empty {
+    text-align: center;
+    color: var(--text-muted);
+}
+
+/* Below 1100: no header row, one card per product (name + chip, description, price + actions). */
+@media (max-width: 1099.98px) {
+    .cm-admin-table,
+    .cm-admin-table tbody {
+        display: block;
+        border: 0;
+        background: transparent;
+    }
+
+    .cm-admin-table thead {
+        display: none;
+    }
+
+    .cm-admin-table tbody {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .cm-admin-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas:
+            "name status"
+            "description description"
+            "price actions";
+        align-items: center;
+        column-gap: 12px;
+        padding: 20px;
+        border: 1px solid var(--border);
+        border-radius: var(--cm-radius-lg);
+        background: var(--surface);
+    }
+
+    .cm-admin-table td {
+        display: block;
+        padding: 0;
+        border: 0;
+    }
+
+    .cm-admin-name {
+        grid-area: name;
+        font-size: 1.125rem;
+    }
+
+    .cm-admin-status {
+        grid-area: status;
+    }
+
+    .cm-admin-description {
+        grid-area: description;
+        margin-top: 8px;
+    }
+
+    .cm-admin-price {
+        grid-area: price;
+        margin-top: 12px;
+        font-weight: 500;
+    }
+
+    .cm-admin-actions {
+        grid-area: actions;
+        margin-top: 4px;
+    }
+}
+
+/* From 1100: fixed columns so a long word wraps inside its cell instead of squeezing the others. */
+@media (min-width: 1100px) {
+    .cm-admin-table {
+        table-layout: fixed;
+    }
+
+    .cm-admin-table th:nth-child(1) {
+        width: 22%;
+    }
+
+    .cm-admin-table th:nth-child(3) {
+        width: 120px;
+    }
+
+    .cm-admin-table th:nth-child(4) {
+        width: 190px;
+    }
+
+    .cm-admin-table th:nth-child(5) {
+        width: 240px;
+    }
+}
+
+/* Order History page */
+
+.cm-orders-page {
+    padding: 24px 0 96px;
+}
+
+.cm-orders-title {
+    margin: 16px 0 32px;
+    font-size: 2.5rem;
+    line-height: 1;
+    color: var(--primary);
+}
+
+.cm-empty {
+    margin: 0;
+    color: var(--text-muted);
+}
+
+.cm-orders {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.cm-order-group {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 24px;
+}
+
+.cm-order-user {
+    margin: 0;
+    font: 500 1.25rem/1.3 var(--font-body);
+    color: var(--text);
+    overflow-wrap: anywhere;
+}
+
+.cm-order {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.cm-order-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+}
+
+.cm-order-date {
+    margin: 0;
+    font: 500 1.125rem/1.3 var(--font-body);
+    color: var(--text);
+}
+
+.cm-order-items {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.cm-order-items li {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    overflow-wrap: anywhere;
+}
+
+.cm-order-total {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 0;
+}
+
+.cm-order-amount {
+    flex: none;
+    font-variant-numeric: tabular-nums;
+}
+
+.cm-order-total .cm-order-amount {
+    font: 500 1.25rem/1.3 var(--font-body);
+}
+
+@media (min-width: 992px) {
+    .cm-orders-title {
+        font-size: 5rem;
+    }
+}
+
+/* Row buttons: 44px hit area. Update is a text button (Figma "Edit"); Disable / Activate are pills. */
+
+.cm-row-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.cm-row-update {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: var(--cm-radius-full);
+    background: transparent;
+    color: var(--text);
+    font: 500 0.75rem/1.2 var(--font-body);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.cm-row-update:hover {
+    color: var(--cm-link);
+    text-decoration: underline;
+}
+
+.cm-row-update:focus-visible {
+    border-radius: var(--cm-radius-full);
+}
+
+/* Add / Update form buttons */
+
+.cm-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+/* Saved banner (Figma "saved" frames): filled Leaf strip with a check icon. */
+
+.cm-alert {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 20px;
+    padding: 12px 16px;
+    border-radius: var(--cm-radius-md);
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+.cm-alert-success {
+    background: var(--tertiary);
+    color: var(--on-fill);
+}
+
+/* Pop-up form (Edit Product): a card over a 40% Primary Deep scrim. */
+
+.cm-modal-scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 1080;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    overflow-y: auto;
+    padding: 12px;
+    background: color-mix(in srgb, var(--primary-deep) 40%, transparent);
+}
+
+.cm-modal {
+    width: 100%;
+    max-width: 560px;
+    padding: 24px;
+    border-radius: var(--cm-radius-xl);
+    background: var(--surface);
+    color: var(--text);
+}
+
+.cm-modal-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.cm-modal-title {
+    font-size: 2.5rem;
+    line-height: 1;
+    color: var(--primary);
+}
+
+.cm-modal-close {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: var(--cm-radius-full);
+    background: transparent;
+    color: var(--text);
+    font-size: 1.125rem;
+}
+
+.cm-modal-close:focus-visible {
+    border-radius: var(--cm-radius-full);
+}
+
+@media (min-width: 768px) {
+    .cm-modal-scrim {
+        align-items: center;
+        padding: 24px;
+    }
+
+    .cm-modal {
+        margin-block: auto;
+        padding: 40px;
+    }
+}
+
+.cm-row-button {
+    --bs-btn-padding-x: 20px;
+    min-width: 44px;
+    height: 44px;
+}
