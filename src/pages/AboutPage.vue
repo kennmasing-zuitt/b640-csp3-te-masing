@@ -1,8 +1,8 @@
 <script setup>
-import { storeToRefs } from "pinia";
-import { useCounterStore } from "../stores/counter.js";
+    import { storeToRefs } from "pinia";
+    import { useCounterStore } from "../stores/counter.js";
 
-const { count } = storeToRefs(useCounterStore());
+    const { count } = storeToRefs(useCounterStore());
 </script>
 
 <template>
