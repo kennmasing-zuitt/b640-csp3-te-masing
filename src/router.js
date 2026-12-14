@@ -4,11 +4,16 @@ import AboutPage from "./pages/AboutPage.vue";
 import ErrorPage from "./pages/ErrorPage.vue";
 import RegisterPage from "./pages/RegisterPage.vue";
 import LoginPage from "./pages/LoginPage.vue";
+import ProductsPage from "./pages/ProductsPage.vue";
+import ProductPage from "./pages/ProductPage.vue";
 
 import { useGlobalStore } from "./stores/global.js";
 
 export const router = createRouter({
     history: createWebHistory(),
+    scrollBehavior(to, from, savedPosition) {
+        return savedPosition || { top: 0 };
+    },
     routes: [
         { path: "/", name: "Home", component: HomePage },
         { path: "/about", name: "About", component: AboutPage },
@@ -28,6 +33,8 @@ export const router = createRouter({
                 guestOnly: true,
             },
         },
+        { path: "/products", name: "Products", component: ProductsPage },
+        { path: "/products/:productId", name: "Product", component: ProductPage },
         { path: "/:pathMatch(.*)*", name: "Error", component: ErrorPage },
     ],
 });
