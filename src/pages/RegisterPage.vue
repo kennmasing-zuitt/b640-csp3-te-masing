@@ -1,6 +1,7 @@
 <script setup>
     import { watch, ref } from "vue";
     import { Notyf } from "notyf";
+    import heroBowl from "../assets/hero-bowl-light.jpg";
     import { useRouter } from "vue-router";
     import { api } from "../api.js";
 
@@ -86,100 +87,109 @@
 </script>
 
 <template>
-    <form @submit.prevent="handleSubmit">
-        <h1 class="my-5 text-center">Register</h1>
-        <p class="mb-4">Create an account.</p>
-
-        <div class="mb-3">
-            <label for="registerFirstName" class="form-label"> First Name </label>
-            <input
-                id="registerFirstName"
-                v-model.trim="firstName"
-                type="text"
-                class="form-control"
-                placeholder="Enter First Name"
-                required
-            />
+    <section class="cm-auth row">
+        <div class="cm-auth-art col-12 col-md-6">
+            <img class="img-fluid" :src="heroBowl" alt="" />
         </div>
+        <div class="cm-auth-form col-12 col-md-6">
+            <form @submit.prevent="handleSubmit">
+                <h1 class="h-anton cm-auth-title my-5 text-center">Register</h1>
+                <p class="cm-auth-lead mb-4">Create an account.</p>
 
-        <div class="mb-3">
-            <label for="registerLastName" class="form-label"> Last Name </label>
-            <input
-                id="registerLastName"
-                v-model.trim="lastName"
-                type="text"
-                class="form-control"
-                placeholder="Enter Last Name"
-                required
-            />
+                <div class="mb-3">
+                    <label for="registerFirstName" class="form-label"> First Name </label>
+                    <input
+                        id="registerFirstName"
+                        v-model.trim="firstName"
+                        type="text"
+                        class="form-control"
+                        placeholder="Enter First Name"
+                        required
+                    />
+                </div>
+
+                <div class="mb-3">
+                    <label for="registerLastName" class="form-label"> Last Name </label>
+                    <input
+                        id="registerLastName"
+                        v-model.trim="lastName"
+                        type="text"
+                        class="form-control"
+                        placeholder="Enter Last Name"
+                        required
+                    />
+                </div>
+
+                <div class="mb-3">
+                    <label for="registerEmail" class="form-label"> Email </label>
+                    <input
+                        id="registerEmail"
+                        v-model.trim="email"
+                        type="email"
+                        class="form-control"
+                        placeholder="Enter Email"
+                        required
+                    />
+                </div>
+
+                <div class="mb-3">
+                    <label for="registerMobileNumber" class="form-label"> Mobile Number </label>
+                    <input
+                        id="registerMobileNumber"
+                        v-model="mobileNumber"
+                        type="tel"
+                        class="form-control"
+                        placeholder="Enter 11-digit Mobile Number"
+                        maxlength="11"
+                        pattern="[0-9]{11}"
+                        required
+                    />
+                </div>
+
+                <div class="mb-3">
+                    <label for="registerPassword" class="form-label"> Password </label>
+                    <input
+                        id="registerPassword"
+                        v-model="password"
+                        type="password"
+                        class="form-control"
+                        placeholder="Enter Password (minimum 8 characters)"
+                        minlength="8"
+                        required
+                    />
+                </div>
+
+                <div class="mb-3">
+                    <label for="registerVerifyPassword" class="form-label">
+                        Confirm Password
+                    </label>
+                    <input
+                        id="registerVerifyPassword"
+                        v-model="verifyPassword"
+                        type="password"
+                        class="form-control"
+                        placeholder="Confirm Password"
+                        required
+                    />
+                </div>
+
+                <div v-if="errorMessage" class="error-banner mb-3" role="alert">
+                    <i class="bi bi-exclamation-circle" aria-hidden="true"></i>
+                    <span>{{ errorMessage }}</span>
+                </div>
+
+                <button
+                    type="submit"
+                    class="btn btn-primary btn-block cm-auth-submit"
+                    :disabled="!isEnabled || isSubmitting"
+                >
+                    {{ isSubmitting ? "Registering..." : "Register" }}
+                </button>
+            </form>
+            <p class="cm-auth-switch">
+                Already have an account?
+                <RouterLink to="/login">Click here</RouterLink> to log in.
+            </p>
         </div>
-
-        <div class="mb-3">
-            <label for="registerEmail" class="form-label"> Email </label>
-            <input
-                id="registerEmail"
-                v-model.trim="email"
-                type="email"
-                class="form-control"
-                placeholder="Enter Email"
-                required
-            />
-        </div>
-
-        <div class="mb-3">
-            <label for="registerMobileNumber" class="form-label"> Mobile Number </label>
-            <input
-                id="registerMobileNumber"
-                v-model="mobileNumber"
-                type="tel"
-                class="form-control"
-                placeholder="Enter 11-digit Mobile Number"
-                maxlength="11"
-                pattern="[0-9]{11}"
-                required
-            />
-        </div>
-
-        <div class="mb-3">
-            <label for="registerPassword" class="form-label"> Password </label>
-            <input
-                id="registerPassword"
-                v-model="password"
-                type="password"
-                class="form-control"
-                placeholder="Enter Password (minimum 8 characters)"
-                minlength="8"
-                required
-            />
-        </div>
-
-        <div class="mb-3">
-            <label for="registerVerifyPassword" class="form-label"> Confirm Password </label>
-            <input
-                id="registerVerifyPassword"
-                v-model="verifyPassword"
-                type="password"
-                class="form-control"
-                placeholder="Confirm Password"
-                required
-            />
-        </div>
-
-        <div v-if="errorMessage" class="error-banner mb-3" role="alert">
-            <i class="bi bi-exclamation-circle" aria-hidden="true"></i>
-            <span>{{ errorMessage }}</span>
-        </div>
-
-        <button
-            type="submit"
-            class="btn btn-primary btn-block"
-            :disabled="!isEnabled || isSubmitting"
-        >
-            {{ isSubmitting ? "Registering..." : "Register" }}
-        </button>
-    </form>
-    <p>
-        Already have an account?
-        <RouterLink to="/login">Click here</RouterLink> to log in.
-    </p>
+    </section>
 </template>
