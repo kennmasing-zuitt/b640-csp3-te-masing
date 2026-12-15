@@ -7,6 +7,7 @@ import LoginPage from "./pages/LoginPage.vue";
 import ProductsView from "./pages/ProductsView.vue";
 import ProductPage from "./pages/ProductPage.vue";
 import OrdersPage from "./pages/OrdersPage.vue";
+import CartPage from "./pages/CartPage.vue"
 
 import { useGlobalStore } from "./stores/global.js";
 
@@ -44,6 +45,7 @@ export const router = createRouter({
                 adminOnly: true,
             },
         },
+        { path: "/cart", name: "CartPage", component: CartPage },
         { path: "/:pathMatch(.*)*", name: "Error", component: ErrorPage },
     ],
 });
