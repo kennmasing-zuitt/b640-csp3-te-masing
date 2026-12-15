@@ -5,3 +5,9 @@ export async function addToCart(productId, quantity, subtotal) {
 
     return data;
 }
+
+export async function updateCartQuantity(productId, newQuantity) {
+    const { data } = await api.patch(`/cart/update-cart-quantity`, { productId, newQuantity });
+
+    return data;
+}
