@@ -1418,6 +1418,19 @@ body {
     }
 }
 
+/* Featured products on the home page: always one card per row. */
+
+.cm-featured {
+    padding: 48px 0 96px;
+}
+
+.cm-featured-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    max-width: 640px;
+}
+
 /* Row buttons: 44px hit area. Update is a text button (Figma "Edit"); Disable / Activate are pills. */
 
 .cm-row-actions {

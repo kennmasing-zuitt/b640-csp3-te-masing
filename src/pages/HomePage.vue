@@ -1,6 +1,7 @@
 <script setup>
     import { Notyf } from "notyf";
     import { storeToRefs } from "pinia";
+    import FeaturedSection from "../components/FeaturedSection.vue";
     import { useCounterStore } from "../stores/counter.js";
 
     const notyf = new Notyf();
@@ -22,4 +23,5 @@
         </p>
         <button type="button" class="btn btn-primary" @click="handleClick">Add one</button>
     </section>
+    <FeaturedSection />
 </template>
