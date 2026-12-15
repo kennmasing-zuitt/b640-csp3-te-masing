@@ -49,7 +49,7 @@
         <p v-else-if="empty" class="cm-empty">No orders yet.</p>
         <div v-else class="cm-orders">
             <article v-for="group in groups" :key="group.userId" class="cm-card cm-order-group">
-                <h2 class="cm-order-user">User {{ group.userId }}</h2>
+                <h2 class="cm-order-user">Orders for user {{ group.userId }}</h2>
                 <section v-for="order in group.orders" :key="order.id" class="cm-order">
                     <div class="cm-order-head">
                         <h3 class="cm-order-date">{{ formatOrderDate(order.orderedOn) }}</h3>

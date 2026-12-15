@@ -1323,6 +1323,51 @@ body {
     }
 }
 
+/* Shopper's Order History: one card per order, a button row that opens the details. */
+
+.cm-my-orders {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.cm-my-order {
+    padding: 8px 20px;
+}
+
+.cm-order-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 0;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    font: 500 1.125rem/1.3 var(--font-body);
+    text-align: left;
+}
+
+.cm-my-order-body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px 0 12px;
+    border-top: 1px solid var(--border);
+}
+
+.cm-orders-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+}
+
 /* Row buttons: 44px hit area. Update is a text button (Figma "Edit"); Disable / Activate are pills. */
 
 .cm-row-actions {

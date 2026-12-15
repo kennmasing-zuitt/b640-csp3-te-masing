@@ -74,6 +74,7 @@
                     <RouterLink v-else-if="user.isAdmin === false" class="nav-link" to="/cart"
                         >Cart</RouterLink
                     >
+                    <RouterLink v-if="user.token" class="nav-link" to="/orders">Orders</RouterLink>
                     <button v-if="user.token" type="button" class="nav-link" @click="handleLogout">
                         Logout
                     </button>

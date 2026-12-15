@@ -6,7 +6,7 @@ import RegisterPage from "./pages/RegisterPage.vue";
 import LoginPage from "./pages/LoginPage.vue";
 import ProductsView from "./pages/ProductsView.vue";
 import ProductPage from "./pages/ProductPage.vue";
-import OrdersPage from "./pages/OrdersPage.vue";
+import OrdersView from "./pages/OrdersView.vue";
 import CartPage from "./pages/CartPage.vue";
 
 import { useGlobalStore } from "./stores/global.js";
@@ -40,9 +40,9 @@ export const router = createRouter({
         {
             path: "/orders",
             name: "Orders",
-            component: OrdersPage,
+            component: OrdersView,
             meta: {
-                adminOnly: true,
+                loginRequired: true,
             },
         },
         {
@@ -68,6 +68,10 @@ router.beforeEach(async (to) => {
 
     if (to.meta.adminOnly && !globalStore.user.isAdmin) {
         return "/products";
+    }
+
+    if (to.meta.loginRequired && !globalStore.isLoggedIn) {
+        return "/login";
     }
 
     if (to.meta.shopperOnly && !globalStore.isLoggedIn) {
