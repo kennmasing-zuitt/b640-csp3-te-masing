@@ -5,6 +5,7 @@
     import { formatPrice } from "../lib/money.js";
     import { errorText, getProduct } from "../lib/products.js";
     import { useGlobalStore } from "../stores/global.js";
+    import AddToCart from "../components/AddToCart.vue";
 
     const route = useRoute();
     const globalStore = useGlobalStore();
@@ -52,6 +53,11 @@
                 <h1 class="h-anton cm-product-title">{{ product.name }}</h1>
                 <p class="cm-product-description">{{ product.description }}</p>
                 <p class="cm-product-price">{{ formatPrice(product.price) }}</p>
+                <AddToCart
+                    v-if="globalStore.isLoggedIn && !globalStore.user.isAdmin"
+                    :key="product._id"
+                    :product="product"
+                />
                 <div v-if="!globalStore.isLoggedIn" class="cm-guest-block">
                     <RouterLink class="btn btn-primary" to="/login">Log in</RouterLink>
                     <p class="text-muted-cm">You need an account to add to cart.</p>
