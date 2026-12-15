@@ -1419,17 +1419,179 @@ body {
     }
 }
 
-/* Featured products on the home page: always one card per row. */
+/* Featured products on the home page: an auto-playing carousel, one card per slide. */
 
 .cm-featured {
     padding: 48px 0 96px;
 }
 
-.cm-featured-list {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
-    max-width: 640px;
+.cm-featured .cm-catalog-title {
+    margin-bottom: 24px;
+}
+
+.cm-carousel {
+    --cm-carousel-bar: 60px;
+    position: relative;
+    max-width: 664px; /* 560px card + a 52px arrow gutter each side */
+    margin: 0 auto;
+    padding: 0 52px;
+}
+
+/* The card is 100% of the slide; the tin sits smaller so a whole card fits under the hero at 1440x900. */
+.cm-carousel .cm-product-card {
+    height: auto;
+}
+
+.cm-carousel .cm-tin .cm-tin-own {
+    width: 44%;
+    margin: 6% auto;
+}
+
+.cm-carousel .cm-product-well {
+    max-height: 280px;
+}
+
+.cm-carousel .cm-tin img:not(.cm-tin-own) {
+    width: 100%;
+    max-height: 280px;
+    object-fit: cover;
+}
+
+.cm-carousel-arrow {
+    position: absolute;
+    top: 0;
+    bottom: var(--cm-carousel-bar);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--text);
+    font-size: 1.5rem;
+    opacity: 1;
+}
+
+.carousel-control-prev.cm-carousel-arrow {
+    left: 0;
+}
+
+.carousel-control-next.cm-carousel-arrow {
+    right: 0;
+}
+
+.cm-carousel-arrow .bi {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--border);
+    border-radius: var(--cm-radius-full);
+    background: var(--surface);
+    transition: box-shadow 0.2s ease-out;
+}
+
+.cm-carousel-arrow:hover,
+.cm-carousel-arrow:focus {
+    color: var(--text);
+    opacity: 1;
+}
+
+.cm-carousel-arrow:hover .bi {
+    box-shadow: var(--rim);
+}
+
+.cm-carousel-arrow:focus-visible {
+    outline: none;
+}
+
+.cm-carousel-arrow:focus-visible .bi,
+.cm-carousel-dot:focus-visible,
+.cm-carousel-toggle:focus-visible {
+    outline: 3px solid var(--text);
+    outline-offset: 2px;
+}
+
+.cm-carousel-bar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    margin-top: 16px;
+}
+
+/* Bootstrap positions the indicators over the slide; here they sit in the bar under it. */
+.cm-carousel .carousel-indicators.cm-carousel-dots {
+    position: static;
+    display: flex;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+}
+
+.cm-carousel .cm-carousel-dot {
+    position: relative;
+    box-sizing: border-box;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    opacity: 1;
+    text-indent: 0;
+}
+
+.cm-carousel .cm-carousel-dot::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 12px;
+    height: 12px;
+    border: 2px solid var(--text);
+    border-radius: var(--cm-radius-full);
+    background: transparent;
+    transform: translate(-50%, -50%);
+}
+
+.cm-carousel .cm-carousel-dot.active::after {
+    background: var(--text);
+}
+
+.cm-carousel-toggle {
+    position: absolute;
+    right: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 44px;
+    min-height: 44px;
+}
+
+@media (max-width: 575.98px) {
+    .cm-carousel {
+        padding: 0;
+    }
+
+    /* On phones the arrows sit over the card edges instead of in a gutter. */
+    .carousel-control-prev.cm-carousel-arrow {
+        left: 8px;
+    }
+
+    .carousel-control-next.cm-carousel-arrow {
+        right: 8px;
+    }
+
+    .cm-carousel-toggle {
+        position: static;
+        margin-left: 8px;
+    }
 }
 
 /* Set as Admin pop-up: an info line (Wash, not an error) and the confirm question. */
