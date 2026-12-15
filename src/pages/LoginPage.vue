@@ -1,6 +1,7 @@
 <script setup>
     import { watch, ref } from "vue";
     import { Notyf } from "notyf";
+    import heroBowl from "../assets/hero-bowl-light.jpg";
     import { useRouter } from "vue-router";
     import { useGlobalStore } from "../stores/global.js";
     import { api } from "../api.js";
@@ -62,45 +63,52 @@
 </script>
 
 <template>
-    <form @submit.prevent="handleSubmit">
-        <h1 class="my-5 text-center">Login</h1>
-
-        <div class="mb-3">
-            <label for="userEmail" class="form-label"> Email address </label>
-
-            <input
-                id="userEmail"
-                v-model="email"
-                type="email"
-                class="form-control"
-                placeholder="Enter Email"
-                required
-            />
+    <section class="cm-auth row">
+        <div class="cm-auth-art col-12 col-md-6">
+            <img class="img-fluid" :src="heroBowl" alt="" />
         </div>
+        <div class="cm-auth-form col-12 col-md-6">
+            <form @submit.prevent="handleSubmit">
+                <h1 class="h-anton cm-auth-title my-5 text-center">Login</h1>
 
-        <div class="mb-3">
-            <label for="password" class="form-label"> Password </label>
+                <div class="mb-3">
+                    <label for="userEmail" class="form-label"> Email address </label>
 
-            <input
-                id="password"
-                v-model="password"
-                type="password"
-                class="form-control"
-                placeholder="Enter Password"
-                required
-            />
+                    <input
+                        id="userEmail"
+                        v-model="email"
+                        type="email"
+                        class="form-control"
+                        placeholder="Enter Email"
+                        required
+                    />
+                </div>
+
+                <div class="mb-3">
+                    <label for="password" class="form-label"> Password </label>
+
+                    <input
+                        id="password"
+                        v-model="password"
+                        type="password"
+                        class="form-control"
+                        placeholder="Enter Password"
+                        required
+                    />
+                </div>
+
+                <button
+                    type="submit"
+                    class="btn btn-primary btn-block"
+                    :disabled="!isEnabled || isSubmitting"
+                >
+                    {{ isSubmitting ? "Logging in..." : "Login" }}
+                </button>
+            </form>
+            <p class="cm-auth-switch">
+                Don't have an account yet?
+                <RouterLink to="/register">Click here</RouterLink> to register.
+            </p>
         </div>
-
-        <button
-            type="submit"
-            class="btn btn-primary btn-block"
-            :disabled="!isEnabled || isSubmitting"
-        >
-            {{ isSubmitting ? "Logging in..." : "Login" }}
-        </button>
-    </form>
-    <p>
-        Don't have an account yet?
-        <RouterLink to="/register">Click here</RouterLink> to register.
-    </p>
+    </section>
 </template>
