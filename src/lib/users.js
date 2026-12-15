@@ -14,10 +14,18 @@ export async function updatePassword(newPassword) {
     return data;
 }
 
-// PATCH /users/:id/set-as-admin (admin, no body) -> 200 { message: "User updated as admin successfully" }
-// or { message: "User is already an admin" } | 400 { message: "Invalid user ID" } | 404 { message: "User not found" }
-// Only the message is returned: the server's `user` carries the password hash.
+// PATCH /users/:id/set-as-admin (admin, no body) -> 200 { message: "User updated as admin successfully", user }
+// or { message: "User is already an admin", user } | 400 { message: "Invalid user ID" } | 404 { message: "User not found" }
+// Only message, name and email are returned: the server's `user` carries the password hash.
 export async function setAsAdmin(id) {
     const { data } = await api.patch(`/users/${encodeURIComponent(id)}/set-as-admin`);
-    return { message: data.message };
+    const user = data.user;
+    const parts = [user?.firstName, user?.lastName].filter((part) => typeof part === "string");
+    const name = parts.join(" ").trim();
+
+    return {
+        message: data.message,
+        name: name || null,
+        email: typeof user?.email === "string" ? user.email : null,
+    };
 }

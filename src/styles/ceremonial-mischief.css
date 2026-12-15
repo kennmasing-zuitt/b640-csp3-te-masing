@@ -371,7 +371,8 @@ body {
 }
 
 .cm-field input:focus-visible,
-.cm-field textarea:focus-visible {
+.cm-field textarea:focus-visible,
+.cm-field select:focus-visible {
     border-radius: var(--cm-radius-md);
 }
 
@@ -1429,6 +1430,63 @@ body {
     grid-template-columns: minmax(0, 1fr);
     gap: 24px;
     max-width: 640px;
+}
+
+/* Set as Admin pop-up: an info line (Wash, not an error) and the confirm question. */
+
+.cm-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0 0 20px;
+    padding: 12px 16px;
+    border-radius: var(--cm-radius-md);
+    background: var(--wash);
+    color: var(--on-fill);
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+/* Set as Admin pop-up: native select with its own chevron. */
+
+.cm-select {
+    position: relative;
+}
+
+.cm-select select {
+    width: 100%;
+    height: 52px;
+    padding: 0 48px 0 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--cm-radius-md);
+    appearance: none;
+    background: var(--surface);
+    color: var(--text);
+    font: 400 1rem/1.4 var(--font-body);
+    text-overflow: ellipsis;
+}
+
+.cm-select select option {
+    background: var(--surface);
+    color: var(--text);
+}
+
+.cm-select select:disabled {
+    color: var(--text-muted);
+}
+
+.cm-select .bi {
+    position: absolute;
+    top: 50%;
+    right: 16px;
+    transform: translateY(-50%);
+    color: var(--text);
+    pointer-events: none;
+}
+
+.cm-confirm-text {
+    margin: 0 0 24px;
+    overflow-wrap: anywhere;
 }
 
 /* Row buttons: 44px hit area. Update is a text button (Figma "Edit"); Disable / Activate are pills. */
