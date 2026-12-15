@@ -7,6 +7,7 @@ import LoginPage from "./pages/LoginPage.vue";
 import ProductsView from "./pages/ProductsView.vue";
 import ProductPage from "./pages/ProductPage.vue";
 import OrdersPage from "./pages/OrdersPage.vue";
+import CartPage from "./pages/CartPage.vue";
 
 import { useGlobalStore } from "./stores/global.js";
 
@@ -44,6 +45,14 @@ export const router = createRouter({
                 adminOnly: true,
             },
         },
+        {
+            path: "/cart",
+            name: "CartPage",
+            component: CartPage,
+            meta: {
+                shopperOnly: true,
+            },
+        },
         { path: "/:pathMatch(.*)*", name: "Error", component: ErrorPage },
     ],
 });
@@ -58,6 +67,14 @@ router.beforeEach(async (to) => {
     }
 
     if (to.meta.adminOnly && !globalStore.user.isAdmin) {
+        return "/products";
+    }
+
+    if (to.meta.shopperOnly && !globalStore.isLoggedIn) {
+        return "/login";
+    }
+
+    if (to.meta.shopperOnly && globalStore.user.isAdmin) {
         return "/products";
     }
 });
