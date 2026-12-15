@@ -75,6 +75,9 @@
                         >Cart</RouterLink
                     >
                     <RouterLink v-if="user.token" class="nav-link" to="/orders">Orders</RouterLink>
+                    <RouterLink v-if="user.token" class="nav-link" to="/profile"
+                        >Profile</RouterLink
+                    >
                     <button v-if="user.token" type="button" class="nav-link" @click="handleLogout">
                         Logout
                     </button>

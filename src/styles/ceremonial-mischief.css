@@ -1368,6 +1368,56 @@ body {
     gap: 16px;
 }
 
+/* Profile page: details card and change-password card. */
+
+.cm-profile-page {
+    padding: 24px 0 96px;
+}
+
+.cm-profile-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+}
+
+.cm-profile-card {
+    padding: 24px;
+}
+
+.cm-profile-subtitle {
+    margin-bottom: 20px;
+    font-size: 1.75rem;
+    line-height: 1.1;
+    color: var(--primary);
+}
+
+.cm-profile-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin: 0;
+}
+
+.cm-profile-item dd {
+    margin: 4px 0 0;
+    overflow-wrap: anywhere;
+}
+
+.cm-field-hint {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+@media (min-width: 992px) {
+    .cm-profile-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+        gap: 32px;
+    }
+}
+
 /* Row buttons: 44px hit area. Update is a text button (Figma "Edit"); Disable / Activate are pills. */
 
 .cm-row-actions {

@@ -8,6 +8,7 @@ import ProductsView from "./pages/ProductsView.vue";
 import ProductPage from "./pages/ProductPage.vue";
 import OrdersView from "./pages/OrdersView.vue";
 import CartPage from "./pages/CartPage.vue";
+import ProfilePage from "./pages/ProfilePage.vue";
 
 import { useGlobalStore } from "./stores/global.js";
 
@@ -51,6 +52,14 @@ export const router = createRouter({
             component: CartPage,
             meta: {
                 shopperOnly: true,
+            },
+        },
+        {
+            path: "/profile",
+            name: "Profile",
+            component: ProfilePage,
+            meta: {
+                loginRequired: true,
             },
         },
         { path: "/:pathMatch(.*)*", name: "Error", component: ErrorPage },
