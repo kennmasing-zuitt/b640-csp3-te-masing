@@ -968,7 +968,7 @@ body {
     font-size: 2.5rem;
     line-height: 1;
     color: var(--primary);
-    text-align: center;
+    text-align: start;
 }
 
 .cm-product-info .cm-product-description {
@@ -1021,6 +1021,33 @@ body {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 80px;
         align-items: center;
+    }
+
+    /* Side by side: the image well is as tall as the window allows (navbar, back link, page space and
+       footer take about 405px), so the footer stays on screen; the tin is contained inside it. */
+    .cm-product-well-large {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: clamp(280px, calc(100dvh - 405px), 760px);
+    }
+
+    .cm-product-well-large .cm-tin,
+    .cm-product-well-large .cm-tin img {
+        width: 100%;
+        height: 100%;
+    }
+
+    .cm-product-well-large .cm-tin img {
+        margin: 0;
+        object-fit: cover;
+    }
+
+    .cm-product-well-large .cm-tin .cm-tin-own {
+        width: 100%;
+        height: 85%;
+        margin: 7.5% 0;
+        object-fit: contain;
     }
 
     .cm-product-title {
