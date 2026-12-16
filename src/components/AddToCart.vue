@@ -2,8 +2,11 @@
     import { computed, ref } from "vue";
     import QuantityStepper from "./QuantityStepper.vue";
     import { addToCart } from "../lib/cart.js";
+    import { useCartStore } from "../stores/cart.js";
     import { notyf } from "../lib/notify.js";
     import { errorText } from "../lib/products.js";
+
+    const cartStore = useCartStore();
 
     const props = defineProps({
         product: {
@@ -22,6 +25,7 @@
             const res = await addToCart(props.product._id, quantity.value, subtotal.value);
 
             if (res?.cart) {
+                cartStore.setFromCart(res.cart);
                 notyf.success("Added to Cart.");
             }
         } catch (e) {

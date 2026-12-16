@@ -256,6 +256,72 @@ body {
     text-underline-offset: 6px;
 }
 
+/* Cart-count badge (DESIGN.md cart-count): Sakura, Primary Deep figure. Negative block
+   margins keep the link as tall as its neighbours, so CART lines up with HOME etc. */
+.cm-cart-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 22px;
+    margin: -9px 0 -9px 8px;
+    padding: 0 6px;
+    vertical-align: 1px;
+    border-radius: var(--cm-radius-full);
+    background: var(--secondary);
+    color: var(--on-fill);
+    font: 500 0.75rem/1 var(--font-body);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0;
+}
+
+/* Phones: the count in a 32px Sakura circle between the theme switch and the menu button.
+   The link is a 44px tap area; negative margins keep the visible gaps at 16px. */
+.cm-nav-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    height: 44px;
+    margin-inline: -6px;
+    border-radius: var(--cm-radius-full);
+    color: var(--on-fill);
+    text-decoration: none;
+    transition:
+        opacity 0.2s ease-out,
+        visibility 0.2s ease-out;
+}
+
+.cm-nav-count span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    height: 32px;
+    padding: 0 8px;
+    border-radius: var(--cm-radius-full);
+    background: var(--secondary);
+    font: 500 0.875rem/1 var(--font-body);
+    font-variant-numeric: tabular-nums;
+}
+
+.cm-nav-count:hover {
+    color: var(--on-fill);
+}
+
+.cm-nav-count:focus-visible {
+    border-radius: var(--cm-radius-full);
+    box-shadow: var(--rim);
+    outline: none;
+}
+
+/* Menu open: the badge after CART is the only count. Hidden but keeps its space, so the
+   theme switch doesn't move. */
+.cm-nav-actions:has(.navbar-toggler[aria-expanded="true"]) .cm-nav-count {
+    visibility: hidden;
+    opacity: 0;
+}
+
 .cm-nav .nav-link.router-link-exact-active {
     position: relative;
 }
@@ -324,6 +390,10 @@ body {
     .cm-nav-actions {
         order: 3;
         margin-left: 32px;
+    }
+
+    .cm-nav-count {
+        display: none;
     }
 }
 
@@ -465,6 +535,74 @@ body {
     width: 100%;
 }
 
+/* Password field with a show/hide eye button (Register, Log in). */
+.cm-password {
+    position: relative;
+}
+
+.cm-password .form-control {
+    padding-right: 52px;
+}
+
+.cm-password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 4px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--cm-radius-full);
+    background: none;
+    color: var(--text-muted);
+    font-size: 1.125rem;
+    transform: translateY(-50%);
+}
+
+.cm-password-toggle:hover {
+    color: var(--text);
+}
+
+.cm-password-toggle:focus-visible {
+    border-radius: var(--cm-radius-full);
+    box-shadow: var(--rim);
+    outline: none;
+}
+
+/* "or" divider + Continue with Google (Log in). */
+.cm-auth-or {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 24px 0;
+    color: var(--text-muted);
+    font-size: 0.875rem;
+}
+
+.cm-auth-or::before,
+.cm-auth-or::after {
+    content: "";
+    flex: 1;
+    border-top: 1px solid var(--border);
+}
+
+/* Looks and hover come from .btn-secondary (DESIGN.md button-secondary). */
+.cm-google {
+    position: relative;
+    width: 100%;
+    padding-inline: 56px;
+}
+
+.cm-google-mark {
+    position: absolute;
+    left: 24px;
+    width: 20px;
+    height: 20px;
+}
+
 .cm-auth-switch {
     margin: 24px 0 0;
     text-align: center;
@@ -492,7 +630,7 @@ body {
 @media (min-width: 992px) {
     .cm-auth {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        align-items: center;
+        align-items: start;
         gap: 80px;
         padding-top: 40px;
     }
@@ -635,19 +773,13 @@ body {
     color: var(--text-muted);
 }
 
-/* Surface card with the paper-cut rim on hover. */
+/* Surface card; no hover state (these boxes are not links). */
 
 .cm-card {
     padding: 20px;
     border-radius: var(--cm-radius-lg);
     background: var(--surface);
     color: var(--text);
-    transition: box-shadow 0.2s ease-out;
-}
-
-.cm-card:hover,
-.cm-card.is-selected {
-    box-shadow: var(--rim);
 }
 
 .grade-badge {
@@ -831,13 +963,6 @@ body {
     padding: 48px 0 0;
 }
 
-.cm-catalog-title {
-    margin-bottom: 32px;
-    font-size: 2.5rem;
-    line-height: 1;
-    color: var(--primary);
-}
-
 .cm-product-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -853,14 +978,34 @@ body {
     --bs-card-spacer-x: 0;
     --bs-card-spacer-y: 0;
     --bs-card-title-color: var(--text);
+    /* One timing for card, tin and border so they start and stop together. */
+    --cm-card-hover: 0.2s ease-out;
     gap: 8px;
     height: 100%;
     padding: 12px;
-    transition: box-shadow 0.2s ease-out;
+    transition:
+        transform var(--cm-card-hover),
+        border-color var(--cm-card-hover);
+}
+
+.cm-product-card .cm-tin {
+    transition: transform var(--cm-card-hover);
 }
 
 .cm-product-card:hover {
-    box-shadow: var(--rim);
+    border-color: var(--primary);
+    transform: scale(1.03);
+}
+
+.cm-product-card:hover .cm-tin {
+    transform: scale(1.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cm-product-card:hover,
+    .cm-product-card:hover .cm-tin {
+        transform: none;
+    }
 }
 
 .cm-product-well {
@@ -1032,10 +1177,6 @@ body {
     /* Size the word to its column so the bowl never covers it; 9rem is the Figma size from ~1200px. */
     .cm-hero .display {
         font-size: clamp(5rem, calc((100vw - 280px) / 6.4), 9rem);
-    }
-
-    .cm-catalog-title {
-        font-size: 3rem;
     }
 
     .cm-product-detail {

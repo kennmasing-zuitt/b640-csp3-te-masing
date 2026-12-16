@@ -46,8 +46,11 @@
     import TinImage from "../components/TinImage.vue";
     import { getProduct, errorText } from "../lib/products.js";
     import { updateCartQuantity } from "../lib/cart.js";
+    import { useCartStore } from "../stores/cart.js";
     import { formatPrice } from "../lib/money.js";
     import { notyf } from "../lib/notify.js";
+
+    const cartStore = useCartStore();
 
     const cart = ref(null);
     const updating = ref(false);
@@ -60,6 +63,8 @@
         updating.value = true;
         try {
             const { updatedCart } = await updateCartQuantity(item.productId, newQuantity);
+
+            cartStore.setFromCart(updatedCart);
 
             for (const row of cart.value.cartItems) {
                 const saved = updatedCart.cartItems.find(
@@ -83,6 +88,8 @@
         try {
             const response = await api.get("/cart/get-cart");
             const cartData = response.data.cart;
+
+            cartStore.setFromCart(cartData);
             const cartItemsWithNames = await Promise.all(
                 cartData.cartItems.map(async (item) => {
                     try {

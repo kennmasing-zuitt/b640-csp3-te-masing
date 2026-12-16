@@ -1,12 +1,16 @@
 <script setup>
-    import { nextTick, ref, useTemplateRef, watch } from "vue";
+    import { computed, nextTick, ref, useTemplateRef, watch } from "vue";
     import { RouterLink, useRoute, useRouter } from "vue-router";
     import { useThemeStore } from "../stores/theme.js";
     import { useGlobalStore } from "../stores/global.js";
+    import { useCartStore } from "../stores/cart.js";
     import { Notyf } from "notyf";
     import ModalDialog from "./ModalDialog.vue";
 
     const { user, logout } = useGlobalStore();
+    const cart = useCartStore();
+
+    const itemsLabel = computed(() => `${cart.count} ${cart.count === 1 ? "item" : "items"}`);
 
     const route = useRoute();
     const menu = useTemplateRef("menu");
@@ -49,6 +53,14 @@
                 <span class="cm-brand-mark" aria-hidden="true">抹茶</span>
             </RouterLink>
             <div class="cm-nav-actions">
+                <RouterLink
+                    v-if="cart.count"
+                    class="cm-nav-count"
+                    to="/cart"
+                    :aria-label="`Cart, ${itemsLabel}`"
+                >
+                    <span aria-hidden="true">{{ cart.count > 99 ? "99+" : cart.count }}</span>
+                </RouterLink>
                 <button
                     type="button"
                     class="theme-switch"
@@ -83,9 +95,17 @@
                         >Register</RouterLink
                     >
                     <RouterLink v-if="!user.token" class="nav-link" to="/login">Login</RouterLink>
-                    <RouterLink v-else-if="user.isAdmin === false" class="nav-link" to="/cart"
-                        >Cart</RouterLink
+                    <RouterLink
+                        v-else-if="user.isAdmin === false"
+                        class="nav-link cm-cart-link"
+                        to="/cart"
+                        :aria-label="cart.count ? `Cart, ${itemsLabel}` : undefined"
                     >
+                        Cart
+                        <span v-if="cart.count" class="cm-cart-count" aria-hidden="true">{{
+                            cart.count > 99 ? "99+" : cart.count
+                        }}</span>
+                    </RouterLink>
                     <RouterLink v-if="user.token" class="nav-link" to="/orders">Orders</RouterLink>
                     <RouterLink v-if="user.token" class="nav-link" to="/profile"
                         >Profile</RouterLink

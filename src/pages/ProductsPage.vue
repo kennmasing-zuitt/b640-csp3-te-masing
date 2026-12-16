@@ -28,7 +28,6 @@
         <img class="cm-hero-bowl" :src="heroBowl" alt="" />
     </section>
     <section class="cm-catalog" :aria-busy="loading">
-        <h2 class="h-anton cm-catalog-title">Shop all</h2>
         <p v-if="error" class="error-banner" role="alert">
             <i class="bi bi-exclamation-circle" aria-hidden="true"></i>
             {{ error }}
