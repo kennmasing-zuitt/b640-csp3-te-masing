@@ -28,12 +28,16 @@
                         @update:model-value="changeQuantity(item, $event)"
                     />
                     <p class="cm-cart-subtotal">{{ formatPrice(item.subtotal) }}</p>
+                    <div>
+                        <button @click="removeItem(item)" :disabled="updating">Delete</button>
+                    </div>
                 </li>
             </ul>
 
             <p class="cm-cart-total">
                 Total: <span class="cm-cart-total-amount">{{ formatPrice(cart.totalPrice) }}</span>
             </p>
+            <button @click="clearCart">Clear</button>
         </template>
     </section>
 </template>
@@ -83,6 +87,64 @@
             updating.value = false;
         }
     }
+
+        async function clearCart() {
+        try {
+            updating.value = true;
+
+            const response = await api.put("/cart/clear-cart");
+
+            cart.value = {
+                ...cart.value,
+                cartItems: [],
+                totalPrice: 0,
+            };
+            cartStore.setFromCart(cart.value);
+            localStorage.removeItem("cart");
+
+            notyf.success("Cart cleared successfully!");
+
+        } catch (error) {
+            notyf.error(errorText(error, "Couldn't clear your cart"));
+        } finally {
+            updating.value = false;
+        }
+    }
+
+    async function removeItem(item) {
+                    if (updating.value) return;
+
+                    try {
+                        updating.value = true;
+
+                        const response = await api.patch(
+                            `/cart/${item.productId}/remove-from-cart`
+                        );
+
+                        const updatedCart = response.data.updatedCart;
+
+                        cart.value = {
+                            ...cart.value,
+                            cartItems: cart.value.cartItems.filter(
+                                (row) => row.productId !== item.productId
+                            ),
+                            totalPrice: updatedCart.totalPrice,
+                        };
+
+                        cartStore.setFromCart(updatedCart);
+
+                        notyf.success("Item removed successfully!");
+
+                    } catch (error) {
+                        console.error("Remove item error:", error);
+
+                        notyf.error(
+                            errorText(error, "Couldn't remove item")
+                        );
+                    } finally {
+                        updating.value = false;
+                    }
+            }
 
     async function getUserCart() {
         try {
