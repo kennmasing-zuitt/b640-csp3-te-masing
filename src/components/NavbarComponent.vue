@@ -34,7 +34,7 @@
         <div class="container-max cm-nav-inner">
             <RouterLink class="navbar-brand cm-brand" to="/">
                 <span class="cm-brand-name">Pika Cha</span>
-                <span class="label origin-highlight">Uji · Kyoto</span>
+                <span class="cm-brand-mark" aria-hidden="true">抹茶</span>
             </RouterLink>
             <div class="cm-nav-actions">
                 <button

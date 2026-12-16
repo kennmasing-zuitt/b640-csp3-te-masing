@@ -199,6 +199,18 @@ body {
     text-transform: uppercase;
 }
 
+/* 抹茶 (matcha) next to the shop name, as in pika-cha and the Figma; decorative, so aria-hidden. */
+.cm-brand-mark {
+    font: 900 1rem/1 var(--font-kanji);
+    color: var(--secondary-text);
+}
+
+@media (max-width: 767.98px) {
+    .cm-brand-mark {
+        font-size: 0.75rem;
+    }
+}
+
 .cm-nav .navbar-nav {
     gap: 32px;
 }
