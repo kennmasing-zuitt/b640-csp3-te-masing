@@ -7,6 +7,16 @@ import { useGlobalStore } from "./global.js";
 export const useCartStore = defineStore("cart", () => {
     const { user } = useGlobalStore();
     const count = ref(0);
+    // The order just placed, for the Order placed panel on Order History. Read once, then gone.
+    const placedOrder = ref(null);
+
+    function takePlacedOrder() {
+        const order = placedOrder.value;
+
+        placedOrder.value = null;
+
+        return order;
+    }
 
     function setFromCart(cart) {
         count.value = (cart?.cartItems ?? []).reduce((sum, item) => sum + item.quantity, 0);
@@ -35,5 +45,5 @@ export const useCartStore = defineStore("cart", () => {
         { immediate: true },
     );
 
-    return { count, setFromCart, refresh };
+    return { count, placedOrder, setFromCart, refresh, takePlacedOrder };
 });

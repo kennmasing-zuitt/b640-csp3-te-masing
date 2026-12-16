@@ -2,14 +2,18 @@
     <section class="cm-cart-page">
         <div class="cm-cart-head">
             <h1 class="h-anton cm-cart-title">Your Shopping Cart</h1>
-            <RouterLink ref="keepShopping" class="label cm-back" to="/products">
+            <RouterLink v-if="!isEmpty" class="label cm-back" to="/products">
                 <span aria-hidden="true">←</span> Keep shopping
             </RouterLink>
         </div>
 
-        <div v-if="!cart || cart.cartItems.length === 0" class="cm-cart-empty">
-            <h2 class="h4">Nothing in the bowl yet</h2>
-            <p>Your cart is empty.</p>
+        <div v-if="isEmpty" v-show="loaded" class="cm-cart-empty">
+            <img class="cm-cart-empty-bowl" :src="emptyBowl" alt="" />
+            <h2 class="h-anton cm-cart-empty-title">Nothing in the bowl yet</h2>
+            <p class="cm-cart-empty-text">Your cart is empty.</p>
+            <RouterLink ref="keepShopping" class="btn btn-primary" to="/products">
+                Keep shopping
+            </RouterLink>
         </div>
 
         <template v-else>
@@ -85,6 +89,7 @@
     import { useCartStore } from "../stores/cart.js";
     import { formatPrice } from "../lib/money.js";
     import { notyf } from "../lib/notify.js";
+    import emptyBowl from "../assets/empty-bowl.jpg";
 
     const cartStore = useCartStore();
 
@@ -95,6 +100,8 @@
     // Every cart control waits while a cart request or the checkout runs.
     const locked = computed(() => updating.value || checkingOut.value);
     const showClear = ref(false);
+    const loaded = ref(false);
+    const isEmpty = computed(() => !cart.value || cart.value.cartItems.length === 0);
     const list = useTemplateRef("list");
     const keepShopping = useTemplateRef("keepShopping");
     const idPrefix = useId();
@@ -207,7 +214,7 @@
             await getUserCart();
         }
 
-        // The Clear Cart button is gone with the rows: put focus on the link instead.
+        // The Clear Cart button is gone with the rows: put focus on Keep shopping instead.
         if (!cart.value || cart.value.cartItems.length === 0) {
             await nextTick();
             keepShopping.value?.$el.focus();
@@ -220,6 +227,16 @@
         }
 
         let placed = false;
+        // The cart as it is now, for the Order placed panel on Order History.
+        const order = {
+            lines: cart.value.cartItems.map((item) => ({
+                key: item.productId,
+                name: item.name,
+                quantity: item.quantity,
+                subtotal: item.subtotal,
+            })),
+            total: cart.value.totalPrice,
+        };
 
         checkingOut.value = true;
         try {
@@ -248,10 +265,11 @@
                     await cartStore.refresh();
                 }
 
-                notyf.success("Thank you. Your matcha is on its way.");
+                cartStore.placedOrder = order;
 
                 // A blocked navigation leaves this page open: show the real cart, not the ordered one.
                 if (await router.push({ name: "Orders" })) {
+                    cartStore.placedOrder = null;
                     await getUserCart();
                 }
             }
@@ -300,6 +318,8 @@
             } else {
                 notyf.error(errorText(error, "Couldn't load your cart"));
             }
+        } finally {
+            loaded.value = true;
         }
     }
 
