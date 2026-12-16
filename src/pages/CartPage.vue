@@ -48,7 +48,7 @@
                     :disabled="updating"
                     @click="showClear = true"
                 >
-                    Clear Cart
+                    <i class="bi bi-dash-circle" aria-hidden="true"></i><span>Clear Cart</span>
                 </button>
                 <p class="cm-cart-total">
                     Total:
