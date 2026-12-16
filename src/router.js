@@ -3,6 +3,7 @@ import HomePage from "./pages/HomePage.vue";
 import ErrorPage from "./pages/ErrorPage.vue";
 import RegisterPage from "./pages/RegisterPage.vue";
 import LoginPage from "./pages/LoginPage.vue";
+import GoogleCallback from "./pages/GoogleCallback.vue";
 import ProductsView from "./pages/ProductsView.vue";
 import ProductPage from "./pages/ProductPage.vue";
 import OrdersView from "./pages/OrdersView.vue";
@@ -34,6 +35,7 @@ export const router = createRouter({
                 guestOnly: true,
             },
         },
+        { path: "/login/google", name: "GoogleCallback", component: GoogleCallback },
         { path: "/products", name: "Products", component: ProductsView },
         { path: "/products/:productId", name: "Product", component: ProductPage },
         {
