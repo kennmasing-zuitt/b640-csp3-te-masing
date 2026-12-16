@@ -227,6 +227,16 @@
         }
 
         let placed = false;
+        // The cart as it is now, for the Order placed panel on Order History.
+        const order = {
+            lines: cart.value.cartItems.map((item) => ({
+                key: item.productId,
+                name: item.name,
+                quantity: item.quantity,
+                subtotal: item.subtotal,
+            })),
+            total: cart.value.totalPrice,
+        };
 
         checkingOut.value = true;
         try {
@@ -255,10 +265,11 @@
                     await cartStore.refresh();
                 }
 
-                notyf.success("Thank you. Your matcha is on its way.");
+                cartStore.placedOrder = order;
 
                 // A blocked navigation leaves this page open: show the real cart, not the ordered one.
                 if (await router.push({ name: "Orders" })) {
+                    cartStore.placedOrder = null;
                     await getUserCart();
                 }
             }
