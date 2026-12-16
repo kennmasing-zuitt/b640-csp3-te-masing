@@ -241,6 +241,7 @@ body {
     margin-right: 2px;
     font-size: 0.875rem;
     line-height: 1;
+    vertical-align: top;
 }
 
 .cm-nav .nav-link.cm-logout,
