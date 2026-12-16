@@ -13,27 +13,21 @@
     const email = ref("");
     const mobileNumber = ref("");
     const password = ref("");
-    const verifyPassword = ref("");
+    const showPassword = ref(false);
     const errorMessage = ref("");
 
     const isEnabled = ref(false);
     const isSubmitting = ref(false);
 
-    watch([firstName, lastName, email, mobileNumber, password, verifyPassword], (currentValue) => {
+    watch([firstName, lastName, email, mobileNumber, password], (currentValue) => {
         isEnabled.value =
             currentValue.every((input) => input.trim() !== "") &&
-            password.value === verifyPassword.value &&
             mobileNumber.value.length === 11 &&
             password.value.length >= 8;
     });
 
     async function handleSubmit() {
         errorMessage.value = "";
-
-        if (password.value !== verifyPassword.value) {
-            notyf.error("Passwords do not match.");
-            return;
-        }
 
         if (password.value.length < 8) {
             notyf.error("Password must be at least 8 characters.");
@@ -66,7 +60,7 @@
                 email.value = "";
                 mobileNumber.value = "";
                 password.value = "";
-                verifyPassword.value = "";
+                showPassword.value = false;
 
                 router.push("/login");
             }
@@ -148,29 +142,31 @@
 
                 <div class="mb-3">
                     <label for="registerPassword" class="form-label"> Password </label>
-                    <input
-                        id="registerPassword"
-                        v-model="password"
-                        type="password"
-                        class="form-control"
-                        placeholder="Enter Password (minimum 8 characters)"
-                        minlength="8"
-                        required
-                    />
-                </div>
-
-                <div class="mb-3">
-                    <label for="registerVerifyPassword" class="form-label">
-                        Confirm Password
-                    </label>
-                    <input
-                        id="registerVerifyPassword"
-                        v-model="verifyPassword"
-                        type="password"
-                        class="form-control"
-                        placeholder="Confirm Password"
-                        required
-                    />
+                    <div class="cm-password">
+                        <input
+                            id="registerPassword"
+                            v-model="password"
+                            :type="showPassword ? 'text' : 'password'"
+                            class="form-control"
+                            placeholder="Enter Password (minimum 8 characters)"
+                            minlength="8"
+                            autocomplete="new-password"
+                            required
+                        />
+                        <button
+                            type="button"
+                            class="cm-password-toggle"
+                            :aria-label="showPassword ? 'Hide password' : 'Show password'"
+                            :aria-pressed="showPassword"
+                            aria-controls="registerPassword"
+                            @click="showPassword = !showPassword"
+                        >
+                            <i
+                                :class="showPassword ? 'bi bi-eye-slash' : 'bi bi-eye'"
+                                aria-hidden="true"
+                            ></i>
+                        </button>
+                    </div>
                 </div>
 
                 <div v-if="errorMessage" class="error-banner mb-3" role="alert">

@@ -13,6 +13,7 @@
 
     const email = ref("");
     const password = ref("");
+    const showPassword = ref(false);
     const isEnabled = ref(false);
     const isSubmitting = ref(false);
 
@@ -87,14 +88,30 @@
                 <div class="mb-3">
                     <label for="password" class="form-label"> Password </label>
 
-                    <input
-                        id="password"
-                        v-model="password"
-                        type="password"
-                        class="form-control"
-                        placeholder="Enter Password"
-                        required
-                    />
+                    <div class="cm-password">
+                        <input
+                            id="password"
+                            v-model="password"
+                            :type="showPassword ? 'text' : 'password'"
+                            class="form-control"
+                            placeholder="Enter Password"
+                            autocomplete="current-password"
+                            required
+                        />
+                        <button
+                            type="button"
+                            class="cm-password-toggle"
+                            :aria-label="showPassword ? 'Hide password' : 'Show password'"
+                            :aria-pressed="showPassword"
+                            aria-controls="password"
+                            @click="showPassword = !showPassword"
+                        >
+                            <i
+                                :class="showPassword ? 'bi bi-eye-slash' : 'bi bi-eye'"
+                                aria-hidden="true"
+                            ></i>
+                        </button>
+                    </div>
                 </div>
 
                 <button

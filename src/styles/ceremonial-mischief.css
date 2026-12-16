@@ -465,6 +465,43 @@ body {
     width: 100%;
 }
 
+/* Password field with a show/hide eye button (Register, Log in). */
+.cm-password {
+    position: relative;
+}
+
+.cm-password .form-control {
+    padding-right: 52px;
+}
+
+.cm-password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 4px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--cm-radius-full);
+    background: none;
+    color: var(--text-muted);
+    font-size: 1.125rem;
+    transform: translateY(-50%);
+}
+
+.cm-password-toggle:hover {
+    color: var(--text);
+}
+
+.cm-password-toggle:focus-visible {
+    border-radius: var(--cm-radius-full);
+    box-shadow: var(--rim);
+    outline: none;
+}
+
 /* "or" divider + Continue with Google (Log in). */
 .cm-auth-or {
     display: flex;
