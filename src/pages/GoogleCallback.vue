@@ -37,7 +37,8 @@
 </script>
 
 <template>
-    <section class="cm-auth row">
-        <p class="text-center my-5" role="status">Signing you in…</p>
+    <section class="cm-signing-in" role="status">
+        <div class="spinner-border text-primary" aria-hidden="true"></div>
+        <p class="m-0">Signing you in…</p>
     </section>
 </template>

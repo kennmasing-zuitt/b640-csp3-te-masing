@@ -101,6 +101,27 @@ html {
     justify-content: center;
 }
 
+/* Google sign-in callback: spinner and text in the middle of the free space. */
+.page:has(.cm-signing-in) {
+    display: flex;
+    flex-direction: column;
+}
+
+.cm-signing-in {
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.cm-signing-in .spinner-border {
+    width: 2.5rem;
+    height: 2.5rem;
+}
+
 /* One centred container for all content, capped at --container-max. */
 .container-max {
     width: 100%;
