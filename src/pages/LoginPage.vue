@@ -1,13 +1,23 @@
 <script setup>
-    import { watch, ref } from "vue";
+    import { watch, ref, onMounted } from "vue";
     import { Notyf } from "notyf";
     import heroBowl from "../assets/hero-bowl-light.jpg";
-    import { useRouter } from "vue-router";
+    import { useRoute, useRouter } from "vue-router";
     import { useGlobalStore } from "../stores/global.js";
     import { api } from "../api.js";
 
     const notyf = new Notyf();
     const router = useRouter();
+    const route = useRoute();
+
+    const googleLoginUrl = `${api.defaults.baseURL}/users/google`;
+
+    onMounted(() => {
+        if (route.query.google === "failed") {
+            notyf.error("Google login failed.");
+            router.replace({ query: {} });
+        }
+    });
 
     const { getUserDetails, user } = useGlobalStore();
 
@@ -123,7 +133,7 @@
                 </button>
             </form>
             <p class="cm-auth-or"><span>or</span></p>
-            <a class="btn btn-secondary cm-google" href="/api/users/google">
+            <a class="btn btn-secondary cm-google" :href="googleLoginUrl">
                 <svg class="cm-google-mark" viewBox="0 0 48 48" aria-hidden="true">
                     <path
                         fill="#EA4335"
