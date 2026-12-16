@@ -703,19 +703,13 @@ body {
     color: var(--text-muted);
 }
 
-/* Surface card with the paper-cut rim on hover. */
+/* Surface card; no hover state (these boxes are not links). */
 
 .cm-card {
     padding: 20px;
     border-radius: var(--cm-radius-lg);
     background: var(--surface);
     color: var(--text);
-    transition: box-shadow 0.2s ease-out;
-}
-
-.cm-card:hover,
-.cm-card.is-selected {
-    box-shadow: var(--rim);
 }
 
 .grade-badge {
@@ -921,14 +915,34 @@ body {
     --bs-card-spacer-x: 0;
     --bs-card-spacer-y: 0;
     --bs-card-title-color: var(--text);
+    /* One timing for card, tin and border so they start and stop together. */
+    --cm-card-hover: 0.2s ease-out;
     gap: 8px;
     height: 100%;
     padding: 12px;
-    transition: box-shadow 0.2s ease-out;
+    transition:
+        transform var(--cm-card-hover),
+        border-color var(--cm-card-hover);
+}
+
+.cm-product-card .cm-tin {
+    transition: transform var(--cm-card-hover);
 }
 
 .cm-product-card:hover {
-    box-shadow: var(--rim);
+    border-color: var(--primary);
+    transform: scale(1.03);
+}
+
+.cm-product-card:hover .cm-tin {
+    transform: scale(1.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cm-product-card:hover,
+    .cm-product-card:hover .cm-tin {
+        transform: none;
+    }
 }
 
 .cm-product-well {
