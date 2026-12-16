@@ -1,63 +1,49 @@
 <template>
-    <div class="container my-5">
-        <h1 class="text-center mb-4">Your Shopping Cart</h1>
+    <section class="cm-cart-page">
+        <div class="cm-cart-head">
+            <h1 class="h-anton cm-cart-title">Your Shopping Cart</h1>
+            <RouterLink class="label cm-back" to="/products">
+                <span aria-hidden="true">←</span> Keep shopping
+            </RouterLink>
+        </div>
 
-        <div v-if="!cart || cart.cartItems.length === 0" class="text-center">
+        <div v-if="!cart || cart.cartItems.length === 0" class="cm-cart-empty">
             <h2 class="h4">Nothing in the bowl yet</h2>
             <p>Your cart is empty.</p>
         </div>
 
-        <div v-else>
-            <table class="table table-bordered table-striped">
-                <thead>
-                    <tr>
-                        <th>Product Name</th>
-                        <th>Price</th>
-                        <th>Quantity</th>
-                        <th>Subtotal</th>
-                    </tr>
-                </thead>
+        <template v-else>
+            <ul class="cm-cart-list">
+                <li v-for="item in cart.cartItems" :key="item.productId" class="cm-cart-row">
+                    <span class="cm-product-well cm-cart-well"><TinImage :name="item.name" /></span>
+                    <div class="cm-cart-info">
+                        <h2 class="h-anton cm-cart-name">{{ item.name }}</h2>
+                        <p class="cm-cart-each">{{ formatPrice(item.price) }} each</p>
+                    </div>
+                    <QuantityStepper
+                        class="cm-cart-qty"
+                        :name="item.name"
+                        :disabled="updating"
+                        :model-value="item.quantity"
+                        @update:model-value="changeQuantity(item, $event)"
+                    />
+                    <p class="cm-cart-subtotal">{{ formatPrice(item.subtotal) }}</p>
+                </li>
+            </ul>
 
-                <tbody>
-                    <tr v-for="item in cart.cartItems" :key="item.productId">
-                        <td>{{ item.name }}</td>
-                        <td>{{ formatPrice(item.price) }}</td>
-                        <td>
-                            <button
-                                type="button"
-                                class="btn btn-sm btn-outline-secondary"
-                                aria-label="Decrease quantity"
-                                :disabled="updating || item.quantity <= 1"
-                                @click="changeQuantity(item, item.quantity - 1)"
-                            >
-                                −
-                            </button>
-                            <span class="mx-3">{{ item.quantity }}</span>
-                            <button
-                                type="button"
-                                class="btn btn-sm btn-outline-secondary"
-                                aria-label="Increase quantity"
-                                :disabled="updating"
-                                @click="changeQuantity(item, item.quantity + 1)"
-                            >
-                                +
-                            </button>
-                        </td>
-                        <td>{{ formatPrice(item.subtotal) }}</td>
-                    </tr>
-                </tbody>
-            </table>
-
-            <div class="text-end mt-4">
-                <h4>Total: {{ formatPrice(cart.totalPrice) }}</h4>
-            </div>
-        </div>
-    </div>
+            <p class="cm-cart-total">
+                Total: <span class="cm-cart-total-amount">{{ formatPrice(cart.totalPrice) }}</span>
+            </p>
+        </template>
+    </section>
 </template>
 
 <script setup>
     import { ref, onMounted } from "vue";
+    import { RouterLink } from "vue-router";
     import { api } from "../api.js";
+    import QuantityStepper from "../components/QuantityStepper.vue";
+    import TinImage from "../components/TinImage.vue";
     import { getProduct, errorText } from "../lib/products.js";
     import { updateCartQuantity } from "../lib/cart.js";
     import { formatPrice } from "../lib/money.js";
