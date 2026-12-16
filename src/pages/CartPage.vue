@@ -2,7 +2,7 @@
     <section class="cm-cart-page">
         <div class="cm-cart-head">
             <h1 class="h-anton cm-cart-title">Your Shopping Cart</h1>
-            <RouterLink class="label cm-back" to="/products">
+            <RouterLink ref="keepShopping" class="label cm-back" to="/products">
                 <span aria-hidden="true">←</span> Keep shopping
             </RouterLink>
         </div>
@@ -13,11 +13,11 @@
         </div>
 
         <template v-else>
-            <ul class="cm-cart-list">
+            <ul ref="list" class="cm-cart-list">
                 <li v-for="item in cart.cartItems" :key="item.productId" class="cm-cart-row">
                     <span class="cm-product-well cm-cart-well"><TinImage :name="item.name" /></span>
                     <div class="cm-cart-info">
-                        <h2 class="h-anton cm-cart-name">{{ item.name }}</h2>
+                        <h2 :id="nameId(item)" class="h-anton cm-cart-name">{{ item.name }}</h2>
                         <p class="cm-cart-each">{{ formatPrice(item.price) }} each</p>
                     </div>
                     <QuantityStepper
@@ -28,6 +28,16 @@
                         @update:model-value="changeQuantity(item, $event)"
                     />
                     <p class="cm-cart-subtotal">{{ formatPrice(item.subtotal) }}</p>
+                    <button
+                        type="button"
+                        class="label cm-text-button cm-cart-remove"
+                        :aria-describedby="nameId(item)"
+                        :disabled="updating"
+                        @click="removeItem(item)"
+                    >
+                        <i class="bi bi-bag-x" aria-hidden="true"></i>
+                        <span>Remove</span>
+                    </button>
                 </li>
             </ul>
 
@@ -39,13 +49,13 @@
 </template>
 
 <script setup>
-    import { ref, onMounted } from "vue";
+    import { ref, nextTick, onMounted, useId, useTemplateRef } from "vue";
     import { RouterLink } from "vue-router";
     import { api } from "../api.js";
     import QuantityStepper from "../components/QuantityStepper.vue";
     import TinImage from "../components/TinImage.vue";
     import { getProduct, errorText } from "../lib/products.js";
-    import { updateCartQuantity } from "../lib/cart.js";
+    import { removeFromCart, updateCartQuantity } from "../lib/cart.js";
     import { useCartStore } from "../stores/cart.js";
     import { formatPrice } from "../lib/money.js";
     import { notyf } from "../lib/notify.js";
@@ -54,6 +64,28 @@
 
     const cart = ref(null);
     const updating = ref(false);
+    const list = useTemplateRef("list");
+    const keepShopping = useTemplateRef("keepShopping");
+    const idPrefix = useId();
+
+    function nameId(item) {
+        return `${idPrefix}-name-${item.productId}`;
+    }
+
+    // Keep the loaded names and prices; take quantity, subtotal and total from the saved cart.
+    function syncRows(updatedCart) {
+        for (const row of cart.value.cartItems) {
+            const saved = updatedCart.cartItems.find(
+                (cartItem) => cartItem.productId === row.productId,
+            );
+
+            if (saved) {
+                row.quantity = saved.quantity;
+                row.subtotal = saved.subtotal;
+            }
+        }
+        cart.value.totalPrice = updatedCart.totalPrice;
+    }
 
     async function changeQuantity(item, newQuantity) {
         if (newQuantity < 1) {
@@ -66,21 +98,49 @@
 
             cartStore.setFromCart(updatedCart);
 
-            for (const row of cart.value.cartItems) {
-                const saved = updatedCart.cartItems.find(
-                    (cartItem) => cartItem.productId === row.productId,
-                );
-
-                if (saved) {
-                    row.quantity = saved.quantity;
-                    row.subtotal = saved.subtotal;
-                }
-            }
-            cart.value.totalPrice = updatedCart.totalPrice;
+            syncRows(updatedCart);
         } catch (error) {
             notyf.error(errorText(error, "Couldn't update the quantity"));
         } finally {
             updating.value = false;
+        }
+    }
+
+    async function removeItem(item) {
+        if (updating.value) {
+            return;
+        }
+
+        const index = cart.value.cartItems.findIndex((row) => row.productId === item.productId);
+        let removed = false;
+
+        updating.value = true;
+        try {
+            const { updatedCart } = await removeFromCart(item.productId);
+
+            cart.value.cartItems.splice(index, 1);
+            syncRows(updatedCart);
+            cartStore.setFromCart(updatedCart);
+            notyf.success(`${item.name} removed from your cart.`);
+            removed = true;
+        } catch (error) {
+            notyf.error(errorText(error, "Couldn't remove the item"));
+
+            // The row is stale (removed elsewhere): show the real cart.
+            if (error.response?.status === 404) {
+                await getUserCart();
+            }
+        } finally {
+            updating.value = false;
+        }
+
+        if (removed) {
+            // The clicked button is gone: next row's Remove, else the previous one, else the link.
+            await nextTick();
+
+            const buttons = list.value?.querySelectorAll(".cm-cart-remove") ?? [];
+
+            (buttons[index] ?? buttons[index - 1] ?? keepShopping.value?.$el)?.focus();
         }
     }
 
@@ -117,7 +177,11 @@
                 cartItems: cartItemsWithNames,
             };
         } catch (error) {
-            if (error.response?.status !== 404) {
+            if (error.response?.status === 404) {
+                // No cart on the server: show the empty state.
+                cart.value = null;
+                cartStore.setFromCart(null);
+            } else {
                 notyf.error(errorText(error, "Couldn't load your cart"));
             }
         }

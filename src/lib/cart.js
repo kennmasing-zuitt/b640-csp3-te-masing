@@ -11,3 +11,9 @@ export async function updateCartQuantity(productId, newQuantity) {
 
     return data;
 }
+
+export async function removeFromCart(productId) {
+    const { data } = await api.patch(`/cart/${productId}/remove-from-cart`);
+
+    return data;
+}
