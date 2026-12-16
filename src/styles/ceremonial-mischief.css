@@ -1557,7 +1557,8 @@ body {
     grid-template-columns: 72px minmax(0, 1fr) auto;
     grid-template-areas:
         "well info info"
-        "well qty subtotal";
+        "well qty subtotal"
+        "well remove remove";
     gap: 8px 16px;
     align-items: center;
     padding: 16px 0;
@@ -1607,8 +1608,51 @@ body {
     text-align: right;
 }
 
+.cm-cart-remove {
+    grid-area: remove;
+    justify-self: start;
+}
+
+/* Text-link button (Remove, Clear Cart): label type, no pill; hover underlines the word only
+   because Primary on the dark page is 3.7:1. */
+.cm-text-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 4px;
+    border: 0;
+    background: none;
+    color: var(--text);
+    text-decoration: none;
+}
+
+.cm-text-button .bi {
+    font-size: 1.125rem;
+}
+
+.cm-text-button:hover:not(:disabled) span {
+    text-decoration: underline 1px;
+    text-underline-offset: 4px;
+}
+
+.cm-text-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Clear Cart on the left, the total on the right; they stack on narrow phones. */
+.cm-cart-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 24px;
+}
+
 .cm-cart-total {
-    margin: 24px 0 0;
+    margin: 0 0 0 auto;
     font: 500 1.25rem/1.2 var(--font-body);
     color: var(--text);
     text-align: right;
@@ -1621,8 +1665,8 @@ body {
 
 @media (min-width: 768px) {
     .cm-cart-row {
-        grid-template-columns: 96px minmax(0, 1fr) auto 140px;
-        grid-template-areas: "well info qty subtotal";
+        grid-template-columns: 96px minmax(0, 1fr) auto 140px auto;
+        grid-template-areas: "well info qty subtotal remove";
         gap: 16px 32px;
     }
 
