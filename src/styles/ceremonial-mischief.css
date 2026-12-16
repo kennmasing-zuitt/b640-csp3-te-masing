@@ -1227,6 +1227,40 @@ body {
 
 /* Order History page */
 
+/* Admin dashboard header: the title on the left, the actions on the right (they wrap below on narrow screens). */
+
+.cm-dashboard {
+    padding: 24px 0 0;
+}
+
+.cm-dashboard-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px 24px;
+    margin-bottom: 32px;
+}
+
+.cm-dashboard-title {
+    margin: 0;
+    font-size: 2.5rem;
+    line-height: 1;
+    color: var(--primary);
+}
+
+.cm-dashboard-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+@media (min-width: 992px) {
+    .cm-dashboard-title {
+        font-size: 5rem;
+    }
+}
+
 .cm-orders-page {
     padding: 24px 0 0;
 }

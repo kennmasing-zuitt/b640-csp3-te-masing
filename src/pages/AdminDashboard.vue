@@ -1,14 +1,14 @@
 <template>
-    <div class="container my-5">
-        <h1 class="text-center">Admin Dashboard</h1>
-        <div class="text-center mb-4">
-            <button class="btn btn-primary me-1" @click="showAddProduct = !showAddProduct">
-                Add Product
-            </button>
-            <button class="btn btn-secondary" @click="showOrders">Orders</button>
-            <button class="btn btn-secondary ms-1" @click="showSetAdmin = true">
-                Set as Admin
-            </button>
+    <div class="cm-dashboard">
+        <div class="cm-dashboard-head">
+            <h1 class="h-anton cm-dashboard-title">Admin Dashboard</h1>
+            <div class="cm-dashboard-actions">
+                <button class="btn btn-primary" @click="showAddProduct = !showAddProduct">
+                    Add Product
+                </button>
+                <button class="btn btn-secondary" @click="showOrders">Orders</button>
+                <button class="btn btn-secondary" @click="showSetAdmin = true">Set as Admin</button>
+            </div>
         </div>
         <div v-if="showAddProduct" class="card p-3 mb-4">
             <h3 class="mb-3">Add Product</h3>
