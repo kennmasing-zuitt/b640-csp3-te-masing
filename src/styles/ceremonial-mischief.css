@@ -934,7 +934,7 @@ body {
 }
 
 .cm-product-page {
-    padding: 24px 0 0;
+    padding: 0;
 }
 
 .cm-back {
@@ -1360,8 +1360,9 @@ body {
 
 /* Admin dashboard header: the title on the left, the actions on the right (they wrap below on narrow screens). */
 
+/* 16px = the Orders/Profile title's top margin, so the dashboard title starts at the same height. */
 .cm-dashboard {
-    padding: 24px 0 0;
+    padding: 16px 0 0;
 }
 
 .cm-dashboard-head {
@@ -1410,7 +1411,7 @@ body {
 }
 
 .cm-orders-page {
-    padding: 24px 0 0;
+    padding: 0;
 }
 
 .cm-orders-title {
@@ -1554,7 +1555,7 @@ body {
 /* Profile page: details card and change-password card. */
 
 .cm-profile-page {
-    padding: 24px 0 0;
+    padding: 0;
 }
 
 .cm-profile-grid {
