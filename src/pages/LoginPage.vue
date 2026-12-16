@@ -123,7 +123,7 @@
                 </button>
             </form>
             <p class="cm-auth-or"><span>or</span></p>
-            <a class="cm-google" href="/api/users/google">
+            <a class="btn btn-secondary cm-google" href="/api/users/google">
                 <svg class="cm-google-mark" viewBox="0 0 48 48" aria-hidden="true">
                     <path
                         fill="#EA4335"
