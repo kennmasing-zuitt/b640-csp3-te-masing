@@ -23,3 +23,10 @@ export async function clearCart() {
 
     return data;
 }
+
+// POST /orders/checkout -> 201 { message } (no order in the body, and the cart is not emptied).
+export async function checkout() {
+    const { data } = await api.post(`/orders/checkout`);
+
+    return data;
+}

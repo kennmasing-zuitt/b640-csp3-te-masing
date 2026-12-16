@@ -3,13 +3,14 @@
     import { formatPrice } from "../lib/money.js";
 
     // The cart's summary card. `count` = total units, `total` = the server's totalPrice,
-    // `busy` = a cart request is running.
+    // `busy` = a cart request is running, `checkingOut` = the checkout request is running.
     defineProps({
         count: { type: Number, required: true },
         total: { type: Number, default: 0 },
         busy: { type: Boolean, default: false },
+        checkingOut: { type: Boolean, default: false },
     });
-    defineEmits(["clear"]);
+    defineEmits(["clear", "checkout"]);
 
     const titleId = useId();
 </script>
@@ -25,6 +26,15 @@
             <span class="h-anton cm-cart-summary-total-label">Total</span>
             <span class="cm-cart-summary-total-value">{{ formatPrice(total) }}</span>
         </p>
+        <button
+            type="button"
+            class="btn btn-primary cm-cart-checkout"
+            :disabled="busy || checkingOut"
+            :aria-busy="checkingOut"
+            @click="$emit('checkout')"
+        >
+            Checkout
+        </button>
         <button
             type="button"
             class="label cm-text-button cm-cart-clear"

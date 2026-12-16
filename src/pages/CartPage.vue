@@ -33,7 +33,7 @@
                             <QuantityStepper
                                 class="cm-cart-qty"
                                 :name="item.name"
-                                :disabled="updating"
+                                :disabled="locked"
                                 :model-value="item.quantity"
                                 @update:model-value="changeQuantity(item, $event)"
                             />
@@ -42,7 +42,7 @@
                                 type="button"
                                 class="label cm-text-button cm-cart-remove"
                                 :aria-describedby="nameId(item)"
-                                :disabled="updating"
+                                :disabled="locked"
                                 @click="removeItem(item)"
                             >
                                 <i class="bi bi-bag-x" aria-hidden="true"></i>
@@ -54,8 +54,10 @@
                 <OrderSummary
                     :count="cartStore.count"
                     :total="cart.totalPrice"
-                    :busy="updating"
+                    :busy="locked"
+                    :checking-out="checkingOut"
                     @clear="showClear = true"
+                    @checkout="checkOut"
                 />
             </div>
         </template>
@@ -71,15 +73,15 @@
 </template>
 
 <script setup>
-    import { ref, nextTick, onMounted, useId, useTemplateRef } from "vue";
-    import { RouterLink } from "vue-router";
+    import { ref, computed, nextTick, onMounted, useId, useTemplateRef } from "vue";
+    import { RouterLink, useRouter } from "vue-router";
     import { api } from "../api.js";
     import ClearCartDialog from "../components/ClearCartDialog.vue";
     import OrderSummary from "../components/OrderSummary.vue";
     import QuantityStepper from "../components/QuantityStepper.vue";
     import TinImage from "../components/TinImage.vue";
     import { getProduct, errorText } from "../lib/products.js";
-    import { clearCart, removeFromCart, updateCartQuantity } from "../lib/cart.js";
+    import { checkout, clearCart, removeFromCart, updateCartQuantity } from "../lib/cart.js";
     import { useCartStore } from "../stores/cart.js";
     import { formatPrice } from "../lib/money.js";
     import { notyf } from "../lib/notify.js";
@@ -87,7 +89,11 @@
     const cartStore = useCartStore();
 
     const cart = ref(null);
+    const router = useRouter();
     const updating = ref(false);
+    const checkingOut = ref(false);
+    // Every cart control waits while a cart request or the checkout runs.
+    const locked = computed(() => updating.value || checkingOut.value);
     const showClear = ref(false);
     const list = useTemplateRef("list");
     const keepShopping = useTemplateRef("keepShopping");
@@ -132,7 +138,7 @@
     }
 
     async function removeItem(item) {
-        if (updating.value) {
+        if (locked.value) {
             return;
         }
 
@@ -170,7 +176,7 @@
     }
 
     async function confirmClear() {
-        if (updating.value) {
+        if (locked.value) {
             return;
         }
 
@@ -205,6 +211,52 @@
         if (!cart.value || cart.value.cartItems.length === 0) {
             await nextTick();
             keepShopping.value?.$el.focus();
+        }
+    }
+
+    async function checkOut() {
+        if (locked.value) {
+            return;
+        }
+
+        let placed = false;
+
+        checkingOut.value = true;
+        try {
+            try {
+                await checkout();
+                placed = true;
+            } catch (error) {
+                notyf.error(errorText(error, "Couldn't place your order"));
+
+                // "No Items to Checkout." / "Cart not found.": the page is stale, so show the real cart.
+                if (error.response?.status === 404) {
+                    await getUserCart();
+                }
+            }
+
+            if (placed) {
+                // The server keeps the cart after an order, so empty it. If that fails the order still
+                // stands and checkout is never sent again; the badge shows what the server has.
+                try {
+                    await clearCart();
+
+                    cart.value.cartItems = [];
+                    cart.value.totalPrice = 0;
+                    cartStore.setFromCart({ cartItems: [] });
+                } catch {
+                    await cartStore.refresh();
+                }
+
+                notyf.success("Thank you. Your matcha is on its way.");
+
+                // A blocked navigation leaves this page open: show the real cart, not the ordered one.
+                if (await router.push({ name: "Orders" })) {
+                    await getUserCart();
+                }
+            }
+        } finally {
+            checkingOut.value = false;
         }
     }
 

@@ -1694,8 +1694,14 @@ body {
     font-variant-numeric: tabular-nums;
 }
 
-.cm-cart-clear {
+.cm-cart-checkout {
+    width: 100%;
+    min-height: 44px;
     margin-top: 16px;
+}
+
+.cm-cart-clear {
+    margin-top: 8px;
 }
 
 @media (min-width: 768px) {
