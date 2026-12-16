@@ -41,10 +41,29 @@
                 </li>
             </ul>
 
-            <p class="cm-cart-total">
-                Total: <span class="cm-cart-total-amount">{{ formatPrice(cart.totalPrice) }}</span>
-            </p>
+            <div class="cm-cart-footer">
+                <button
+                    type="button"
+                    class="label cm-text-button"
+                    :disabled="updating"
+                    @click="showClear = true"
+                >
+                    Clear Cart
+                </button>
+                <p class="cm-cart-total">
+                    Total:
+                    <span class="cm-cart-total-amount">{{ formatPrice(cart.totalPrice) }}</span>
+                </p>
+            </div>
         </template>
+
+        <ClearCartDialog
+            v-if="showClear"
+            :count="cartStore.count"
+            :busy="updating"
+            @close="showClear = false"
+            @confirm="confirmClear"
+        />
     </section>
 </template>
 
@@ -52,10 +71,11 @@
     import { ref, nextTick, onMounted, useId, useTemplateRef } from "vue";
     import { RouterLink } from "vue-router";
     import { api } from "../api.js";
+    import ClearCartDialog from "../components/ClearCartDialog.vue";
     import QuantityStepper from "../components/QuantityStepper.vue";
     import TinImage from "../components/TinImage.vue";
     import { getProduct, errorText } from "../lib/products.js";
-    import { removeFromCart, updateCartQuantity } from "../lib/cart.js";
+    import { clearCart, removeFromCart, updateCartQuantity } from "../lib/cart.js";
     import { useCartStore } from "../stores/cart.js";
     import { formatPrice } from "../lib/money.js";
     import { notyf } from "../lib/notify.js";
@@ -64,6 +84,7 @@
 
     const cart = ref(null);
     const updating = ref(false);
+    const showClear = ref(false);
     const list = useTemplateRef("list");
     const keepShopping = useTemplateRef("keepShopping");
     const idPrefix = useId();
@@ -141,6 +162,45 @@
             const buttons = list.value?.querySelectorAll(".cm-cart-remove") ?? [];
 
             (buttons[index] ?? buttons[index - 1] ?? keepShopping.value?.$el)?.focus();
+        }
+    }
+
+    async function confirmClear() {
+        if (updating.value) {
+            return;
+        }
+
+        let reload = false;
+
+        updating.value = true;
+        try {
+            await clearCart();
+
+            cart.value.cartItems = [];
+            cart.value.totalPrice = 0;
+            cartStore.setFromCart({ cartItems: [] });
+            showClear.value = false;
+            notyf.success("Your cart is empty now.");
+        } catch (error) {
+            notyf.error(errorText(error, "Couldn't clear the cart"));
+
+            // "No items in cart." / "Cart not found.": the page is stale, so close and reload.
+            if (error.response?.status === 404) {
+                showClear.value = false;
+                reload = true;
+            }
+        } finally {
+            updating.value = false;
+        }
+
+        if (reload) {
+            await getUserCart();
+        }
+
+        // The Clear Cart button is gone with the rows: put focus on the link instead.
+        if (!cart.value || cart.value.cartItems.length === 0) {
+            await nextTick();
+            keepShopping.value?.$el.focus();
         }
     }
 

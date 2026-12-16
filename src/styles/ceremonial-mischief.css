@@ -1640,8 +1640,18 @@ body {
     cursor: not-allowed;
 }
 
+/* Clear Cart on the left, the total on the right; they stack on narrow phones. */
+.cm-cart-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 24px;
+}
+
 .cm-cart-total {
-    margin: 24px 0 0;
+    margin: 0 0 0 auto;
     font: 500 1.25rem/1.2 var(--font-body);
     color: var(--text);
     text-align: right;
