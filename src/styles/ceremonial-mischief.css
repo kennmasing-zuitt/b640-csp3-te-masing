@@ -1541,8 +1541,36 @@ body {
 }
 
 .cm-cart-empty {
-    padding: 32px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 48px 24px;
+    border: 1px solid var(--border);
+    border-radius: var(--cm-radius-xl);
+    background: var(--surface);
     text-align: center;
+}
+
+/* Top-down empty bowl from the Figma empty-cart frame; the hero bowl stays on the home banner. */
+.cm-cart-empty-bowl {
+    width: 220px;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    border-radius: 50%; /* round crop as in Figma: the pink corners become the bowl's sakura rim */
+}
+
+.cm-cart-empty-title {
+    margin: 0;
+    font-size: 2rem;
+    line-height: 1.05;
+    color: var(--primary);
+}
+
+.cm-cart-empty-text {
+    margin: 0;
+    color: var(--text-muted);
 }
 
 .cm-cart-list {
