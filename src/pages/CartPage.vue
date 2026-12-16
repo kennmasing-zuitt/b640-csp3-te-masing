@@ -13,47 +13,50 @@
         </div>
 
         <template v-else>
-            <ul ref="list" class="cm-cart-list">
-                <li v-for="item in cart.cartItems" :key="item.productId" class="cm-cart-row">
-                    <span class="cm-product-well cm-cart-well"><TinImage :name="item.name" /></span>
-                    <div class="cm-cart-info">
-                        <h2 :id="nameId(item)" class="h-anton cm-cart-name">{{ item.name }}</h2>
-                        <p class="cm-cart-each">{{ formatPrice(item.price) }} each</p>
-                    </div>
-                    <QuantityStepper
-                        class="cm-cart-qty"
-                        :name="item.name"
-                        :disabled="updating"
-                        :model-value="item.quantity"
-                        @update:model-value="changeQuantity(item, $event)"
-                    />
-                    <p class="cm-cart-subtotal">{{ formatPrice(item.subtotal) }}</p>
-                    <button
-                        type="button"
-                        class="label cm-text-button cm-cart-remove"
-                        :aria-describedby="nameId(item)"
-                        :disabled="updating"
-                        @click="removeItem(item)"
-                    >
-                        <i class="bi bi-bag-x" aria-hidden="true"></i>
-                        <span>Remove</span>
-                    </button>
-                </li>
-            </ul>
-
-            <div class="cm-cart-footer">
-                <button
-                    type="button"
-                    class="label cm-text-button"
-                    :disabled="updating"
-                    @click="showClear = true"
-                >
-                    <i class="bi bi-dash-circle" aria-hidden="true"></i><span>Clear Cart</span>
-                </button>
-                <p class="cm-cart-total">
-                    Total:
-                    <span class="cm-cart-total-amount">{{ formatPrice(cart.totalPrice) }}</span>
-                </p>
+            <div class="cm-cart-layout">
+                <div class="cm-cart-main">
+                    <ul ref="list" class="cm-cart-list">
+                        <li
+                            v-for="item in cart.cartItems"
+                            :key="item.productId"
+                            class="cm-cart-row"
+                        >
+                            <span class="cm-product-well cm-cart-well"
+                                ><TinImage :name="item.name"
+                            /></span>
+                            <div class="cm-cart-info">
+                                <h2 :id="nameId(item)" class="h-anton cm-cart-name">
+                                    {{ item.name }}
+                                </h2>
+                                <p class="cm-cart-each">{{ formatPrice(item.price) }} each</p>
+                            </div>
+                            <QuantityStepper
+                                class="cm-cart-qty"
+                                :name="item.name"
+                                :disabled="updating"
+                                :model-value="item.quantity"
+                                @update:model-value="changeQuantity(item, $event)"
+                            />
+                            <p class="cm-cart-subtotal">{{ formatPrice(item.subtotal) }}</p>
+                            <button
+                                type="button"
+                                class="label cm-text-button cm-cart-remove"
+                                :aria-describedby="nameId(item)"
+                                :disabled="updating"
+                                @click="removeItem(item)"
+                            >
+                                <i class="bi bi-bag-x" aria-hidden="true"></i>
+                                <span>Remove</span>
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+                <OrderSummary
+                    :count="cartStore.count"
+                    :total="cart.totalPrice"
+                    :busy="updating"
+                    @clear="showClear = true"
+                />
             </div>
         </template>
 
@@ -72,6 +75,7 @@
     import { RouterLink } from "vue-router";
     import { api } from "../api.js";
     import ClearCartDialog from "../components/ClearCartDialog.vue";
+    import OrderSummary from "../components/OrderSummary.vue";
     import QuantityStepper from "../components/QuantityStepper.vue";
     import TinImage from "../components/TinImage.vue";
     import { getProduct, errorText } from "../lib/products.js";
