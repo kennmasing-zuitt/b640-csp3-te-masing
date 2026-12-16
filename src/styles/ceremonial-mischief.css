@@ -155,7 +155,7 @@ body {
 }
 
 .page {
-    padding: var(--cm-gutter) var(--cm-margin) 112px;
+    padding: var(--cm-gutter) var(--cm-margin) 48px;
 }
 
 /* Nav bar */
@@ -782,7 +782,7 @@ body {
 }
 
 .cm-catalog {
-    padding: 48px 0 96px;
+    padding: 48px 0 0;
 }
 
 .cm-catalog-title {
@@ -909,7 +909,7 @@ body {
 }
 
 .cm-product-page {
-    padding: 24px 0 96px;
+    padding: 24px 0 0;
 }
 
 .cm-back {
@@ -1228,7 +1228,7 @@ body {
 /* Order History page */
 
 .cm-orders-page {
-    padding: 24px 0 96px;
+    padding: 24px 0 0;
 }
 
 .cm-orders-title {
@@ -1372,7 +1372,7 @@ body {
 /* Profile page: details card and change-password card. */
 
 .cm-profile-page {
-    padding: 24px 0 96px;
+    padding: 24px 0 0;
 }
 
 .cm-profile-grid {
@@ -1414,7 +1414,7 @@ body {
 @media (min-width: 992px) {
     .cm-profile-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        align-items: start;
+        align-items: stretch;
         gap: 32px;
     }
 }
