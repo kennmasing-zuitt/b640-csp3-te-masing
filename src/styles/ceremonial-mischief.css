@@ -256,6 +256,72 @@ body {
     text-underline-offset: 6px;
 }
 
+/* Cart-count badge (DESIGN.md cart-count): Sakura, Primary Deep figure. Negative block
+   margins keep the link as tall as its neighbours, so CART lines up with HOME etc. */
+.cm-cart-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 22px;
+    margin: -9px 0 -9px 8px;
+    padding: 0 6px;
+    vertical-align: 1px;
+    border-radius: var(--cm-radius-full);
+    background: var(--secondary);
+    color: var(--on-fill);
+    font: 500 0.75rem/1 var(--font-body);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0;
+}
+
+/* Phones: the count in a 32px Sakura circle between the theme switch and the menu button.
+   The link is a 44px tap area; negative margins keep the visible gaps at 16px. */
+.cm-nav-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    height: 44px;
+    margin-inline: -6px;
+    border-radius: var(--cm-radius-full);
+    color: var(--on-fill);
+    text-decoration: none;
+    transition:
+        opacity 0.2s ease-out,
+        visibility 0.2s ease-out;
+}
+
+.cm-nav-count span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    height: 32px;
+    padding: 0 8px;
+    border-radius: var(--cm-radius-full);
+    background: var(--secondary);
+    font: 500 0.875rem/1 var(--font-body);
+    font-variant-numeric: tabular-nums;
+}
+
+.cm-nav-count:hover {
+    color: var(--on-fill);
+}
+
+.cm-nav-count:focus-visible {
+    border-radius: var(--cm-radius-full);
+    box-shadow: var(--rim);
+    outline: none;
+}
+
+/* Menu open: the badge after CART is the only count. Hidden but keeps its space, so the
+   theme switch doesn't move. */
+.cm-nav-actions:has(.navbar-toggler[aria-expanded="true"]) .cm-nav-count {
+    visibility: hidden;
+    opacity: 0;
+}
+
 .cm-nav .nav-link.router-link-exact-active {
     position: relative;
 }
@@ -324,6 +390,10 @@ body {
     .cm-nav-actions {
         order: 3;
         margin-left: 32px;
+    }
+
+    .cm-nav-count {
+        display: none;
     }
 }
 
