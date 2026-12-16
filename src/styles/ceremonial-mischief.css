@@ -85,7 +85,20 @@ html {
 }
 
 #app > .container-max {
+    display: flex;
     flex: 1 0 auto;
+    flex-direction: column;
+}
+
+#app > .container-max > .page {
+    flex: 1 0 auto;
+}
+
+/* Home: spare height goes evenly above and below the carousel instead of piling up above the footer. */
+.page:has(.cm-peek) {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
 }
 
 /* One centred container for all content, capped at --container-max. */
@@ -1468,8 +1481,9 @@ body {
 /* Home: full-width "peek" carousel of featured products. Tokens only. */
 
 /* Cancels main.page's side and top padding: the band touches the container edges (capped at 1920px). */
+/* Keeps the page's top gutter below the navbar and gives back half of its bottom space to the footer. */
 .cm-peek {
-    margin: calc(-1 * var(--cm-gutter)) calc(-1 * var(--cm-margin)) 0;
+    margin: 0 calc(-1 * var(--cm-margin)) -24px;
 }
 
 .cm-peek-empty {
@@ -1558,7 +1572,7 @@ body {
 .cm-peek-well .cm-tin img {
     width: 100%;
     height: auto;
-    max-height: clamp(200px, calc(100dvh - 480px), 380px);
+    max-height: clamp(200px, calc(100dvh - 460px), 400px);
     margin: 0 auto;
     object-fit: contain;
 }
