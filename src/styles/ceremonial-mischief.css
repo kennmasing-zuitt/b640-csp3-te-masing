@@ -1476,7 +1476,6 @@ body {
     align-items: stretch;
     gap: 40px;
     box-sizing: border-box;
-    min-height: 380px;
     padding: 24px;
     border: 1px solid var(--border);
     border-radius: var(--cm-radius-lg);
@@ -1509,10 +1508,11 @@ body {
     width: 100%;
 }
 
+/* The tin shrinks on short windows so the carousel and the footer fit on one screen. */
 .cm-peek-well .cm-tin img {
     width: 100%;
     height: auto;
-    max-height: 420px;
+    max-height: clamp(200px, calc(100dvh - 480px), 380px);
     margin: 0 auto;
     object-fit: contain;
 }
