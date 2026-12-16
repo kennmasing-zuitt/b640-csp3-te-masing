@@ -1307,6 +1307,23 @@ body {
     gap: 8px;
 }
 
+/* Phone: Add Product takes the whole first row; Orders and Set as Admin share the second row equally. */
+@media (max-width: 767.98px) {
+    .cm-dashboard-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+    }
+
+    .cm-dashboard-actions .btn {
+        --bs-btn-padding-x: 12px;
+    }
+
+    .cm-dashboard-actions .btn-primary {
+        grid-column: 1 / -1;
+    }
+}
+
 @media (min-width: 992px) {
     .cm-dashboard-title {
         font-size: 5rem;
