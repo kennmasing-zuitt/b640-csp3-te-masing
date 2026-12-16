@@ -893,13 +893,6 @@ body {
     padding: 48px 0 0;
 }
 
-.cm-catalog-title {
-    margin-bottom: 32px;
-    font-size: 2.5rem;
-    line-height: 1;
-    color: var(--primary);
-}
-
 .cm-product-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1114,10 +1107,6 @@ body {
     /* Size the word to its column so the bowl never covers it; 9rem is the Figma size from ~1200px. */
     .cm-hero .display {
         font-size: clamp(5rem, calc((100vw - 280px) / 6.4), 9rem);
-    }
-
-    .cm-catalog-title {
-        font-size: 3rem;
     }
 
     .cm-product-detail {
