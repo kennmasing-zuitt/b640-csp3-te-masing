@@ -1,11 +1,14 @@
 <template>
-    <div class="container my-5">
-        <h1 class="text-center">Admin Dashboard</h1>
-        <div class="text-center mb-4">
-            <button class="btn btn-primary me-1" @click="showAddProduct = !showAddProduct">
-                Add Product
-            </button>
-            <button class="btn btn-secondary" @click="showOrders">Orders</button>
+    <div class="cm-dashboard">
+        <div class="cm-dashboard-head">
+            <h1 class="h-anton cm-dashboard-title">Admin Dashboard</h1>
+            <div class="cm-dashboard-actions">
+                <button class="btn btn-primary" @click="showAddProduct = !showAddProduct">
+                    Add Product
+                </button>
+                <button class="btn btn-secondary" @click="showOrders">Orders</button>
+                <button class="btn btn-secondary" @click="showSetAdmin = true">Set as Admin</button>
+            </div>
         </div>
         <div v-if="showAddProduct" class="card p-3 mb-4">
             <h3 class="mb-3">Add Product</h3>
@@ -41,6 +44,8 @@
                 @cancel="closeEdit"
             />
         </ModalDialog>
+
+        <SetAdminDialog v-if="showSetAdmin" @close="showSetAdmin = false" />
     </div>
 </template>
 
@@ -52,6 +57,7 @@
     import ProductForm from "../components/ProductForm.vue";
     import ProductTable from "../components/ProductTable.vue";
     import SavedBanner from "../components/SavedBanner.vue";
+    import SetAdminDialog from "../components/SetAdminDialog.vue";
     import { activateProduct, archiveProduct, listAll } from "../lib/admin.js";
     import { notyf } from "../lib/notify.js";
     import { errorText } from "../lib/products.js";
@@ -60,6 +66,7 @@
     const { user } = useGlobalStore();
 
     const showAddProduct = ref(false);
+    const showSetAdmin = ref(false);
     // The product open in the Edit Product pop-up; null when it is closed.
     const editing = ref(null);
     // A form request is running: the pop-up cannot be closed meanwhile.

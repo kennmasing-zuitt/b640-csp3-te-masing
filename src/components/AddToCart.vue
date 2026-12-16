@@ -33,21 +33,10 @@
 </script>
 
 <template>
-    <div class="container-fluid">
-        <div class="row">
-            <div class="col-12 col-md-6 text-start">
-                <QuantityStepper v-model="quantity" />
-            </div>
-            <div class="col-12 col-md-6 text-end">
-                <button
-                    type="button"
-                    class="btn btn-primary"
-                    :disabled="adding"
-                    @click="handleAddToCart"
-                >
-                    Add to Cart
-                </button>
-            </div>
-        </div>
+    <div class="cm-add-to-cart">
+        <QuantityStepper v-model="quantity" />
+        <button type="button" class="btn btn-primary" :disabled="adding" @click="handleAddToCart">
+            Add to Cart
+        </button>
     </div>
 </template>

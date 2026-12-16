@@ -99,7 +99,7 @@
 
                 <button
                     type="submit"
-                    class="btn btn-primary btn-block"
+                    class="btn btn-primary btn-block cm-auth-submit"
                     :disabled="!isEnabled || isSubmitting"
                 >
                     {{ isSubmitting ? "Logging in..." : "Login" }}

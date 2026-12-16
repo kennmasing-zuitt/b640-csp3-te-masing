@@ -1,13 +1,13 @@
 import { createRouter, createWebHistory } from "vue-router";
 import HomePage from "./pages/HomePage.vue";
-import AboutPage from "./pages/AboutPage.vue";
 import ErrorPage from "./pages/ErrorPage.vue";
 import RegisterPage from "./pages/RegisterPage.vue";
 import LoginPage from "./pages/LoginPage.vue";
 import ProductsView from "./pages/ProductsView.vue";
 import ProductPage from "./pages/ProductPage.vue";
-import OrdersPage from "./pages/OrdersPage.vue";
+import OrdersView from "./pages/OrdersView.vue";
 import CartPage from "./pages/CartPage.vue";
+import ProfilePage from "./pages/ProfilePage.vue";
 
 import { useGlobalStore } from "./stores/global.js";
 
@@ -18,7 +18,6 @@ export const router = createRouter({
     },
     routes: [
         { path: "/", name: "Home", component: HomePage },
-        { path: "/about", name: "About", component: AboutPage },
         {
             path: "/register",
             name: "Register",
@@ -40,9 +39,9 @@ export const router = createRouter({
         {
             path: "/orders",
             name: "Orders",
-            component: OrdersPage,
+            component: OrdersView,
             meta: {
-                adminOnly: true,
+                loginRequired: true,
             },
         },
         {
@@ -51,6 +50,14 @@ export const router = createRouter({
             component: CartPage,
             meta: {
                 shopperOnly: true,
+            },
+        },
+        {
+            path: "/profile",
+            name: "Profile",
+            component: ProfilePage,
+            meta: {
+                loginRequired: true,
             },
         },
         { path: "/:pathMatch(.*)*", name: "Error", component: ErrorPage },
@@ -68,6 +75,10 @@ router.beforeEach(async (to) => {
 
     if (to.meta.adminOnly && !globalStore.user.isAdmin) {
         return "/products";
+    }
+
+    if (to.meta.loginRequired && !globalStore.isLoggedIn) {
+        return "/login";
     }
 
     if (to.meta.shopperOnly && !globalStore.isLoggedIn) {
