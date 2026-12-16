@@ -235,6 +235,27 @@ body {
     transition: color 0.2s ease-out;
 }
 
+/* Logout: sakura text plus an exit icon, so it stands apart from the other links without relying on colour
+   (not an error colour). */
+.cm-nav .nav-link.cm-logout .bi {
+    margin-right: 2px;
+    font-size: 0.875rem;
+    line-height: 1;
+}
+
+.cm-nav .nav-link.cm-logout,
+.cm-nav .nav-link.cm-logout:hover,
+.cm-nav .nav-link.cm-logout:focus-visible {
+    color: var(--secondary-text);
+}
+
+.cm-nav .nav-link.cm-logout:hover,
+.cm-nav .nav-link.cm-logout:focus-visible {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+}
+
 .cm-nav .nav-link.router-link-exact-active {
     position: relative;
 }

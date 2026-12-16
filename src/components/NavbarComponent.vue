@@ -90,8 +90,13 @@
                     <RouterLink v-if="user.token" class="nav-link" to="/profile"
                         >Profile</RouterLink
                     >
-                    <button v-if="user.token" type="button" class="nav-link" @click="askLogout">
-                        Logout
+                    <button
+                        v-if="user.token"
+                        type="button"
+                        class="nav-link cm-logout"
+                        @click="askLogout"
+                    >
+                        <i class="bi bi-box-arrow-right" aria-hidden="true"></i> Logout
                     </button>
                 </div>
             </div>
