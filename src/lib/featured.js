@@ -9,8 +9,6 @@ export function pickFeatured(products, count = 3) {
 
     return (products ?? [])
         .filter((product) => product.isActive !== false)
-        .map((product, index) => ({ product, index, at: time(product) }))
-        .sort((a, b) => (a.at === b.at ? a.index - b.index : b.at > a.at ? 1 : -1))
-        .slice(0, count)
-        .map((entry) => entry.product);
+        .sort((a, b) => time(b) - time(a) || 0)
+        .slice(0, count);
 }

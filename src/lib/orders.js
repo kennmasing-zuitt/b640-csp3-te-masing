@@ -1,5 +1,15 @@
-import { api } from "../api.js";
+import { get } from "../api.js";
 import { getProduct, listActive } from "./products.js";
+
+const time = (order) => new Date(order.orderedOn).getTime() || 0;
+
+const shapeItems = (order, productsById) =>
+    (order.productsOrdered ?? []).map((item) => ({
+        productId: item.productId,
+        name: productsById?.get(item.productId)?.name ?? null,
+        quantity: item.quantity,
+        subtotal: item.subtotal,
+    }));
 
 // Turns GET /orders/all-orders into what the Orders page shows: one group per userId, each with its
 // orders newest first; groups are ordered by their newest order. Item names come from `productsById`
@@ -8,39 +18,30 @@ export function groupOrdersByUser(orders, productsById) {
     const groups = new Map();
 
     for (const order of orders ?? []) {
-        if (!groups.has(order.userId)) {
+        if (!groups.has(order.userId))
             groups.set(order.userId, { userId: order.userId, orders: [] });
-        }
 
         groups.get(order.userId).orders.push({
             id: order._id,
             orderedOn: order.orderedOn,
             status: order.status,
             totalPrice: order.totalPrice,
-            items: (order.productsOrdered ?? []).map((item) => ({
-                productId: item.productId,
-                name: productsById?.get(item.productId)?.name ?? null,
-                quantity: item.quantity,
-                subtotal: item.subtotal,
-            })),
+            items: shapeItems(order, productsById),
         });
     }
 
-    const time = (order) => new Date(order.orderedOn).getTime() || 0;
     const list = [...groups.values()];
 
     for (const group of list) group.orders.sort((a, b) => time(b) - time(a));
-    list.sort((a, b) => time(b.orders[0]) - time(a.orders[0]));
 
-    return list;
+    return list.sort((a, b) => time(b.orders[0]) - time(a.orders[0]));
 }
 
 // GET /orders/my-orders (shoppers only) -> 200 { orders } | 404 { message: "No orders found" }.
 // A 404 just means no orders yet, so it gives an empty list. Other errors are thrown.
 export async function getMyOrders() {
     try {
-        const { data } = await api.get("/orders/my-orders");
-        return data.orders ?? [];
+        return (await get("/orders/my-orders")).orders ?? [];
     } catch (err) {
         if (err.response?.status === 404) return [];
         throw err;
@@ -77,22 +78,14 @@ export async function loadProductsById(orders) {
 // date (oldest = 1, equal dates keep the server's order) and listed newest first. `name` is null
 // when the product is not in `productsById`; the page then shows the product id.
 export function shapeMyOrders(orders, productsById) {
-    const time = (order) => new Date(order.orderedOn).getTime() || 0;
-
-    return (orders ?? [])
-        .map((order, index) => ({ order, index }))
-        .sort((a, b) => time(a.order) - time(b.order) || a.index - b.index)
-        .map(({ order }, position) => ({
+    return [...(orders ?? [])]
+        .sort((a, b) => time(a) - time(b))
+        .map((order, position) => ({
             id: order._id,
             number: position + 1,
             orderedOn: order.orderedOn,
             totalPrice: order.totalPrice,
-            items: (order.productsOrdered ?? []).map((item) => ({
-                productId: item.productId,
-                name: productsById?.get(item.productId)?.name ?? null,
-                quantity: item.quantity,
-                subtotal: item.subtotal,
-            })),
+            items: shapeItems(order, productsById),
         }))
         .reverse();
 }

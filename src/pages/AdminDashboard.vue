@@ -6,7 +6,7 @@
                 <button class="btn btn-primary" @click="showAddProduct = !showAddProduct">
                     Add Product
                 </button>
-                <button class="btn btn-secondary" @click="showOrders">Orders</button>
+                <button class="btn btn-secondary" @click="router.push('/orders')">Orders</button>
                 <button class="btn btn-secondary" @click="showSetAdmin = true">Set as Admin</button>
             </div>
         </div>
@@ -22,10 +22,7 @@
         <div role="status">
             <SavedBanner v-if="notice" :text="notice" />
         </div>
-        <p v-if="actionError" class="error-banner" role="alert">
-            <i class="bi bi-exclamation-circle" aria-hidden="true"></i>
-            {{ actionError }}
-        </p>
+        <ErrorBanner v-if="actionError" :text="actionError" />
 
         <ProductTable
             class="mt-4"
@@ -52,7 +49,7 @@
 <script setup>
     import { nextTick, reactive, ref, onBeforeMount } from "vue";
     import { useRouter } from "vue-router";
-    import { useGlobalStore } from "../stores/global";
+    import ErrorBanner from "../components/ErrorBanner.vue";
     import ModalDialog from "../components/ModalDialog.vue";
     import ProductForm from "../components/ProductForm.vue";
     import ProductTable from "../components/ProductTable.vue";
@@ -63,7 +60,6 @@
     import { errorText } from "../lib/products.js";
 
     const router = useRouter();
-    const { user } = useGlobalStore();
 
     const showAddProduct = ref(false);
     const showSetAdmin = ref(false);
@@ -134,16 +130,5 @@
         }
     }
 
-    function showOrders() {
-        router.push("/orders");
-    }
-
-    onBeforeMount(() => {
-        if (!user.token || !user.isAdmin) {
-            router.push("/products");
-            return;
-        }
-
-        getAllProducts();
-    });
+    onBeforeMount(getAllProducts);
 </script>

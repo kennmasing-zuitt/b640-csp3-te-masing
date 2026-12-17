@@ -1,5 +1,5 @@
 <script setup>
-    import { formatPrice } from "../lib/money.js";
+    import { formatPrice } from "../lib/format.js";
     import StatusChip from "./StatusChip.vue";
 
     defineProps({
@@ -43,24 +43,15 @@
                             Update
                         </button>
                         <button
-                            v-if="product.isActive === true"
                             :id="`status-button-${product._id}`"
                             type="button"
-                            class="btn btn-secondary cm-row-button"
+                            :class="`btn btn-${product.isActive === true ? 'secondary' : 'primary'} cm-row-button`"
                             :disabled="busy[product._id] === true"
-                            @click="$emit('disable', product)"
+                            @click="
+                                $emit(product.isActive === true ? 'disable' : 'activate', product)
+                            "
                         >
-                            Disable
-                        </button>
-                        <button
-                            v-else
-                            :id="`status-button-${product._id}`"
-                            type="button"
-                            class="btn btn-primary cm-row-button"
-                            :disabled="busy[product._id] === true"
-                            @click="$emit('activate', product)"
-                        >
-                            Activate
+                            {{ product.isActive === true ? "Disable" : "Activate" }}
                         </button>
                     </div>
                 </td>

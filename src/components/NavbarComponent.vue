@@ -1,16 +1,17 @@
 <script setup>
-    import { computed, nextTick, ref, useTemplateRef, watch } from "vue";
+    import { computed, ref, useTemplateRef, watch } from "vue";
     import { RouterLink, useRoute, useRouter } from "vue-router";
     import { useThemeStore } from "../stores/theme.js";
     import { useGlobalStore } from "../stores/global.js";
     import { useCartStore } from "../stores/cart.js";
-    import { Notyf } from "notyf";
-    import ModalDialog from "./ModalDialog.vue";
+    import { notyf } from "../lib/notify.js";
+    import ConfirmDialog from "./ConfirmDialog.vue";
 
     const { user, logout } = useGlobalStore();
     const cart = useCartStore();
 
     const itemsLabel = computed(() => `${cart.count} ${cart.count === 1 ? "item" : "items"}`);
+    const badge = computed(() => (cart.count > 99 ? "99+" : cart.count));
 
     const route = useRoute();
     // Below 992px the links live in a right-side drawer (Bootstrap offcanvas); from 992px up Bootstrap
@@ -24,11 +25,9 @@
     const themeStore = useThemeStore();
 
     const router = useRouter();
-    const notyf = new Notyf();
 
     // Logout asks first: the link sits next to the theme switch and is easy to hit by mistake.
     const confirmingLogout = ref(false);
-    const cancelLogoutButton = useTemplateRef("cancelLogoutButton");
 
     async function askLogout() {
         // From the drawer: open the dialog once it has closed, because on close Bootstrap moves focus back
@@ -40,8 +39,6 @@
             });
         }
         confirmingLogout.value = true;
-        await nextTick();
-        cancelLogoutButton.value?.focus();
     }
 
     const handleLogout = () => {
@@ -69,7 +66,7 @@
                     to="/cart"
                     :aria-label="`Cart, ${itemsLabel}`"
                 >
-                    <span aria-hidden="true">{{ cart.count > 99 ? "99+" : cart.count }}</span>
+                    <span aria-hidden="true">{{ badge }}</span>
                 </RouterLink>
                 <button
                     class="navbar-toggler"
@@ -118,7 +115,7 @@
                         >
                             Cart
                             <span v-if="cart.count" class="cm-cart-count" aria-hidden="true">{{
-                                cart.count > 99 ? "99+" : cart.count
+                                badge
                             }}</span>
                         </RouterLink>
                         <RouterLink v-if="user.token" class="nav-link" to="/orders"
@@ -153,18 +150,12 @@
             </div>
         </div>
     </nav>
-    <ModalDialog v-if="confirmingLogout" title="Log out?" @close="confirmingLogout = false">
-        <p class="cm-confirm-text">Log out of Pika Cha?</p>
-        <div class="cm-form-actions">
-            <button
-                ref="cancelLogoutButton"
-                type="button"
-                class="btn btn-secondary"
-                @click="confirmingLogout = false"
-            >
-                Cancel
-            </button>
-            <button type="button" class="btn btn-primary" @click="handleLogout">Log out</button>
-        </div>
-    </ModalDialog>
+    <ConfirmDialog
+        v-if="confirmingLogout"
+        title="Log out?"
+        text="Log out of Pika Cha?"
+        confirm-label="Log out"
+        @close="confirmingLogout = false"
+        @confirm="handleLogout"
+    />
 </template>

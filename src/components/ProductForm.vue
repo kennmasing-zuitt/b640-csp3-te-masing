@@ -1,6 +1,7 @@
 <script setup>
     import { computed, ref, useId } from "vue";
     import { createProduct, updateProduct } from "../lib/admin.js";
+    import ErrorBanner from "./ErrorBanner.vue";
     import { notyf } from "../lib/notify.js";
     import { errorText } from "../lib/products.js";
 
@@ -43,11 +44,7 @@
         sending.value = true;
 
         try {
-            if (adding) {
-                await createProduct(payload);
-            } else {
-                await updateProduct(props.product._id, payload);
-            }
+            await (adding ? createProduct(payload) : updateProduct(props.product._id, payload));
             saved = true;
         } catch (error) {
             formError.value = errorText(
@@ -93,10 +90,7 @@
                 required
             />
         </div>
-        <p v-if="formError" class="error-banner" role="alert">
-            <i class="bi bi-exclamation-circle" aria-hidden="true"></i>
-            {{ formError }}
-        </p>
+        <ErrorBanner v-if="formError" :text="formError" />
         <div class="cm-form-actions">
             <button
                 type="button"

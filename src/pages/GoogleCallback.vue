@@ -6,7 +6,7 @@
 
     const router = useRouter();
 
-    const { getUserDetails, user } = useGlobalStore();
+    const { getUserDetails, logout } = useGlobalStore();
 
     onMounted(async () => {
         const token = new URLSearchParams(window.location.hash.slice(1)).get("token");
@@ -26,10 +26,7 @@
         } catch (e) {
             console.error(e);
 
-            localStorage.removeItem("token");
-            user.token = null;
-            user.email = null;
-            user.isAdmin = null;
+            logout();
 
             router.replace("/login?google=failed");
         }

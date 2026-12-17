@@ -66,9 +66,16 @@
             </div>
         </template>
 
-        <ClearCartDialog
+        <ConfirmDialog
             v-if="showClear"
-            :count="cartStore.count"
+            title="Clear your cart?"
+            :text="
+                cartStore.count === 1
+                    ? 'This removes 1 item.'
+                    : `This removes all ${cartStore.count} items.`
+            "
+            cancel-label="Keep items"
+            confirm-label="Clear Cart"
             :busy="updating"
             @close="showClear = false"
             @confirm="confirmClear"
@@ -79,15 +86,20 @@
 <script setup>
     import { ref, computed, nextTick, onMounted, useId, useTemplateRef } from "vue";
     import { RouterLink, useRouter } from "vue-router";
-    import { api } from "../api.js";
-    import ClearCartDialog from "../components/ClearCartDialog.vue";
+    import ConfirmDialog from "../components/ConfirmDialog.vue";
     import OrderSummary from "../components/OrderSummary.vue";
     import QuantityStepper from "../components/QuantityStepper.vue";
     import TinImage from "../components/TinImage.vue";
     import { getProduct, errorText } from "../lib/products.js";
-    import { checkout, clearCart, removeFromCart, updateCartQuantity } from "../lib/cart.js";
+    import {
+        checkout,
+        clearCart,
+        getCart,
+        removeFromCart,
+        updateCartQuantity,
+    } from "../lib/cart.js";
     import { useCartStore } from "../stores/cart.js";
-    import { formatPrice } from "../lib/money.js";
+    import { formatPrice } from "../lib/format.js";
     import { notyf } from "../lib/notify.js";
     import emptyBowl from "../assets/empty-bowl.jpg";
 
@@ -125,10 +137,14 @@
         cart.value.totalPrice = updatedCart.totalPrice;
     }
 
+    function emptyCart() {
+        cart.value.cartItems = [];
+        cart.value.totalPrice = 0;
+        cartStore.setFromCart({ cartItems: [] });
+    }
+
     async function changeQuantity(item, newQuantity) {
-        if (newQuantity < 1) {
-            return;
-        }
+        if (newQuantity < 1) return;
 
         updating.value = true;
         try {
@@ -145,9 +161,7 @@
     }
 
     async function removeItem(item) {
-        if (locked.value) {
-            return;
-        }
+        if (locked.value) return;
 
         const index = cart.value.cartItems.findIndex((row) => row.productId === item.productId);
         let removed = false;
@@ -183,9 +197,7 @@
     }
 
     async function confirmClear() {
-        if (locked.value) {
-            return;
-        }
+        if (locked.value) return;
 
         let reload = false;
 
@@ -193,9 +205,7 @@
         try {
             await clearCart();
 
-            cart.value.cartItems = [];
-            cart.value.totalPrice = 0;
-            cartStore.setFromCart({ cartItems: [] });
+            emptyCart();
             showClear.value = false;
             notyf.success("Your cart is empty now.");
         } catch (error) {
@@ -215,16 +225,14 @@
         }
 
         // The Clear Cart button is gone with the rows: put focus on Keep shopping instead.
-        if (!cart.value || cart.value.cartItems.length === 0) {
+        if (isEmpty.value) {
             await nextTick();
             keepShopping.value?.$el.focus();
         }
     }
 
     async function checkOut() {
-        if (locked.value) {
-            return;
-        }
+        if (locked.value) return;
 
         let placed = false;
         // The cart as it is now, for the Order placed panel on Order History.
@@ -258,9 +266,7 @@
                 try {
                     await clearCart();
 
-                    cart.value.cartItems = [];
-                    cart.value.totalPrice = 0;
-                    cartStore.setFromCart({ cartItems: [] });
+                    emptyCart();
                 } catch {
                     await cartStore.refresh();
                 }
@@ -280,8 +286,7 @@
 
     async function getUserCart() {
         try {
-            const response = await api.get("/cart/get-cart");
-            const cartData = response.data.cart;
+            const cartData = await getCart();
 
             cartStore.setFromCart(cartData);
             const cartItemsWithNames = await Promise.all(
@@ -323,7 +328,5 @@
         }
     }
 
-    onMounted(() => {
-        getUserCart();
-    });
+    onMounted(getUserCart);
 </script>

@@ -1,6 +1,6 @@
 <script setup>
     import { useId } from "vue";
-    import { formatPrice } from "../lib/money.js";
+    import { formatPrice } from "../lib/format.js";
 
     // The cart's summary card. `count` = total units, `total` = the server's totalPrice,
     // `busy` = a cart request is running, `checkingOut` = the checkout request is running.

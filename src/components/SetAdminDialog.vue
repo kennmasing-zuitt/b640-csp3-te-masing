@@ -4,6 +4,7 @@
     import { notyf } from "../lib/notify.js";
     import { errorText } from "../lib/products.js";
     import { setAsAdmin } from "../lib/users.js";
+    import ErrorBanner from "./ErrorBanner.vue";
     import ModalDialog from "./ModalDialog.vue";
 
     // Two steps: choose a user (ids found in all orders, or "Other user ID…"), then confirm.
@@ -85,8 +86,7 @@
         if (sending.value) return;
 
         sending.value = true;
-        error.value = "";
-        info.value = "";
+        typing();
 
         try {
             const { message, name } = await setAsAdmin(id.value);
@@ -150,10 +150,7 @@
                 <i class="bi bi-info-circle" aria-hidden="true"></i>
                 {{ info }}
             </p>
-            <p v-if="error" class="error-banner" role="alert">
-                <i class="bi bi-exclamation-circle" aria-hidden="true"></i>
-                {{ error }}
-            </p>
+            <ErrorBanner v-if="error" :text="error" />
             <div class="cm-form-actions">
                 <button type="button" class="btn btn-secondary" @click="emit('close')">
                     Cancel

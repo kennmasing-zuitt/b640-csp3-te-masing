@@ -1,54 +1,49 @@
 <script setup>
-    import { computed, onMounted, ref } from "vue";
+    import { computed } from "vue";
     import { RouterLink, useRouter } from "vue-router";
-    import { formatOrderDate } from "../lib/date.js";
-    import { formatPrice } from "../lib/money.js";
+    import { formatOrderDate, formatPrice } from "../lib/format.js";
     import { listAll, listOrders } from "../lib/admin.js";
     import { groupOrdersByUser } from "../lib/orders.js";
-    import { errorText } from "../lib/products.js";
+    import ErrorBanner from "../components/ErrorBanner.vue";
+    import { useLoad } from "../lib/load.js";
 
     // Admin only (the router checks too): all orders grouped by userId, product names from /products/all.
     const router = useRouter();
-    const groups = ref([]);
-    const loading = ref(true);
-    const error = ref("");
+    const groups = useLoad(
+        [],
+        async () => {
+            try {
+                const [orders, products] = await Promise.all([listOrders(), listAll()]);
 
-    onMounted(async () => {
-        try {
-            const [orders, products] = await Promise.all([listOrders(), listAll()]);
-            const byId = new Map(products.map((product) => [product._id, product]));
+                return groupOrdersByUser(orders, new Map(products.map((p) => [p._id, p])));
+            } catch (err) {
+                if (![401, 403].includes(err.response?.status)) throw err;
 
-            groups.value = groupOrdersByUser(orders, byId);
-        } catch (err) {
-            const status = err.response?.status;
-
-            if (status === 401 || status === 403) {
                 await router.replace("/products");
-                return;
+
+                return [];
             }
+        },
+        "Couldn't load orders. Try again.",
+    );
 
-            error.value = errorText(err, "Couldn't load orders. Try again.");
-        } finally {
-            loading.value = false;
-        }
-    });
-
-    const empty = computed(() => !loading.value && !error.value && groups.value.length === 0);
+    const empty = computed(() => !groups.loading && !groups.error && groups.data.length === 0);
 </script>
 
 <template>
-    <section class="cm-orders-page" :aria-busy="loading">
+    <section class="cm-orders-page" :aria-busy="groups.loading">
         <RouterLink class="label cm-back" to="/products">
             <span aria-hidden="true">←</span> Back to dashboard
         </RouterLink>
         <h1 class="h-anton cm-orders-title">Order History</h1>
-        <p v-if="error" class="error-banner" role="alert">
-            <i class="bi bi-exclamation-circle" aria-hidden="true"></i>
-            {{ error }}
-        </p>
+        <ErrorBanner v-if="groups.error" :text="groups.error" />
         <p v-else-if="empty" class="cm-empty">No orders yet.</p>
         <div v-else class="cm-orders">
-            <article v-for="group in groups" :key="group.userId" class="cm-card cm-order-group">
+            <article
+                v-for="group in groups.data"
+                :key="group.userId"
+                class="cm-card cm-order-group"
+            >
                 <h2 class="cm-order-user">Orders for user {{ group.userId }}</h2>
                 <section v-for="order in group.orders" :key="order.id" class="cm-order">
                     <div class="cm-order-head">
