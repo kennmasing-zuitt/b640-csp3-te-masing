@@ -611,7 +611,22 @@ body {
     align-items: center;
     min-height: 44px;
     margin-left: 4px;
-    text-decoration: none;
+    color: var(--secondary-text);
+    font-weight: 500;
+    text-decoration: underline 2px transparent;
+    text-underline-offset: 6px;
+    transition: text-decoration-color 0.2s ease-out;
+}
+
+.cm-auth-switch a:hover,
+.cm-auth-switch a:focus-visible {
+    text-decoration-color: currentColor;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cm-auth-switch a {
+        transition: none;
+    }
 }
 
 /* Origin highlight: Wash bar behind tracked origin text. */
