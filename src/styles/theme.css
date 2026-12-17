@@ -1,5 +1,4 @@
 /* Ceremonial Mischief — colour modes. Light is default; dark (Forest + leaf) via [data-theme="dark"] or OS preference. Values: DESIGN.md. */
-@import url("https://fonts.googleapis.com/css2?family=Anton&family=Noto+Sans+JP:wght@300;400;500&family=Noto+Serif+JP:wght@900&display=swap");
 
 :root {
     --primary: #345c36;
@@ -20,8 +19,6 @@
     --band: #1e3522; /* footer */
     --on-band: #f3efe4;
     --hero-heading: #345c36; /* hero word, same in both themes */
-    --illustration-line: #345c36;
-    --illustration-rim: #f3efe4;
     --btn-secondary-text: #345c36; /* secondary button label: Primary in light */
     --btn-secondary-hover-text: #1e3522;
     --container-max: 1920px;
@@ -53,37 +50,7 @@
     --band: #1c472a;
     --on-band: #f3efe4;
     --hero-heading: #345c36;
-    --illustration-line: #345c36;
-    --illustration-rim: #f3efe4;
     --btn-secondary-text: #f3efe4; /* cream on Surface (5.3:1); Leaf on Surface was 2.8:1 */
     --btn-secondary-hover-text: #1e3522; /* on the Leaf wash (5.6:1) */
     color-scheme: dark;
-}
-
-@media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-        --primary: #8cc04a;
-        --on-primary: #12201a;
-        --primary-deep: #a9d46e;
-        --secondary: #e289b3;
-        --secondary-text: #ffd6e7;
-        --tertiary: #8cc04a;
-        --wash: #85b837;
-        --neutral: #255b35;
-        --surface: #326e43;
-        --text: #f3efe4;
-        --text-muted: #e0e8d8;
-        --border: #77a56a;
-        --error: #ffdcd3;
-        --on-error: #12201a;
-        --on-fill: #1e3522;
-        --band: #1c472a;
-        --on-band: #f3efe4;
-        --hero-heading: #345c36;
-        --illustration-line: #345c36;
-        --illustration-rim: #f3efe4;
-        --btn-secondary-text: #f3efe4;
-        --btn-secondary-hover-text: #1e3522;
-        color-scheme: dark;
-    }
 }

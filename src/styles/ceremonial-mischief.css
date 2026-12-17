@@ -60,18 +60,6 @@
     --bs-link-hover-color-rgb: 243, 239, 228;
 }
 
-@media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-        --cm-link: var(--text);
-        --cm-link-hover: var(--text);
-        --bs-body-bg-rgb: 37, 91, 53;
-        --bs-body-color-rgb: 243, 239, 228;
-        --bs-primary-rgb: 140, 192, 74;
-        --bs-link-color-rgb: 243, 239, 228;
-        --bs-link-hover-color-rgb: 243, 239, 228;
-    }
-}
-
 html {
     background: var(--neutral);
 }
@@ -142,10 +130,6 @@ body {
     outline: none;
     box-shadow: var(--rim);
     border-radius: var(--cm-radius-sm);
-}
-
-.btn:focus-visible {
-    border-radius: var(--cm-radius-full);
 }
 
 /* Type */
@@ -331,12 +315,6 @@ body {
     color: var(--on-fill);
 }
 
-.cm-nav-count:focus-visible {
-    border-radius: var(--cm-radius-full);
-    box-shadow: var(--rim);
-    outline: none;
-}
-
 /* Menu open: the badge after CART is the only count. Hidden but keeps its space, so the
    theme switch doesn't move. */
 .cm-nav-actions:has(.navbar-toggler[aria-expanded="true"]) .cm-nav-count {
@@ -402,10 +380,6 @@ body {
 .theme-switch:hover {
     background: var(--wash);
     color: var(--btn-secondary-hover-text);
-}
-
-.theme-switch:focus-visible {
-    border-radius: var(--cm-radius-full);
 }
 
 /* Full link row from 992px (navbar-expand-lg): the links, then the theme switch, at the right end. Below
@@ -535,22 +509,6 @@ body {
     color: var(--text-muted);
 }
 
-.cm-auth-fields {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    column-gap: 16px;
-}
-
-@media (min-width: 768px) {
-    .cm-auth-fields {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .cm-auth-fields .cm-field:not(.cm-field-half) {
-        grid-column: 1 / -1;
-    }
-}
-
 .cm-field {
     display: flex;
     flex-direction: column;
@@ -588,8 +546,7 @@ body {
     border: 2px solid var(--error);
 }
 
-.cm-field-error,
-.cm-banner-error {
+.cm-field-error {
     display: flex;
     align-items: flex-start;
     gap: 6px;
@@ -597,10 +554,6 @@ body {
     color: var(--error);
     font-size: 0.875rem;
     line-height: 1.5;
-}
-
-.cm-banner-error {
-    margin-bottom: 20px;
 }
 
 /* Filled banner above the Log in form: error, or success after Register. */
@@ -657,6 +610,7 @@ body {
     color: var(--text);
 }
 
+.cm-nav-count:focus-visible,
 .cm-password-toggle:focus-visible {
     border-radius: var(--cm-radius-full);
     box-shadow: var(--rim);
@@ -708,16 +662,6 @@ body {
     text-decoration: none;
 }
 
-.cm-auth-single {
-    padding: 64px 0;
-    text-align: center;
-}
-
-.cm-auth-single h1 {
-    font-size: 4rem;
-    color: var(--primary);
-}
-
 @media (min-width: 992px) {
     .cm-auth {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -740,8 +684,7 @@ body {
 }
 
 @media (max-width: 767.98px) {
-    .cm-auth-title,
-    .cm-auth-single h1 {
+    .cm-auth-title {
         font-size: 2.5rem;
     }
 }
@@ -842,28 +785,6 @@ body {
     color: inherit;
 }
 
-/* Plain section: label, Anton heading, short copy. */
-
-.cm-section {
-    padding: 64px 0;
-}
-
-.cm-section h1 {
-    font-size: 4rem;
-    line-height: 0.95;
-    letter-spacing: 0.01em;
-    color: var(--primary);
-}
-
-.cm-section .origin-highlight {
-    margin-bottom: 24px;
-}
-
-.cm-section p {
-    margin: 24px 0 0;
-    color: var(--text-muted);
-}
-
 /* Surface card; no hover state (these boxes are not links). */
 
 .cm-card {
@@ -871,17 +792,6 @@ body {
     border-radius: var(--cm-radius-lg);
     background: var(--surface);
     color: var(--text);
-}
-
-.grade-badge {
-    display: inline-block;
-    padding: 6px 12px;
-    border-radius: var(--cm-radius-full);
-    background: var(--tertiary);
-    color: var(--on-fill);
-    font: 500 0.75rem/1.2 var(--font-body);
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
 }
 
 /* Error banner: vermilion with an icon and a short message (DESIGN.md error-banner). */
@@ -1106,10 +1016,6 @@ body {
     overflow: hidden;
 }
 
-.cm-tin {
-    display: block;
-}
-
 .cm-tin img {
     width: 100%;
     height: auto;
@@ -1122,30 +1028,15 @@ body {
     margin: 10% auto;
 }
 
-.cm-tin .cm-tin-light {
-    display: block;
-}
-
-.cm-tin .cm-tin-dark {
-    display: none;
-}
-
+.cm-tin .cm-tin-dark,
 [data-theme="dark"] .cm-tin .cm-tin-light {
     display: none;
 }
 
+.cm-tin,
+.cm-tin .cm-tin-light,
 [data-theme="dark"] .cm-tin .cm-tin-dark {
     display: block;
-}
-
-@media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) .cm-tin .cm-tin-light {
-        display: none;
-    }
-
-    :root:not([data-theme="light"]) .cm-tin .cm-tin-dark {
-        display: block;
-    }
 }
 
 .cm-product-body {
@@ -1182,16 +1073,6 @@ body {
     font: 500 1.125rem/1.2 var(--font-body);
     font-variant-numeric: tabular-nums;
     color: var(--text);
-}
-
-.cm-details {
-    --bs-btn-padding-x: 20px;
-    min-width: 44px;
-    height: 44px;
-}
-
-.cm-product-page {
-    padding: 0;
 }
 
 .cm-back {
@@ -1302,10 +1183,6 @@ body {
         margin: 7.5% 0;
         object-fit: contain;
     }
-
-    .cm-product-title {
-        font-size: 5rem;
-    }
 }
 
 /* Phone */
@@ -1331,10 +1208,6 @@ body {
     .hero-band {
         padding: 40px 24px;
         border-radius: var(--cm-radius-lg);
-    }
-
-    .cm-section h1 {
-        font-size: 2.5rem;
     }
 
     .not-found {
@@ -1831,10 +1704,6 @@ body {
 }
 
 @media (min-width: 992px) {
-    .cm-cart-title {
-        font-size: 5rem;
-    }
-
     .cm-cart-layout {
         grid-template-columns: minmax(0, 1fr) 380px;
         gap: 48px;
@@ -1884,12 +1753,6 @@ body {
 
     .cm-dashboard-actions .btn-primary {
         grid-column: 1 / -1;
-    }
-}
-
-@media (min-width: 992px) {
-    .cm-dashboard-title {
-        font-size: 5rem;
     }
 }
 
@@ -2006,10 +1869,6 @@ body {
     }
 }
 
-.cm-orders-page {
-    padding: 0;
-}
-
 .cm-orders-title {
     margin: 16px 0 32px;
     font-size: 2.5rem;
@@ -2098,6 +1957,9 @@ body {
 }
 
 @media (min-width: 992px) {
+    .cm-product-title,
+    .cm-cart-title,
+    .cm-dashboard-title,
     .cm-orders-title {
         font-size: 5rem;
     }
@@ -2150,6 +2012,8 @@ body {
 
 /* Profile page: details card and change-password card. */
 
+.cm-product-page,
+.cm-orders-page,
 .cm-profile-page {
     padding: 0;
 }
@@ -2520,10 +2384,6 @@ body {
     text-decoration: underline;
 }
 
-.cm-row-update:focus-visible {
-    border-radius: var(--cm-radius-full);
-}
-
 /* Add / Update form buttons */
 
 .cm-form-actions {
@@ -2531,24 +2391,6 @@ body {
     flex-wrap: wrap;
     justify-content: flex-end;
     gap: 12px;
-}
-
-/* Saved banner (Figma "saved" frames): filled Leaf strip with a check icon. */
-
-.cm-alert {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin: 0 0 20px;
-    padding: 12px 16px;
-    border-radius: var(--cm-radius-md);
-    font-size: 0.875rem;
-    line-height: 1.5;
-}
-
-.cm-alert-success {
-    background: var(--tertiary);
-    color: var(--on-fill);
 }
 
 /* Pop-up form (Edit Product): a card over a 40% Primary Deep scrim. */
@@ -2602,6 +2444,9 @@ body {
     font-size: 1.125rem;
 }
 
+.btn:focus-visible,
+.theme-switch:focus-visible,
+.cm-row-update:focus-visible,
 .cm-modal-close:focus-visible {
     border-radius: var(--cm-radius-full);
 }
@@ -2618,6 +2463,7 @@ body {
     }
 }
 
+.cm-details,
 .cm-row-button {
     --bs-btn-padding-x: 20px;
     min-width: 44px;
