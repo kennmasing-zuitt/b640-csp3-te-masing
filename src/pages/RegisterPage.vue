@@ -58,7 +58,6 @@
         <div class="cm-auth-form col-12 col-md-6">
             <form @submit.prevent="handleSubmit">
                 <h1 class="h-anton cm-auth-title my-5 text-center">Register</h1>
-                <p class="cm-auth-lead mb-4">Create an account.</p>
 
                 <div class="mb-3">
                     <label for="registerFirstName" class="form-label"> First Name </label>
