@@ -1,6 +1,6 @@
 <script setup>
     import { RouterLink } from "vue-router";
-    import { formatPrice } from "../lib/money.js";
+    import { formatPrice } from "../lib/format.js";
     import TinImage from "./TinImage.vue";
 
     defineProps({

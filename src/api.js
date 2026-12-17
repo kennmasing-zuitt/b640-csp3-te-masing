@@ -13,3 +13,9 @@ api.interceptors.request.use((config) => {
 
     return config;
 });
+
+const unwrap = ({ data }) => data;
+export const get = (url) => api.get(url).then(unwrap);
+export const post = (url, body) => api.post(url, body).then(unwrap);
+export const patch = (url, body) => api.patch(url, body).then(unwrap);
+export const put = (url, body) => api.put(url, body).then(unwrap);

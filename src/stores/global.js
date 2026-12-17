@@ -1,6 +1,6 @@
 import { defineStore } from "pinia";
 import { computed, reactive } from "vue";
-import { api } from "../api.js";
+import { get, post } from "../api.js";
 
 export const useGlobalStore = defineStore("global", () => {
     const user = reactive({
@@ -27,29 +27,25 @@ export const useGlobalStore = defineStore("global", () => {
             return;
         }
 
-        const { data } = await api.get("/users/details");
+        const { email, isAdmin } = await get("/users/details");
 
         user.token = token;
-        user.email = data.email;
-        user.isAdmin = data.isAdmin;
+        user.email = email;
+        user.isAdmin = isAdmin;
     }
 
     // Throws the axios error on a failed login (401/404), so the page can show it.
     async function login(email, password) {
-        const { data } = await api.post("/users/login", { email, password });
+        const { access } = await post("/users/login", { email, password });
 
-        localStorage.setItem("token", data.access);
+        localStorage.setItem("token", access);
 
         try {
-            await getUserDetails(data.access);
+            await getUserDetails(access);
         } catch (error) {
             clearUser();
             throw error;
         }
-    }
-
-    function logout() {
-        clearUser();
     }
 
     // Runs once at startup: turns a saved token back into a logged-in user.
@@ -69,12 +65,5 @@ export const useGlobalStore = defineStore("global", () => {
         return ready;
     }
 
-    return {
-        user,
-        isLoggedIn,
-        getUserDetails,
-        login,
-        logout,
-        loadUser,
-    };
+    return { user, isLoggedIn, getUserDetails, login, logout: clearUser, loadUser };
 });

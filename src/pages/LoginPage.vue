@@ -1,12 +1,11 @@
 <script setup>
-    import { watch, ref, onMounted } from "vue";
-    import { Notyf } from "notyf";
+    import { computed, ref, onMounted } from "vue";
     import heroBowl from "../assets/hero-bowl-light.jpg";
     import { useRoute, useRouter } from "vue-router";
     import { useGlobalStore } from "../stores/global.js";
     import { api } from "../api.js";
+    import { notyf } from "../lib/notify.js";
 
-    const notyf = new Notyf();
     const router = useRouter();
     const route = useRoute();
 
@@ -19,17 +18,13 @@
         }
     });
 
-    const { getUserDetails, user } = useGlobalStore();
+    const { login, logout } = useGlobalStore();
 
     const email = ref("");
     const password = ref("");
     const showPassword = ref(false);
-    const isEnabled = ref(false);
+    const isEnabled = computed(() => [email.value, password.value].every((input) => input.trim()));
     const isSubmitting = ref(false);
-
-    watch([email, password], (currentValue) => {
-        isEnabled.value = currentValue.every((input) => input.trim() !== "");
-    });
 
     async function handleSubmit() {
         if (isSubmitting.value) return;
@@ -37,36 +32,24 @@
         isSubmitting.value = true;
 
         try {
-            const res = await api.post("/users/login", {
-                email: email.value,
-                password: password.value,
-            });
+            await login(email.value, password.value);
 
-            if (res.data.access) {
-                localStorage.setItem("token", res.data.access);
+            notyf.success("Irasshaimase!");
 
-                await getUserDetails(res.data.access);
+            email.value = "";
+            password.value = "";
 
-                notyf.success("Irasshaimase!");
-
-                email.value = "";
-                password.value = "";
-
-                router.push("/");
-            }
+            router.push("/");
         } catch (e) {
             console.error(e);
 
-            localStorage.removeItem("token");
-            user.token = null;
-            user.email = null;
-            user.isAdmin = null;
+            logout();
 
-            if (e.response?.status === 401 || e.response?.status === 404) {
-                notyf.error(e.response.data.message);
-            } else {
-                notyf.error("Login Failed.");
-            }
+            const status = e.response?.status;
+
+            notyf.error(
+                status === 401 || status === 404 ? e.response.data.message : "Login Failed.",
+            );
         } finally {
             isSubmitting.value = false;
         }

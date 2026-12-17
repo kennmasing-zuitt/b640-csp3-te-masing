@@ -1,18 +1,18 @@
 <script setup>
-    import { computed, nextTick, onMounted, useTemplateRef, watch } from "vue";
+    import { nextTick, onMounted, useTemplateRef, watch } from "vue";
     import ModalDialog from "./ModalDialog.vue";
 
-    // Confirm before emptying the cart. `count` = total units in the cart; `busy` = request running.
+    // A yes/no pop-up. `busy` = request running.
     const props = defineProps({
-        count: { type: Number, required: true },
+        title: { type: String, required: true },
+        text: { type: String, required: true },
+        cancelLabel: { type: String, default: "Cancel" },
+        confirmLabel: { type: String, required: true },
         busy: { type: Boolean, default: false },
     });
     const emit = defineEmits(["close", "confirm"]);
 
     const keepButton = useTemplateRef("keepButton");
-    const text = computed(() =>
-        props.count === 1 ? "This removes 1 item." : `This removes all ${props.count} items.`,
-    );
 
     // ModalDialog only focuses text fields; start on the safe choice.
     onMounted(() => keepButton.value?.focus());
@@ -30,7 +30,7 @@
 </script>
 
 <template>
-    <ModalDialog title="Clear your cart?" :busy="busy" @close="emit('close')">
+    <ModalDialog :title="title" :busy="busy" @close="emit('close')">
         <div :aria-busy="busy">
             <p class="cm-confirm-text">{{ text }}</p>
             <div class="cm-form-actions">
@@ -41,7 +41,7 @@
                     :disabled="busy"
                     @click="emit('close')"
                 >
-                    Keep items
+                    {{ cancelLabel }}
                 </button>
                 <button
                     type="button"
@@ -49,7 +49,7 @@
                     :disabled="busy"
                     @click="emit('confirm')"
                 >
-                    Clear Cart
+                    {{ confirmLabel }}
                 </button>
             </div>
         </div>

@@ -19,48 +19,18 @@ export const router = createRouter({
     },
     routes: [
         { path: "/", name: "Home", component: HomePage },
-        {
-            path: "/register",
-            name: "Register",
-            component: RegisterPage,
-            meta: {
-                guestOnly: true,
-            },
-        },
-        {
-            path: "/login",
-            name: "Login",
-            component: LoginPage,
-            meta: {
-                guestOnly: true,
-            },
-        },
+        { path: "/register", name: "Register", component: RegisterPage, meta: { guestOnly: true } },
+        { path: "/login", name: "Login", component: LoginPage, meta: { guestOnly: true } },
         { path: "/login/google", name: "GoogleCallback", component: GoogleCallback },
         { path: "/products", name: "Products", component: ProductsView },
         { path: "/products/:productId", name: "Product", component: ProductPage },
-        {
-            path: "/orders",
-            name: "Orders",
-            component: OrdersView,
-            meta: {
-                loginRequired: true,
-            },
-        },
-        {
-            path: "/cart",
-            name: "CartPage",
-            component: CartPage,
-            meta: {
-                shopperOnly: true,
-            },
-        },
+        { path: "/orders", name: "Orders", component: OrdersView, meta: { loginRequired: true } },
+        { path: "/cart", name: "CartPage", component: CartPage, meta: { shopperOnly: true } },
         {
             path: "/profile",
             name: "Profile",
             component: ProfilePage,
-            meta: {
-                loginRequired: true,
-            },
+            meta: { loginRequired: true },
         },
         { path: "/:pathMatch(.*)*", name: "Error", component: ErrorPage },
     ],
@@ -71,23 +41,9 @@ router.beforeEach(async (to) => {
 
     await globalStore.loadUser();
 
-    if (to.meta.guestOnly && globalStore.isLoggedIn) {
-        return "/products";
-    }
+    if (to.meta.guestOnly && globalStore.isLoggedIn) return "/products";
 
-    if (to.meta.adminOnly && !globalStore.user.isAdmin) {
-        return "/products";
-    }
+    if ((to.meta.loginRequired || to.meta.shopperOnly) && !globalStore.isLoggedIn) return "/login";
 
-    if (to.meta.loginRequired && !globalStore.isLoggedIn) {
-        return "/login";
-    }
-
-    if (to.meta.shopperOnly && !globalStore.isLoggedIn) {
-        return "/login";
-    }
-
-    if (to.meta.shopperOnly && globalStore.user.isAdmin) {
-        return "/products";
-    }
+    if (to.meta.shopperOnly && globalStore.user.isAdmin) return "/products";
 });

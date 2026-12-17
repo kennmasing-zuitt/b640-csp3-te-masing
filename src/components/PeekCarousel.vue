@@ -1,7 +1,7 @@
 <script setup>
     import { computed, nextTick, onBeforeUnmount, onMounted, ref } from "vue";
     import { RouterLink } from "vue-router";
-    import { formatPrice } from "../lib/money.js";
+    import { formatPrice } from "../lib/format.js";
     import TinImage from "./TinImage.vue";
 
     // A hand-built "peek" carousel: a horizontal scroll-snap track, the centre slide at about 70% of
@@ -41,10 +41,7 @@
     const centre = ref(0); // index of the slide nearest the middle of the track, clones included
     const activeReal = computed(() => realOf(centre.value));
 
-    const reduceMotion =
-        typeof window !== "undefined" && window.matchMedia
-            ? window.matchMedia("(prefers-reduced-motion: reduce)")
-            : null;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     let timer = null;
     let settleTimer = null;
@@ -75,22 +72,18 @@
     }
 
     function scrollToDom(dom, smooth) {
-        if (!track.value?.children[dom]) {
-            return;
-        }
+        if (!track.value?.children[dom]) return;
 
         track.value.scrollTo({
             left: offsetFor(dom),
-            behavior: smooth && !reduceMotion?.matches ? "smooth" : "auto",
+            behavior: smooth && !reduceMotion.matches ? "smooth" : "auto",
         });
     }
 
     function measureCentre() {
         const el = track.value;
 
-        if (!el) {
-            return;
-        }
+        if (!el) return;
 
         const middle = el.scrollLeft + el.clientWidth / 2;
         let best = 0;
@@ -112,9 +105,7 @@
     function settle() {
         clearTimeout(settleTimer);
 
-        if (touching || !track.value) {
-            return;
-        }
+        if (touching || !track.value) return;
 
         measureCentre();
 
@@ -194,17 +185,11 @@
 
     function onWheel(event) {
         // A sideways wheel or trackpad swipe scrolls the track; a vertical one scrolls the page.
-        if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) {
-            stopAutoplay();
-        }
+        if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) stopAutoplay();
     }
 
     function tick() {
-        if (document.hidden) {
-            return;
-        }
-
-        step(1);
+        if (!document.hidden) step(1);
     }
 
     function syncTimer() {
@@ -217,11 +202,9 @@
             !hovering &&
             !focusInside &&
             !document.hidden &&
-            !reduceMotion?.matches;
+            !reduceMotion.matches;
 
-        if (canPlay) {
-            timer = setInterval(tick, INTERVAL);
-        }
+        if (canPlay) timer = setInterval(tick, INTERVAL);
     }
 
     function onMouseEnter() {
@@ -240,18 +223,14 @@
     }
 
     function onFocusOut(event) {
-        if (root.value?.contains(event.relatedTarget)) {
-            return;
-        }
+        if (root.value?.contains(event.relatedTarget)) return;
 
         focusInside = false;
         syncTimer();
     }
 
     function onResize() {
-        if (track.value?.children[centre.value]) {
-            scrollToDom(centre.value, false);
-        }
+        if (track.value?.children[centre.value]) scrollToDom(centre.value, false);
     }
 
     onMounted(async () => {
@@ -265,7 +244,7 @@
         track.value?.addEventListener("scrollend", settle);
         window.addEventListener("resize", onResize);
         document.addEventListener("visibilitychange", syncTimer);
-        reduceMotion?.addEventListener("change", syncTimer);
+        reduceMotion.addEventListener("change", syncTimer);
         syncTimer();
     });
 
@@ -276,7 +255,7 @@
         track.value?.removeEventListener("scrollend", settle);
         window.removeEventListener("resize", onResize);
         document.removeEventListener("visibilitychange", syncTimer);
-        reduceMotion?.removeEventListener("change", syncTimer);
+        reduceMotion.removeEventListener("change", syncTimer);
     });
 </script>
 

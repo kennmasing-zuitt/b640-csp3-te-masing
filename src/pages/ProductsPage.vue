@@ -1,22 +1,11 @@
 <script setup>
-    import { onMounted, ref } from "vue";
     import heroBowl from "../assets/hero-bowl-light.jpg";
+    import ErrorBanner from "../components/ErrorBanner.vue";
     import ProductCard from "../components/ProductCard.vue";
-    import { errorText, listActive } from "../lib/products.js";
+    import { useLoad } from "../lib/load.js";
+    import { listActive } from "../lib/products.js";
 
-    const products = ref([]);
-    const loading = ref(true);
-    const error = ref("");
-
-    onMounted(async () => {
-        try {
-            products.value = await listActive();
-        } catch (err) {
-            error.value = errorText(err, "Couldn't load products. Try again.");
-        } finally {
-            loading.value = false;
-        }
-    });
+    const products = useLoad([], listActive, "Couldn't load products. Try again.");
 </script>
 
 <template>
@@ -27,13 +16,10 @@
         </div>
         <img class="cm-hero-bowl" :src="heroBowl" alt="" />
     </section>
-    <section class="cm-catalog" :aria-busy="loading">
-        <p v-if="error" class="error-banner" role="alert">
-            <i class="bi bi-exclamation-circle" aria-hidden="true"></i>
-            {{ error }}
-        </p>
-        <div v-else-if="products.length" class="cm-product-grid">
-            <ProductCard v-for="product in products" :key="product._id" :product="product" />
+    <section class="cm-catalog" :aria-busy="products.loading">
+        <ErrorBanner v-if="products.error" :text="products.error" />
+        <div v-else-if="products.data.length" class="cm-product-grid">
+            <ProductCard v-for="product in products.data" :key="product._id" :product="product" />
         </div>
     </section>
 </template>

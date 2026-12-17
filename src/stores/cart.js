@@ -1,6 +1,6 @@
 import { defineStore } from "pinia";
 import { ref, watch } from "vue";
-import { api } from "../api.js";
+import { getCart } from "../lib/cart.js";
 import { useGlobalStore } from "./global.js";
 
 // Cart count for the nav badge: total units, so 2 Uji + 1 Yame shows 3.
@@ -26,9 +26,9 @@ export const useCartStore = defineStore("cart", () => {
         const token = user.token;
 
         try {
-            const { data } = await api.get("/cart/get-cart");
+            const cart = await getCart();
 
-            if (user.token === token) setFromCart(data.cart);
+            if (user.token === token) setFromCart(cart);
         } catch (error) {
             // 404 means the shopper has no cart yet.
             if (error.response?.status === 404 && user.token === token) count.value = 0;

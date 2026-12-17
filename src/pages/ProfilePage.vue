@@ -1,39 +1,25 @@
 <script setup>
-    import { computed, onMounted, ref, useId } from "vue";
+    import { computed, ref, useId } from "vue";
+    import ErrorBanner from "../components/ErrorBanner.vue";
+    import { useLoad } from "../lib/load.js";
     import { notyf } from "../lib/notify.js";
-    import { errorText } from "../lib/products.js";
     import { getDetails, updatePassword } from "../lib/users.js";
 
     const MIN_LENGTH = 8;
 
     const prefix = useId();
-    const user = ref(null);
-    const loading = ref(true);
-    const loadError = ref("");
+    const user = useLoad(null, getDetails, "Couldn't load your details. Try again.");
 
     const newPassword = ref("");
     const confirmPassword = ref("");
     const sending = ref(false);
     const formError = ref("");
 
-    onMounted(async () => {
-        try {
-            user.value = await getDetails();
-        } catch (err) {
-            loadError.value = errorText(err, "Couldn't load your details. Try again.");
-        } finally {
-            loading.value = false;
-        }
-    });
-
     const details = computed(() => [
-        {
-            label: "Name",
-            value: `${user.value.firstName ?? ""} ${user.value.lastName ?? ""}`.trim(),
-        },
-        { label: "Email", value: user.value.email },
-        { label: "Mobile number", value: user.value.mobileNo },
-        { label: "Role", value: user.value.isAdmin ? "Admin" : "Shopper" },
+        { label: "Name", value: `${user.data.firstName ?? ""} ${user.data.lastName ?? ""}`.trim() },
+        { label: "Email", value: user.data.email },
+        { label: "Mobile number", value: user.data.mobileNo },
+        { label: "Role", value: user.data.isAdmin ? "Admin" : "Shopper" },
     ]);
 
     // The reason shows as soon as the field has something in it.
@@ -77,13 +63,10 @@
 </script>
 
 <template>
-    <section class="cm-profile-page" :aria-busy="loading">
+    <section class="cm-profile-page" :aria-busy="user.loading">
         <h1 class="h-anton cm-orders-title">Profile</h1>
-        <p v-if="loadError" class="error-banner" role="alert">
-            <i class="bi bi-exclamation-circle" aria-hidden="true"></i>
-            {{ loadError }}
-        </p>
-        <div v-else-if="user" class="cm-profile-grid">
+        <ErrorBanner v-if="user.error" :text="user.error" />
+        <div v-else-if="user.data" class="cm-profile-grid">
             <div class="cm-card cm-profile-card">
                 <h2 class="h-anton cm-profile-subtitle">Your details</h2>
                 <dl class="cm-profile-list">
@@ -131,10 +114,7 @@
                         {{ confirmError }}
                     </p>
                 </div>
-                <p v-if="formError" class="error-banner" role="alert">
-                    <i class="bi bi-exclamation-circle" aria-hidden="true"></i>
-                    {{ formError }}
-                </p>
+                <ErrorBanner v-if="formError" :text="formError" />
                 <button
                     type="submit"
                     class="btn btn-primary cm-auth-submit"

@@ -10,14 +10,6 @@
     });
     const labelId = useId();
     const suffix = () => (props.name ? ` of ${props.name}` : "");
-
-    function increment() {
-        model.value++;
-    }
-
-    function decrement() {
-        model.value--;
-    }
 </script>
 
 <template>
@@ -29,7 +21,7 @@
                 class="cm-qty-btn"
                 :aria-label="`Decrease quantity${suffix()}`"
                 :disabled="disabled || model <= 1"
-                @click="decrement"
+                @click="model--"
             >
                 <i class="bi bi-dash" aria-hidden="true"></i>
             </button>
@@ -39,7 +31,7 @@
                 class="cm-qty-btn"
                 :aria-label="`Increase quantity${suffix()}`"
                 :disabled="disabled || model >= 5"
-                @click="increment"
+                @click="model++"
             >
                 <i class="bi bi-plus" aria-hidden="true"></i>
             </button>

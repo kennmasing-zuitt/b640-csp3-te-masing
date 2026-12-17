@@ -2,7 +2,7 @@
     import { onMounted, useTemplateRef } from "vue";
     import { RouterLink } from "vue-router";
     import badge from "../assets/order-placed-badge.png";
-    import { formatPrice } from "../lib/money.js";
+    import { formatPrice } from "../lib/format.js";
 
     // lines: [{ key, name, quantity, subtotal }] and total: the cart as it was when Checkout was clicked.
     defineProps({
