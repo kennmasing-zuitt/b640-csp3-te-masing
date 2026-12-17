@@ -13,8 +13,14 @@
     const itemsLabel = computed(() => `${cart.count} ${cart.count === 1 ? "item" : "items"}`);
 
     const route = useRoute();
+    // Below 992px the links live in a right-side drawer (Bootstrap offcanvas); from 992px up Bootstrap
+    // makes the same element a static, inline row.
     const menu = useTemplateRef("menu");
-    const toggler = useTemplateRef("toggler");
+    const closeMenuButton = useTemplateRef("closeMenuButton");
+
+    function closeMenu() {
+        if (menu.value?.classList.contains("show")) closeMenuButton.value?.click();
+    }
     const themeStore = useThemeStore();
 
     const router = useRouter();
@@ -25,6 +31,14 @@
     const cancelLogoutButton = useTemplateRef("cancelLogoutButton");
 
     async function askLogout() {
+        // From the drawer: open the dialog once it has closed, because on close Bootstrap moves focus back
+        // to the menu button and would take it away from Cancel.
+        if (menu.value?.classList.contains("show")) {
+            await new Promise((resolve) => {
+                menu.value.addEventListener("hidden.bs.offcanvas", resolve, { once: true });
+                closeMenu();
+            });
+        }
         confirmingLogout.value = true;
         await nextTick();
         cancelLogoutButton.value?.focus();
@@ -37,16 +51,12 @@
         router.push("/login");
     };
 
-    watch(
-        () => route.fullPath,
-        () => {
-            if (menu.value?.classList.contains("show")) toggler.value.click();
-        },
-    );
+    // A route change closes the drawer.
+    watch(() => route.fullPath, closeMenu);
 </script>
 
 <template>
-    <nav class="navbar navbar-expand-md cm-nav" aria-label="Main">
+    <nav class="navbar navbar-expand-lg cm-nav" aria-label="Main">
         <div class="container-max cm-nav-inner">
             <RouterLink class="navbar-brand cm-brand" to="/">
                 <span class="cm-brand-name">Pika Cha</span>
@@ -62,61 +72,82 @@
                     <span aria-hidden="true">{{ cart.count > 99 ? "99+" : cart.count }}</span>
                 </RouterLink>
                 <button
-                    type="button"
-                    class="theme-switch"
-                    :aria-pressed="themeStore.isDark"
-                    aria-label="Dark mode"
-                    :title="themeStore.isDark ? 'Switch to light mode' : 'Switch to dark mode'"
-                    @click="themeStore.toggle"
-                >
-                    <i
-                        :class="themeStore.isDark ? 'bi bi-sun' : 'bi bi-moon-stars'"
-                        aria-hidden="true"
-                    ></i>
-                </button>
-                <button
-                    ref="toggler"
                     class="navbar-toggler"
                     type="button"
-                    data-bs-toggle="collapse"
+                    data-bs-toggle="offcanvas"
                     data-bs-target="#main-nav"
                     aria-controls="main-nav"
-                    aria-expanded="false"
-                    aria-label="Toggle navigation"
+                    aria-label="Open menu"
                 >
                     <span class="navbar-toggler-icon"></span>
                 </button>
             </div>
-            <div id="main-nav" ref="menu" class="collapse navbar-collapse justify-content-end">
-                <div class="navbar-nav">
-                    <RouterLink class="nav-link" to="/">Home</RouterLink>
-                    <RouterLink class="nav-link" to="/products">Products</RouterLink>
-                    <RouterLink v-if="!user.token" class="nav-link" to="/register"
-                        >Register</RouterLink
-                    >
-                    <RouterLink v-if="!user.token" class="nav-link" to="/login">Login</RouterLink>
-                    <RouterLink
-                        v-else-if="user.isAdmin === false"
-                        class="nav-link cm-cart-link"
-                        to="/cart"
-                        :aria-label="cart.count ? `Cart, ${itemsLabel}` : undefined"
-                    >
-                        Cart
-                        <span v-if="cart.count" class="cm-cart-count" aria-hidden="true">{{
-                            cart.count > 99 ? "99+" : cart.count
-                        }}</span>
-                    </RouterLink>
-                    <RouterLink v-if="user.token" class="nav-link" to="/orders">Orders</RouterLink>
-                    <RouterLink v-if="user.token" class="nav-link" to="/profile"
-                        >Profile</RouterLink
-                    >
+            <div
+                id="main-nav"
+                ref="menu"
+                class="offcanvas offcanvas-end cm-drawer"
+                tabindex="-1"
+                aria-label="Main menu"
+            >
+                <div class="offcanvas-header">
                     <button
-                        v-if="user.token"
+                        ref="closeMenuButton"
+                        class="navbar-toggler"
                         type="button"
-                        class="nav-link cm-logout"
-                        @click="askLogout"
+                        data-bs-dismiss="offcanvas"
+                        aria-label="Close menu"
                     >
-                        <i class="bi bi-box-arrow-right" aria-hidden="true"></i> Logout
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                </div>
+                <div class="offcanvas-body">
+                    <div class="navbar-nav">
+                        <RouterLink class="nav-link" to="/">Home</RouterLink>
+                        <RouterLink class="nav-link" to="/products">Products</RouterLink>
+                        <RouterLink v-if="!user.token" class="nav-link" to="/register"
+                            >Register</RouterLink
+                        >
+                        <RouterLink v-if="!user.token" class="nav-link" to="/login"
+                            >Login</RouterLink
+                        >
+                        <RouterLink
+                            v-else-if="user.isAdmin === false"
+                            class="nav-link cm-cart-link"
+                            to="/cart"
+                            :aria-label="cart.count ? `Cart, ${itemsLabel}` : undefined"
+                        >
+                            Cart
+                            <span v-if="cart.count" class="cm-cart-count" aria-hidden="true">{{
+                                cart.count > 99 ? "99+" : cart.count
+                            }}</span>
+                        </RouterLink>
+                        <RouterLink v-if="user.token" class="nav-link" to="/orders"
+                            >Orders</RouterLink
+                        >
+                        <RouterLink v-if="user.token" class="nav-link" to="/profile"
+                            >Profile</RouterLink
+                        >
+                        <button
+                            v-if="user.token"
+                            type="button"
+                            class="nav-link cm-logout"
+                            @click="askLogout"
+                        >
+                            <i class="bi bi-box-arrow-right" aria-hidden="true"></i> Logout
+                        </button>
+                    </div>
+                    <button
+                        type="button"
+                        class="theme-switch"
+                        :aria-pressed="themeStore.isDark"
+                        aria-label="Dark mode"
+                        :title="themeStore.isDark ? 'Switch to light mode' : 'Switch to dark mode'"
+                        @click="themeStore.toggle"
+                    >
+                        <i
+                            :class="themeStore.isDark ? 'bi bi-sun' : 'bi bi-moon-stars'"
+                            aria-hidden="true"
+                        ></i>
                     </button>
                 </div>
             </div>
