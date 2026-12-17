@@ -408,7 +408,8 @@ body {
     border-radius: var(--cm-radius-full);
 }
 
-@media (min-width: 768px) {
+/* Full link row from 992px (navbar-expand-lg); below that the burger menu, tablets included. */
+@media (min-width: 992px) {
     .cm-nav-actions {
         order: 3;
         margin-left: 32px;
@@ -416,6 +417,19 @@ body {
 
     .cm-nav-count {
         display: none;
+    }
+}
+
+/* Burger menu (below 992px): links stacked in the open menu. */
+@media (max-width: 991.98px) {
+    .cm-nav .navbar-nav {
+        gap: 0;
+        padding: 8px 0 16px;
+    }
+
+    .cm-nav .nav-link {
+        align-self: flex-start;
+        padding: 16px 0;
     }
 }
 
@@ -1253,16 +1267,6 @@ body {
 
     .cm-footer-end {
         text-align: left;
-    }
-
-    .cm-nav .navbar-nav {
-        gap: 0;
-        padding: 8px 0 16px;
-    }
-
-    .cm-nav .nav-link {
-        align-self: flex-start;
-        padding: 16px 0;
     }
 
     .display {

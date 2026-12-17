@@ -46,7 +46,7 @@
 </script>
 
 <template>
-    <nav class="navbar navbar-expand-md cm-nav" aria-label="Main">
+    <nav class="navbar navbar-expand-lg cm-nav" aria-label="Main">
         <div class="container-max cm-nav-inner">
             <RouterLink class="navbar-brand cm-brand" to="/">
                 <span class="cm-brand-name">Pika Cha</span>
