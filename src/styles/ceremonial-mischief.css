@@ -160,12 +160,6 @@ body {
     color: var(--text-muted);
 }
 
-.price {
-    font: 500 1.25rem/1.2 var(--font-body);
-    font-variant-numeric: tabular-nums;
-    color: var(--text);
-}
-
 .kanji {
     font: 900 2rem/1.15 var(--font-kanji);
     color: var(--primary);
@@ -221,12 +215,6 @@ body {
 .cm-brand-mark {
     font: 900 1rem/1 var(--font-kanji);
     color: var(--secondary-text);
-}
-
-@media (max-width: 767.98px) {
-    .cm-brand-mark {
-        font-size: 0.75rem;
-    }
 }
 
 .cm-nav .navbar-nav {
@@ -315,13 +303,6 @@ body {
     color: var(--on-fill);
 }
 
-/* Menu open: the badge after CART is the only count. Hidden but keeps its space, so the
-   theme switch doesn't move. */
-.cm-nav-actions:has(.navbar-toggler[aria-expanded="true"]) .cm-nav-count {
-    visibility: hidden;
-    opacity: 0;
-}
-
 .cm-nav .nav-link.router-link-exact-active {
     position: relative;
 }
@@ -384,20 +365,6 @@ body {
 
 /* Full link row from 992px (navbar-expand-lg): the links, then the theme switch, at the right end. Below
    that, the bar keeps the cart count and the menu button; the links and the theme switch are in the drawer. */
-@media (min-width: 992px) {
-    .cm-nav-actions {
-        display: none;
-    }
-
-    .cm-nav .offcanvas-body {
-        align-items: center;
-        justify-content: flex-end;
-    }
-
-    .cm-nav .theme-switch {
-        margin-left: 32px;
-    }
-}
 
 /* Drawer (below 992px), as on pikacha.masings.com: slides in from the right over a scrim, leaves an 80px
    strip of the page, close button in the same spot and glyph as the menu button, 80px link rows, theme
@@ -498,11 +465,6 @@ body {
     color: var(--primary);
 }
 
-/* Log in has no lead line: the form starts 24px under the heading. */
-.cm-auth-title + form {
-    margin-top: 24px;
-}
-
 .cm-auth-lead {
     margin: 16px 0 32px;
     text-align: center;
@@ -516,8 +478,7 @@ body {
     margin-bottom: 20px;
 }
 
-.cm-field input,
-.cm-field textarea {
+.cm-field input {
     width: 100%;
     height: 52px;
     padding: 0 16px;
@@ -528,21 +489,12 @@ body {
     font: 400 1rem/1.4 var(--font-body);
 }
 
-.cm-field textarea {
-    height: auto;
-    min-height: 120px;
-    padding: 14px 16px;
-    resize: vertical;
-}
-
 .cm-field input:focus-visible,
-.cm-field textarea:focus-visible,
 .cm-field select:focus-visible {
     border-radius: var(--cm-radius-md);
 }
 
-.cm-field input[aria-invalid="true"],
-.cm-field textarea[aria-invalid="true"] {
+.cm-field input[aria-invalid="true"] {
     border: 2px solid var(--error);
 }
 
@@ -662,33 +614,6 @@ body {
     text-decoration: none;
 }
 
-@media (min-width: 992px) {
-    .cm-auth {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        align-items: start;
-        gap: 80px;
-        padding-top: 40px;
-    }
-
-    .cm-auth-art {
-        justify-self: end;
-        width: 100%;
-        max-width: 640px;
-        height: auto;
-        aspect-ratio: 1;
-    }
-
-    .cm-auth-form {
-        justify-self: start;
-    }
-}
-
-@media (max-width: 767.98px) {
-    .cm-auth-title {
-        font-size: 2.5rem;
-    }
-}
-
 /* Origin highlight: Wash bar behind tracked origin text. */
 
 .origin-highlight {
@@ -775,14 +700,6 @@ body {
     color: var(--on-fill);
     font-size: 1.125rem;
     font-weight: 300;
-}
-
-.hero-band .btn-primary {
-    margin-top: 32px;
-}
-
-.hero-band .price {
-    color: inherit;
 }
 
 /* Surface card; no hover state (these boxes are not links). */
@@ -1132,96 +1049,7 @@ body {
     margin: 0;
 }
 
-@media (min-width: 992px) {
-    .cm-product-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 24px;
-    }
-
-    .cm-product-card {
-        padding: 16px;
-    }
-
-    .cm-hero {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    }
-
-    /* Size the word to its column so the bowl never covers it; 9rem is the Figma size from ~1200px. */
-    .cm-hero .display {
-        font-size: clamp(5rem, calc((100vw - 280px) / 6.4), 9rem);
-    }
-
-    .cm-product-detail {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 80px;
-        align-items: center;
-    }
-
-    /* Side by side: the image well is as tall as the window allows (navbar, back link, page space and
-       footer take about 405px), so the footer stays on screen; the tin is contained inside it. */
-    .cm-product-well-large {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        height: clamp(280px, calc(100dvh - 405px), 760px);
-    }
-
-    .cm-product-well-large .cm-tin,
-    .cm-product-well-large .cm-tin img {
-        width: 100%;
-        height: 100%;
-    }
-
-    .cm-product-well-large .cm-tin img {
-        margin: 0;
-        object-fit: cover;
-    }
-
-    .cm-product-well-large .cm-tin .cm-tin-own {
-        width: 100%;
-        height: 85%;
-        margin: 7.5% 0;
-        object-fit: contain;
-    }
-}
-
 /* Phone */
-
-@media (max-width: 767.98px) {
-    :root {
-        --cm-margin: 20px;
-    }
-
-    .cm-footer-inner {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .cm-footer-end {
-        text-align: left;
-    }
-
-    .display {
-        font-size: 4rem;
-    }
-
-    .hero-band {
-        padding: 40px 24px;
-        border-radius: var(--cm-radius-lg);
-    }
-
-    .not-found {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    .not-found-kanji {
-        display: none;
-    }
-
-    .not-found-code {
-        font-size: 9rem;
-    }
-}
 
 /* Admin dashboard: products table and the Available / Unavailable chip. Tokens only. */
 
@@ -1466,13 +1294,6 @@ body {
 }
 
 /* Phone: the button is 2 of 12 columns narrower than the space beside the stepper, still at the end. */
-@media (max-width: 767.98px) {
-    .cm-add-to-cart .btn {
-        --bs-btn-padding-x: 12px;
-        width: calc(100% - 100cqw * 2 / 12);
-        min-width: max-content; /* never narrower than its one-line label on small phones */
-    }
-}
 
 /* Cart (/cart): one row per item as in pika-cha, with the Order Summary card. Phone: picture and name on top,
    stepper and subtotal below; from 768px everything on one line. */
@@ -1703,13 +1524,6 @@ body {
     }
 }
 
-@media (min-width: 992px) {
-    .cm-cart-layout {
-        grid-template-columns: minmax(0, 1fr) 380px;
-        gap: 48px;
-    }
-}
-
 /* Admin dashboard header: the title on the left, the actions on the right (they wrap below on narrow screens). */
 
 /* 16px = the Orders/Profile title's top margin, so the dashboard title starts at the same height. */
@@ -1740,21 +1554,6 @@ body {
 }
 
 /* Phone: Add Product takes the whole first row; Orders and Set as Admin share the second row equally. */
-@media (max-width: 767.98px) {
-    .cm-dashboard-actions {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        width: 100%;
-    }
-
-    .cm-dashboard-actions .btn {
-        --bs-btn-padding-x: 12px;
-    }
-
-    .cm-dashboard-actions .btn-primary {
-        grid-column: 1 / -1;
-    }
-}
 
 /* Order placed panel (S74-01, Figma 20-5308): shown on Order History right after checkout. */
 .cm-order-placed {
@@ -1846,29 +1645,6 @@ body {
     margin-top: 24px;
 }
 
-@media (min-width: 992px) {
-    .cm-order-placed {
-        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-        gap: 64px;
-        padding: 64px;
-    }
-
-    .cm-order-placed-badge {
-        width: 100%;
-        height: auto;
-        max-width: 320px;
-        aspect-ratio: 1;
-    }
-
-    .cm-order-placed-title {
-        font-size: 6rem;
-    }
-
-    .cm-order-placed-keep {
-        width: auto;
-    }
-}
-
 .cm-orders-title {
     margin: 16px 0 32px;
     font-size: 2.5rem;
@@ -1954,15 +1730,6 @@ body {
 
 .cm-order-total .cm-order-amount {
     font: 500 1.25rem/1.3 var(--font-body);
-}
-
-@media (min-width: 992px) {
-    .cm-product-title,
-    .cm-cart-title,
-    .cm-dashboard-title,
-    .cm-orders-title {
-        font-size: 5rem;
-    }
 }
 
 /* Shopper's Order History: one card per order, a button row that opens the details. */
@@ -2055,6 +1822,122 @@ body {
 }
 
 @media (min-width: 992px) {
+    .cm-nav-actions {
+        display: none;
+    }
+
+    .cm-nav .offcanvas-body {
+        align-items: center;
+        justify-content: flex-end;
+    }
+
+    .cm-nav .theme-switch {
+        margin-left: 32px;
+    }
+
+    .cm-auth {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+        gap: 80px;
+        padding-top: 40px;
+    }
+
+    .cm-auth-art {
+        justify-self: end;
+        width: 100%;
+        max-width: 640px;
+        height: auto;
+        aspect-ratio: 1;
+    }
+
+    .cm-auth-form {
+        justify-self: start;
+    }
+
+    .cm-product-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 24px;
+    }
+
+    .cm-product-card {
+        padding: 16px;
+    }
+
+    .cm-hero {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    /* Size the word to its column so the bowl never covers it; 9rem is the Figma size from ~1200px. */
+    .cm-hero .display {
+        font-size: clamp(5rem, calc((100vw - 280px) / 6.4), 9rem);
+    }
+
+    .cm-product-detail {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 80px;
+        align-items: center;
+    }
+
+    /* Side by side: the image well is as tall as the window allows (navbar, back link, page space and
+       footer take about 405px), so the footer stays on screen; the tin is contained inside it. */
+    .cm-product-well-large {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: clamp(280px, calc(100dvh - 405px), 760px);
+    }
+
+    .cm-product-well-large .cm-tin,
+    .cm-product-well-large .cm-tin img {
+        width: 100%;
+        height: 100%;
+    }
+
+    .cm-product-well-large .cm-tin img {
+        margin: 0;
+        object-fit: cover;
+    }
+
+    .cm-product-well-large .cm-tin .cm-tin-own {
+        width: 100%;
+        height: 85%;
+        margin: 7.5% 0;
+        object-fit: contain;
+    }
+
+    .cm-cart-layout {
+        grid-template-columns: minmax(0, 1fr) 380px;
+        gap: 48px;
+    }
+
+    .cm-order-placed {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        gap: 64px;
+        padding: 64px;
+    }
+
+    .cm-order-placed-badge {
+        width: 100%;
+        height: auto;
+        max-width: 320px;
+        aspect-ratio: 1;
+    }
+
+    .cm-order-placed-title {
+        font-size: 6rem;
+    }
+
+    .cm-order-placed-keep {
+        width: auto;
+    }
+
+    .cm-product-title,
+    .cm-cart-title,
+    .cm-dashboard-title,
+    .cm-orders-title {
+        font-size: 5rem;
+    }
+
     .cm-profile-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         align-items: stretch;
@@ -2278,6 +2161,68 @@ body {
 }
 
 @media (max-width: 767.98px) {
+    .cm-brand-mark {
+        font-size: 0.75rem;
+    }
+
+    .cm-auth-title {
+        font-size: 2.5rem;
+    }
+
+    :root {
+        --cm-margin: 20px;
+    }
+
+    .cm-footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .cm-footer-end {
+        text-align: left;
+    }
+
+    .display {
+        font-size: 4rem;
+    }
+
+    .hero-band {
+        padding: 40px 24px;
+        border-radius: var(--cm-radius-lg);
+    }
+
+    .not-found {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .not-found-kanji {
+        display: none;
+    }
+
+    .not-found-code {
+        font-size: 9rem;
+    }
+
+    .cm-add-to-cart .btn {
+        --bs-btn-padding-x: 12px;
+        width: calc(100% - 100cqw * 2 / 12);
+        min-width: max-content; /* never narrower than its one-line label on small phones */
+    }
+
+    .cm-dashboard-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+    }
+
+    .cm-dashboard-actions .btn {
+        --bs-btn-padding-x: 12px;
+    }
+
+    .cm-dashboard-actions .btn-primary {
+        grid-column: 1 / -1;
+    }
+
     .cm-peek-panel {
         grid-template-columns: minmax(0, 1fr);
         gap: 20px;
